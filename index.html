@@ -3,9 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plygonality — Astronomy · 3D Art</title>
-<meta name="description" content="Plygonality: variable stars, eclipsing binaries and 3D art.">
+<title>Emil Ramon van Dam (Emil van Dam) — 3D Environment Artist</title>
+<meta name="description" content="Emil Ramon van Dam (Emil van Dam, Plygon): 3D environment artist focused on procedural content generation in Blender, Houdini and Unreal Engine 5. Game Graphics Production student at Howest DAE. Amateur astronomer.">
+<meta name="author" content="Emil Ramon van Dam">
+<link rel="canonical" href="https://plygonality.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Emil Ramon van Dam — 3D Environment Artist">
+<meta property="og:description" content="Portfolio of Emil van Dam (Plygon): procedural 3D environments, space renders and tools.">
+<meta property="og:url" content="https://plygonality.github.io/">
+<meta property="og:image" content="https://plygonality.github.io/art/01.jpg">
 <meta name="color-scheme" content="dark">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Person",
+ "name": "Emil Ramon van Dam",
+ "alternateName": [
+  "Emil van Dam",
+  "Plygon",
+  "Plygonality"
+ ],
+ "url": "https://plygonality.github.io/",
+ "image": "https://plygonality.github.io/pfp.jpg",
+ "jobTitle": "3D Environment Artist",
+ "knowsAbout": [
+  "3D environment art",
+  "Procedural content generation",
+  "Blender Geometry Nodes",
+  "Houdini",
+  "Unreal Engine 5",
+  "Variable stars"
+ ],
+ "sameAs": [
+  "https://www.artstation.com/emil_van_dam",
+  "https://www.linkedin.com/in/emil-van-dam-220731198",
+  "https://github.com/Plygonality",
+  "https://youtube.com/@emiiiill20",
+  "https://www.instagram.com/er_vandam"
+ ]
+}
+</script>
 <style>
   :root {
     --bg: #0d0d0d;
@@ -34,7 +71,9 @@
 
   /* Header */
   header {
-    background: radial-gradient(ellipse at 50% 0%, #1c1c1c 0%, var(--bg) 70%);
+    background:
+      linear-gradient(to bottom, rgba(13,13,13,0.55) 0%, rgba(13,13,13,0.75) 60%, var(--bg) 100%),
+      url("art/13.jpg") center 60% / cover no-repeat, var(--bg);
     padding: 72px 0 48px;
     text-align: center;
     border-bottom: 1px solid var(--line);
@@ -59,8 +98,9 @@
     font-weight: 600;
     letter-spacing: 0.02em;
   }
+  .handle { margin: 4px 0 0; color: var(--muted); font-size: 0.95rem; }
   .tagline {
-    margin: 6px 0 0;
+    margin: 10px 0 0;
     color: var(--muted);
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -191,13 +231,15 @@
 
 <header>
   <div class="wrap">
-    <img class="pfp" src="pfp.jpg" alt="Black-and-white portrait of Plygonality" width="260" height="260">
-    <h1>Plygonality</h1>
-    <p class="tagline">Astronomy · 3D Art</p>
+    <img class="pfp" src="pfp.jpg" alt="Black-and-white portrait of Emil Ramon van Dam" width="260" height="260">
+    <h1>Emil van Dam</h1>
+    <p class="handle">Emil Ramon van Dam · Plygon</p>
+    <p class="tagline">3D Environment Art · Procedural Tools · Astronomy</p>
     <nav aria-label="Sections">
       <a href="#about">About</a>
-      <a href="#research">Research</a>
-      <a href="#art">Art</a>
+      <a href="#art">Work</a>
+      <a href="#tools">Tools</a>
+      <a href="#research">Astronomy</a>
       <a href="#links">Links</a>
     </nav>
   </div>
@@ -207,16 +249,51 @@
   <section id="about">
     <div class="wrap">
       <h2>About</h2>
-      <p>I'm a young astronomer working on variable stars, mainly eclipsing binaries, using public archival data from space telescopes such as TESS and Gaia. I'm also a 3D artist, working mostly in Blender.</p>
+      <p>I'm Emil Ramon van Dam, a 3D environment artist focused on procedural content generation: Blender Geometry Nodes, Houdini and Unreal Engine 5, plus Python add-ons that automate the boring parts of the pipeline. I'm studying Game Graphics Production at Howest DAE in Kortrijk, and I'm open to internships, junior roles and freelance work.</p>
+      <p class="muted">Outside game art, I search public telescope data for variable stars.</p>
+    </div>
+  </section>
+
+  <section id="art">
+    <div class="wrap wide-wrap">
+      <h2>Work</h2>
+      <p class="muted">Space scenes and spacecraft, built and rendered in Blender. Tap an image to view it large.</p>
+      <div class="gallery">
+        <button class="piece wide hero" type="button" data-full="art/01.jpg"><img src="art/01.jpg" alt="A giant banded planet with a large red storm hangs over a dark, rugged moon surface, with a small moon beside it" loading="lazy" width="1600" height="796"></button>
+        <button class="piece wide" type="button" data-full="art/02.jpg"><img src="art/02.jpg" alt="A blue ocean world with white cloud bands and a bright sun glint" loading="lazy" width="1600" height="796"></button>
+        <button class="piece wide" type="button" data-full="art/03.jpg"><img src="art/03.jpg" alt="A rotorcraft drone flying over orange, hazy terrain with a ringed planet faint in the sky" loading="lazy" width="1600" height="796"></button>
+        <button class="piece wide" type="button" data-full="art/04.jpg"><img src="art/04.jpg" alt="A pale, hazy moon in front of a ringed planet's rings" loading="lazy" width="1600" height="796"></button>
+        <button class="piece sq" type="button" data-full="art/09.jpg"><img src="art/09.jpg" alt="A thin sunlit mountain ridge curving through darkness, with a distant star" loading="lazy" width="1000" height="1000"></button>
+        <button class="piece sq" type="button" data-full="art/05.jpg"><img src="art/05.jpg" alt="A lumpy, cratered asteroid lit against black space" loading="lazy" width="1000" height="1000"></button>
+        <button class="piece wide" type="button" data-full="art/07.jpg"><img src="art/07.jpg" alt="A dark moon partly eclipsing a glowing orange star with flares and faint rings" loading="lazy" width="1600" height="796"></button>
+        <button class="piece wide" type="button" data-full="art/08.jpg"><img src="art/08.jpg" alt="A black hole with a glowing orange accretion disk behind the silhouette of a vast lattice structure" loading="lazy" width="1600" height="796"></button>
+        <button class="piece wide" type="button" data-full="art/11.jpg"><img src="art/11.jpg" alt="A space telescope with a silver, crinkled sunshield and an open hexagonal baffle" loading="lazy" width="1600" height="796"></button>
+        <button class="piece wide" type="button" data-full="art/13.jpg"><img src="art/13.jpg" alt="The curved limb of a planet at sunrise, with bright streaks of orbiting traffic above it" loading="lazy" width="1600" height="796"></button>
+        <button class="piece wide hero" type="button" data-full="art/14.jpg"><img src="art/14.jpg" alt="A spacecraft with long solar arrays and a tall boom above the cracked, icy surface of a moon" loading="lazy" width="1600" height="796"></button>
+        <button class="piece wide" type="button" data-full="art/06.jpg"><img src="art/06.jpg" alt="A spacecraft with long solar arrays flying past an icy, cracked moon" loading="lazy" width="1600" height="796"></button>
+        <button class="piece wide" type="button" data-full="art/10.jpg"><img src="art/10.jpg" alt="Close-up along a spacecraft's solar array toward its main body" loading="lazy" width="1600" height="796"></button>
+        <button class="piece banner" type="button" data-full="art/12.jpg"><img src="art/12.jpg" alt="Labelled side-view diagram of the Charybdis Interplanetary Transport Freighter, a 900-metre ship with a deuterium–helium-3 fusion drive, fuel tanks, cargo bays and spinning crew habitats" loading="lazy" width="2400" height="472"></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools">
+    <div class="wrap">
+      <h2>Tools</h2>
+      <article class="card">
+        <h3>NodeBridge</h3>
+        <p>Converts procedural node graphs between Blender, Houdini and Unreal Engine 5, so a setup built in one program doesn't have to be rebuilt by hand in another. In development.</p>
+        <a class="button" href="https://github.com/Plygonality/NodeBridge">View on GitHub →</a>
+      </article>
     </div>
   </section>
 
   <section id="research">
     <div class="wrap">
-      <h2>Research</h2>
+      <h2>Astronomy</h2>
       <article class="card">
         <h3>TIC 259784884: a new eccentric eclipsing binary</h3>
-        <p class="muted">Found in archival TESS photometry, 2018–2026.</p>
+        <p class="muted">A hobby project: found in archival TESS photometry, 2018–2026.</p>
 
         <figure>
           <img src="phase_plot_dark.png"
@@ -243,42 +320,23 @@
     </div>
   </section>
 
-  <section id="art">
-    <div class="wrap wide-wrap">
-      <h2>3D Art</h2>
-      <p class="muted">Space scenes rendered in Blender. Tap an image to view it large.</p>
-      <div class="gallery">
-        <button class="piece wide hero" type="button" data-full="art/01.jpg"><img src="art/01.jpg" alt="A giant banded planet with a large red storm hangs over a dark, rugged moon surface, with a small moon beside it" loading="lazy" width="1600" height="796"></button>
-        <button class="piece wide" type="button" data-full="art/02.jpg"><img src="art/02.jpg" alt="A blue ocean world with white cloud bands and a bright sun glint" loading="lazy" width="1600" height="796"></button>
-        <button class="piece wide" type="button" data-full="art/03.jpg"><img src="art/03.jpg" alt="A rotorcraft drone flying over orange, hazy terrain with a ringed planet faint in the sky" loading="lazy" width="1600" height="796"></button>
-        <button class="piece wide" type="button" data-full="art/04.jpg"><img src="art/04.jpg" alt="A pale, hazy moon in front of a ringed planet's rings" loading="lazy" width="1600" height="796"></button>
-        <button class="piece sq" type="button" data-full="art/09.jpg"><img src="art/09.jpg" alt="A thin sunlit mountain ridge curving through darkness, with a distant star" loading="lazy" width="1000" height="1000"></button>
-        <button class="piece sq" type="button" data-full="art/05.jpg"><img src="art/05.jpg" alt="A lumpy, cratered asteroid lit against black space" loading="lazy" width="1000" height="1000"></button>
-        <button class="piece wide" type="button" data-full="art/07.jpg"><img src="art/07.jpg" alt="A dark moon partly eclipsing a glowing orange star with flares and faint rings" loading="lazy" width="1600" height="796"></button>
-        <button class="piece wide" type="button" data-full="art/08.jpg"><img src="art/08.jpg" alt="A black hole with a glowing orange accretion disk behind the silhouette of a vast lattice structure" loading="lazy" width="1600" height="796"></button>
-        <button class="piece wide" type="button" data-full="art/11.jpg"><img src="art/11.jpg" alt="A space telescope with a silver, crinkled sunshield and an open hexagonal baffle" loading="lazy" width="1600" height="796"></button>
-        <button class="piece wide" type="button" data-full="art/13.jpg"><img src="art/13.jpg" alt="The curved limb of a planet at sunrise, with bright streaks of orbiting traffic above it" loading="lazy" width="1600" height="796"></button>
-        <button class="piece wide hero" type="button" data-full="art/14.jpg"><img src="art/14.jpg" alt="A spacecraft with long solar arrays and a tall boom above the cracked, icy surface of a moon" loading="lazy" width="1600" height="796"></button>
-        <button class="piece wide" type="button" data-full="art/06.jpg"><img src="art/06.jpg" alt="A spacecraft with long solar arrays flying past an icy, cracked moon" loading="lazy" width="1600" height="796"></button>
-        <button class="piece wide" type="button" data-full="art/10.jpg"><img src="art/10.jpg" alt="Close-up along a spacecraft's solar array toward its main body" loading="lazy" width="1600" height="796"></button>
-        <button class="piece banner" type="button" data-full="art/12.jpg"><img src="art/12.jpg" alt="Labelled side-view diagram of the Charybdis Interplanetary Transport Freighter, a 900-metre ship with a deuterium–helium-3 fusion drive, fuel tanks, cargo bays and spinning crew habitats" loading="lazy" width="2400" height="472"></button>
-      </div>
-    </div>
-  </section>
-
   <section id="links">
     <div class="wrap">
       <h2>Links</h2>
       <ul class="links">
+        <li><a href="https://www.artstation.com/emil_van_dam">ArtStation <span>Portfolio</span></a></li>
+        <li><a href="https://www.linkedin.com/in/emil-van-dam-220731198">LinkedIn <span>Emil van Dam</span></a></li>
         <li><a href="https://github.com/Plygonality">GitHub <span>Plygonality</span></a></li>
-        <li><a href="https://github.com/Plygonality/TIC259784884-eclipsing-binary">TIC 259784884 <span>Discovery repository</span></a></li>
+        <li><a href="https://youtube.com/@emiiiill20">YouTube <span>@emiiiill20</span></a></li>
+        <li><a href="https://www.instagram.com/er_vandam">Instagram <span>@er_vandam</span></a></li>
+        <li><a href="mailto:er.vandam.3d@gmail.com">Email <span>er.vandam.3d@gmail.com</span></a></li>
       </ul>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">© 2026 Plygonality. All artwork rights reserved.</div>
+  <div class="wrap">© 2026 Emil van Dam. All artwork rights reserved.</div>
 </footer>
 
 <dialog id="view" aria-label="Artwork">
