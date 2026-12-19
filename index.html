@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plygonality — Astronomy · 3D Art</title>
+<meta name="description" content="Plygonality: variable stars, eclipsing binaries and 3D art.">
+<meta name="color-scheme" content="dark">
+<style>
+  :root {
+    --bg: #0d0d0d;
+    --bg-2: #141414;
+    --bg-3: #1a1a1a;
+    --line: #2a2a2a;
+    --text: #ececec;
+    --muted: #a3a3a3;
+    --accent: #8fb3d9;      /* muted blue */
+    --accent-dim: #5d7a99;
+    --radius: 10px;
+    --max: 760px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:hover { color: #b9d2ec; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+
+  /* Header */
+  header {
+    background: radial-gradient(ellipse at 50% 0%, #1c1c1c 0%, var(--bg) 70%);
+    padding: 72px 0 48px;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+  }
+  .pfp {
+    width: clamp(180px, 46vw, 260px);
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 30%;
+    display: block;
+    margin: 0 auto 28px;
+    filter: grayscale(1) contrast(1.05);
+    border: 1px solid var(--line);
+    box-shadow: 0 0 0 8px var(--bg-2), 0 0 0 9px var(--line);
+    background: var(--bg-3);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(2rem, 7vw, 2.8rem);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .tagline {
+    margin: 6px 0 0;
+    color: var(--muted);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+  }
+  nav { margin-top: 26px; }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    margin: 0 10px;
+    font-size: 0.95rem;
+  }
+  nav a:hover { color: var(--text); }
+
+  /* Sections */
+  section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+  h2 {
+    margin: 0 0 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  h3 { margin: 0 0 6px; font-size: 1.25rem; font-weight: 600; }
+  p { margin: 0 0 14px; }
+  .muted { color: var(--muted); }
+
+  /* Research card */
+  .card {
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  figure { margin: 18px 0 16px; }
+  figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+  }
+  figcaption { color: var(--muted); font-size: 0.88rem; margin-top: 8px; }
+  dl.facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 4px 18px;
+    margin: 0 0 16px;
+    font-size: 0.95rem;
+  }
+  dl.facts dt { color: var(--muted); }
+  dl.facts dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .status { list-style: none; padding: 0; margin: 0 0 16px; font-size: 0.95rem; }
+  .status li { padding: 4px 0 4px 18px; position: relative; }
+  .status li::before {
+    content: ""; position: absolute; left: 0; top: 0.8em;
+    width: 7px; height: 7px; border-radius: 50%;
+    border: 1px solid var(--accent-dim);
+  }
+  .status li.done::before { background: var(--accent); border-color: var(--accent); }
+  .button {
+    display: inline-block;
+    padding: 9px 16px;
+    border: 1px solid var(--accent-dim);
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  .button:hover { border-color: var(--accent); background: #16202b; }
+
+  /* Art gallery */
+  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .piece {
+    padding: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
+    background: var(--bg-2); cursor: zoom-in; display: block;
+  }
+  .piece.wide { grid-column: span 2; aspect-ratio: 2 / 1; }
+  .piece.sq { aspect-ratio: 1; }
+  .piece.banner { grid-column: 1 / -1; background: #6b6f78; }
+  .piece.banner img { height: auto; object-fit: contain; }
+  .piece img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  @media (min-width: 700px) {
+    .gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .piece.hero { grid-column: span 4; }
+    .piece.sq { aspect-ratio: auto; }
+  }
+  .piece:hover { border-color: var(--accent-dim); }
+  .piece:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  dialog#view {
+    padding: 0; border: 0; background: transparent; max-width: 96vw; max-height: 94vh;
+  }
+  dialog#view::backdrop { background: rgba(0,0,0,0.92); }
+  dialog#view img { display: block; max-width: 96vw; max-height: 88vh; width: auto; height: auto; border-radius: 6px; }
+  dialog#view button {
+    display: block; margin: 10px auto 0; min-height: 44px; padding: 0 20px;
+    background: var(--bg-3); color: var(--text); border: 1px solid var(--line); border-radius: 6px; font: inherit; cursor: pointer;
+  }
+  .wrap.wide-wrap { max-width: 1100px; }
+
+  /* Links */
+  .links { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .links a {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 16px;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .links a span { color: var(--muted); font-size: 0.9rem; }
+  .links a:hover { border-color: var(--accent-dim); }
+
+  footer { padding: 32px 0 48px; color: #6f6f6f; font-size: 0.85rem; text-align: center; }
+
+  @media (max-width: 480px) {
+    body { font-size: 16px; }
+    header { padding: 52px 0 38px; }
+    section { padding: 44px 0; }
+    nav a { margin: 0 7px; }
+    dl.facts { grid-template-columns: 1fr; gap: 0; }
+    dl.facts dd { margin-bottom: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <img class="pfp" src="pfp.jpg" alt="Black-and-white portrait of Plygonality" width="260" height="260">
+    <h1>Plygonality</h1>
+    <p class="tagline">Astronomy · 3D Art</p>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#art">Art</a>
+      <a href="#links">Links</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="about">
+    <div class="wrap">
+      <h2>About</h2>
+      <p>I'm a young astronomer working on variable stars, mainly eclipsing binaries, using public archival data from space telescopes such as TESS and Gaia. I'm also a 3D artist, working mostly in Blender.</p>
+    </div>
+  </section>
+
+  <section id="research">
+    <div class="wrap">
+      <h2>Research</h2>
+      <article class="card">
+        <h3>TIC 259784884: a new eccentric eclipsing binary</h3>
+        <p class="muted">Found in archival TESS photometry, 2018–2026.</p>
+
+        <figure>
+          <img src="phase_plot_dark.png"
+               alt="Phase-folded TESS light curve of TIC 259784884, showing a 2.4 percent deep primary eclipse at phase 0 and a 0.3 percent deep secondary eclipse at phase 0.67"
+               loading="lazy" width="1350" height="1125">
+          <figcaption>TESS light curve folded on the 28.63-day period. The secondary eclipse at phase 0.67 shows that the orbit is eccentric.</figcaption>
+        </figure>
+
+        <dl class="facts">
+          <dt>Period</dt><dd>28.63463 d</dd>
+          <dt>Type</dt><dd>EA (detached eclipsing binary)</dd>
+          <dt>Position</dt><dd>21h 34m 28.55s, −61° 34′ 58.2″ (Indus)</dd>
+          <dt>Gaia orbit</dt><dd>e = 0.44, matching the eclipse timing</dd>
+        </dl>
+
+        <ul class="status">
+          <li class="done">Submitted to AAVSO VSX (December 2026)</li>
+          <li>VSX entry: pending</li>
+          <li>Research Note (RNAAS): planned</li>
+        </ul>
+
+        <a class="button" href="https://github.com/Plygonality/TIC259784884-eclipsing-binary">View the repository →</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="art">
+    <div class="wrap wide-wrap">
+      <h2>3D Art</h2>
+      <p class="muted">Space scenes rendered in Blender. Tap an image to view it large.</p>
+      <div class="gallery">
+        <button class="piece wide hero" type="button" data-full="art/01.jpg"><img src="art/01.jpg" alt="A giant banded planet with a large red storm hangs over a dark, rugged moon surface, with a small moon beside it" loading="lazy" width="1600" height="796"></button>
+        <button class="piece wide" type="button" data-full="art/02.jpg"><img src="art/02.jpg" alt="A blue ocean world with white cloud bands and a bright sun glint" loading="lazy" width="1600" height="796"></button>
+        <button class="piece wide" type="button" data-full="art/03.jpg"><img src="art/03.jpg" alt="A rotorcraft drone flying over orange, hazy terrain with a ringed planet faint in the sky" loading="lazy" width="1600" height="796"></button>
+        <button class="piece wide" type="button" data-full="art/04.jpg"><img src="art/04.jpg" alt="A pale, hazy moon in front of a ringed planet's rings" loading="lazy" width="1600" height="796"></button>
+        <button class="piece sq" type="button" data-full="art/09.jpg"><img src="art/09.jpg" alt="A thin sunlit mountain ridge curving through darkness, with a distant star" loading="lazy" width="1000" height="1000"></button>
+        <button class="piece sq" type="button" data-full="art/05.jpg"><img src="art/05.jpg" alt="A lumpy, cratered asteroid lit against black space" loading="lazy" width="1000" height="1000"></button>
+        <button class="piece wide" type="button" data-full="art/07.jpg"><img src="art/07.jpg" alt="A dark moon partly eclipsing a glowing orange star with flares and faint rings" loading="lazy" width="1600" height="796"></button>
+        <button class="piece wide" type="button" data-full="art/08.jpg"><img src="art/08.jpg" alt="A black hole with a glowing orange accretion disk behind the silhouette of a vast lattice structure" loading="lazy" width="1600" height="796"></button>
+        <button class="piece wide" type="button" data-full="art/11.jpg"><img src="art/11.jpg" alt="A space telescope with a silver, crinkled sunshield and an open hexagonal baffle" loading="lazy" width="1600" height="796"></button>
+        <button class="piece wide" type="button" data-full="art/13.jpg"><img src="art/13.jpg" alt="The curved limb of a planet at sunrise, with bright streaks of orbiting traffic above it" loading="lazy" width="1600" height="796"></button>
+        <button class="piece wide hero" type="button" data-full="art/14.jpg"><img src="art/14.jpg" alt="A spacecraft with long solar arrays and a tall boom above the cracked, icy surface of a moon" loading="lazy" width="1600" height="796"></button>
+        <button class="piece wide" type="button" data-full="art/06.jpg"><img src="art/06.jpg" alt="A spacecraft with long solar arrays flying past an icy, cracked moon" loading="lazy" width="1600" height="796"></button>
+        <button class="piece wide" type="button" data-full="art/10.jpg"><img src="art/10.jpg" alt="Close-up along a spacecraft's solar array toward its main body" loading="lazy" width="1600" height="796"></button>
+        <button class="piece banner" type="button" data-full="art/12.jpg"><img src="art/12.jpg" alt="Labelled side-view diagram of the Charybdis Interplanetary Transport Freighter, a 900-metre ship with a deuterium–helium-3 fusion drive, fuel tanks, cargo bays and spinning crew habitats" loading="lazy" width="2400" height="472"></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="links">
+    <div class="wrap">
+      <h2>Links</h2>
+      <ul class="links">
+        <li><a href="https://github.com/Plygonality">GitHub <span>Plygonality</span></a></li>
+        <li><a href="https://github.com/Plygonality/TIC259784884-eclipsing-binary">TIC 259784884 <span>Discovery repository</span></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Plygonality. All artwork rights reserved.</div>
+</footer>
+
+<dialog id="view" aria-label="Artwork">
+  <img id="view-img" src="" alt="">
+  <button type="button" id="view-close">Close</button>
+</dialog>
+
+<script>
+{
+  const d = document.getElementById('view'), im = document.getElementById('view-img');
+  document.querySelectorAll('.piece').forEach(b => b.addEventListener('click', () => {
+    const s = b.querySelector('img'); im.src = b.dataset.full; im.alt = s.alt;
+    if (d.showModal) d.showModal();
+  }));
+  document.getElementById('view-close').addEventListener('click', () => d.close());
+  d.addEventListener('click', e => { if (e.target === d) d.close(); });
+}
+</script>
+
+</body>
+</html>
