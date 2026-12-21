@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Achtkant";
+  src: url("../fonts/Achtkant-Variable.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg: #0a0a0a;
   --bg-2: #111111;
@@ -167,7 +175,7 @@ a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 3
   background: var(--bg-3);
 }
 h1, h2, h3, h4, h5, h6 {
-  font-family: "Funnel Display", var(--font);
+  font-family: "Achtkant", var(--font);
   font-weight: 700;
 }
 h1 {
