@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astronomy | Emil van Dam</title>
+<meta name="description" content="Astronomy notes by Emil van Dam, including TIC 259784884, Gaia DR4 and TESS work, and related open-source tools.">
+<meta name="author" content="Emil Ramon van Dam">
+<link rel="canonical" href="https://plygonality.github.io/astronomy.html">
+<link rel="icon" href="favicon.png" type="image/png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Astronomy | Emil van Dam">
+<meta property="og:description" content="TIC 259784884 and other astronomy notes by Emil van Dam.">
+<meta property="og:url" content="https://plygonality.github.io/astronomy.html">
+<meta property="og:image" content="https://plygonality.github.io/phase_plot_dark.png">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="index.html">
+      <img src="pfp.jpg" alt="" width="32" height="32">
+      Emil van Dam
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="work.html">Work</a>
+      <a href="tools.html">Tools</a>
+      <a href="astronomy.html" aria-current="page">Astronomy</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-hero">
+    <div class="wrap">
+      <p class="kicker">04 / Astronomy</p>
+      <h1>Public archive work</h1>
+      <p class="lede">Amateur astronomy with public telescope archives. Candidates stay candidates until someone has confirmed them.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <p class="section-label">01 / TIC 259784884</p>
+      <h2>A new eccentric eclipsing binary</h2>
+      <article class="card">
+        <h3>TIC 259784884: a new eccentric eclipsing binary</h3>
+        <p class="muted">A hobby project: found in archival TESS photometry, 2018-2026.</p>
+        <p>In December 2026 I ran a search across public Hubble, Chandra, TESS, Gaia, WISE and gravitational-wave data. Most of what it flagged turned out to be known objects or false alarms. The strongest result came from 888 TESS light curves: TIC 259784884, an eccentric eclipsing binary star with a 28.6-day period. Its eclipses match an orbit measured independently by Gaia, and I found no earlier report of them.</p>
+
+        <figure>
+          <img src="phase_plot_dark.png"
+               alt="Phase-folded TESS light curve of TIC 259784884, showing a 2.4 percent deep primary eclipse at phase 0 and a 0.3 percent deep secondary eclipse at phase 0.67"
+               loading="lazy" width="1350" height="1125">
+          <figcaption>TESS light curve folded on the 28.63-day period. The secondary eclipse at phase 0.67 shows that the orbit is eccentric.</figcaption>
+        </figure>
+
+        <div class="stat-row">
+          <div class="stat"><strong>28.63463 d</strong><span>Period</span></div>
+          <div class="stat"><strong>EA</strong><span>Detached eclipsing binary</span></div>
+          <div class="stat"><strong>e = 0.44</strong><span>Gaia orbit</span></div>
+          <div class="stat"><strong>Indus</strong><span>Constellation</span></div>
+        </div>
+
+        <dl class="facts">
+          <dt>Period</dt><dd>28.63463 d</dd>
+          <dt>Type</dt><dd>EA (detached eclipsing binary)</dd>
+          <dt>Position</dt><dd>21h 34m 28.55s, −61° 34′ 58.2″ (Indus)</dd>
+          <dt>Gaia orbit</dt><dd>e = 0.44, matching the eclipse timing</dd>
+        </dl>
+
+        <ul class="status">
+          <li class="done">Reported to the AAVSO VSX team by email (December 2026)</li>
+          <li>VSX submission: waiting for a VSX account</li>
+          <li>Research Note (RNAAS): planned</li>
+        </ul>
+
+        <a class="button" href="https://github.com/Plygonality/TIC259784884-eclipsing-binary">View the repository</a>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="section-label">02 / Other notes</p>
+      <h2>Further archive work</h2>
+
+      <article class="card">
+        <h3>Gaia DR4 orbits and TESS</h3>
+        <p>In a separate project I checked 1,463 stars with Gaia DR4 orbits against TESS data and published a list of possible transiting brown dwarfs and very small stars. Three of the signals are new, and all of them still need follow-up from a ground-based telescope.</p>
+        <a class="button" href="https://zenodo.org/records/25304384">View the Zenodo record</a>
+      </article>
+
+      <article class="card">
+        <h3>AT 2026anlz</h3>
+        <p>I found the fading transient AT 2026anlz in Roman commissioning images and filed the second, independent report of it.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="section-label">03 / Software</p>
+      <h2>Repositories</h2>
+      <p>My main astronomy project is ASTRON, built on earlier tools for the Nancy Grace Roman Space Telescope.</p>
+      <ul class="links">
+        <li><a href="https://github.com/Plygonality/ASTRON_Observatory_tools">ASTRON <span>GitHub</span></a></li>
+        <li><a href="https://github.com/Plygonality/RomanArtifactLens">RomanArtifactLens <span>GitHub</span></a></li>
+        <li><a href="https://github.com/Plygonality/RomanRecover">RomanRecover <span>GitHub</span></a></li>
+        <li><a href="https://github.com/Plygonality/TIC259784884-eclipsing-binary">TIC 259784884 <span>GitHub</span></a></li>
+        <li><a href="https://zenodo.org/records/25304384">Gaia DR4 and TESS candidates <span>Zenodo</span></a></li>
+        <li><a href="tools.html">All tools <span>This site</span></a></li>
+      </ul>
+      <p class="muted" style="margin-top:16px">I design and direct the astronomy projects, and use AI assistance for the code and data analysis. Candidates stay candidates until someone has confirmed them.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <ul class="footer-nav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="work.html">Work</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="astronomy.html">Astronomy</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <p>© 2026 Emil van Dam. All artwork rights reserved.</p>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+</body>
+</html>

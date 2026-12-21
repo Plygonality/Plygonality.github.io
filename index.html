@@ -7,12 +7,14 @@
 <meta name="description" content="Emil Ramon van Dam (Emil van Dam, Plygon): 3D environment artist focused on procedural content generation in Blender, Houdini and Unreal Engine 5. Game Graphics Production student at Howest DAE. Amateur astronomer.">
 <meta name="author" content="Emil Ramon van Dam">
 <link rel="canonical" href="https://plygonality.github.io/">
+<link rel="icon" href="favicon.png" type="image/png">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Emil Ramon van Dam — 3D Environment Artist">
 <meta property="og:description" content="Portfolio of Emil van Dam (Plygon): procedural 3D environments, space renders and tools.">
 <meta property="og:url" content="https://plygonality.github.io/">
 <meta property="og:image" content="https://plygonality.github.io/art/01.jpg">
 <meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="css/styles.css">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -43,210 +45,31 @@
  ]
 }
 </script>
-<style>
-  :root {
-    --bg: #0a0a0a;
-    --bg-2: #111111;
-    --bg-3: #181818;
-    --line: #2b2b2b;
-    --text: #f2f2f2;
-    --muted: #9b9b9b;
-    --blue: #0a1fff;        /* electric blue: filled buttons, dots */
-    --blue-hover: #2a3cff;
-    --accent: #8792ff;      /* readable blue for text links on black */
-    --accent-dim: #3d4699;
-    --radius: 14px;
-    --max: 760px;
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  }
-  a { color: var(--accent); text-underline-offset: 3px; }
-  a:hover { color: #b3baff; }
-  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
-
-  /* Header */
-  header {
-    background:
-      linear-gradient(to bottom, rgba(10,10,10,0.5) 0%, rgba(10,10,10,0.75) 60%, var(--bg) 100%),
-      url("art/13.jpg") center 60% / cover no-repeat, var(--bg);
-    padding: 72px 0 48px;
-    text-align: center;
-    border-bottom: 1px solid var(--line);
-  }
-  .pfp {
-    width: clamp(180px, 46vw, 260px);
-    height: auto;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    object-fit: cover;
-    object-position: 50% 30%;
-    display: block;
-    margin: 0 auto 28px;
-    filter: grayscale(1) contrast(1.05);
-    border: 1px solid var(--line);
-    box-shadow: 0 0 0 8px var(--bg-2), 0 0 0 9px var(--line);
-    background: var(--bg-3);
-  }
-  h1 {
-    margin: 0;
-    font-size: clamp(2.2rem, 8vw, 3.2rem);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1.05;
-  }
-  .handle { margin: 8px 0 0; color: var(--muted); font-size: 0.95rem; }
-  .tagline {
-    margin: 14px 0 0;
-    color: var(--text);
-    font-size: 1.05rem;
-    font-weight: 500;
-  }
-  nav {
-    margin: 28px auto 0;
-    display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 4px;
-    padding: 5px;
-    background: rgba(10,10,10,0.7);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-  }
-  nav a {
-    color: var(--text);
-    text-decoration: none;
-    padding: 9px 14px;
-    border-radius: 10px;
-    font-size: 0.98rem;
-    font-weight: 500;
-  }
-  nav a:hover { background: var(--bg-3); color: var(--text); }
-
-  /* Sections */
-  section { padding: 56px 0; border-bottom: 1px solid var(--line); }
-  h2 {
-    margin: 0 0 20px;
-    font-size: clamp(1.9rem, 6vw, 2.4rem);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1.1;
-    color: var(--text);
-  }
-  h3 { margin: 0 0 6px; font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em; }
-  p { margin: 0 0 14px; }
-  .muted { color: var(--muted); }
-
-  /* Research card */
-  .card {
-    background: var(--bg-2);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 22px;
-  }
-  figure { margin: 18px 0 16px; }
-  figure img {
-    width: 100%;
-    height: auto;
-    display: block;
-    border-radius: 6px;
-    border: 1px solid var(--line);
-  }
-  figcaption { color: var(--muted); font-size: 0.88rem; margin-top: 8px; }
-  figure img { border-radius: 10px; }
-  dl.facts {
-    display: grid;
-    grid-template-columns: max-content 1fr;
-    gap: 4px 18px;
-    margin: 0 0 16px;
-    font-size: 0.95rem;
-  }
-  dl.facts dt { color: var(--muted); }
-  dl.facts dd { margin: 0; font-variant-numeric: tabular-nums; }
-  .status { list-style: none; padding: 0; margin: 0 0 16px; font-size: 0.95rem; }
-  .status li { padding: 4px 0 4px 18px; position: relative; }
-  .status li::before {
-    content: ""; position: absolute; left: 0; top: 0.8em;
-    width: 7px; height: 7px; border-radius: 50%;
-    border: 1px solid #555;
-  }
-  .status li.done::before { background: var(--blue); border-color: var(--blue); }
-  .button {
-    display: block;
-    text-align: center;
-    padding: 13px 18px;
-    background: var(--blue);
-    color: #fff;
-    border-radius: 12px;
-    text-decoration: none;
-    font-size: 1.02rem;
-    font-weight: 600;
-  }
-  .button:hover { background: var(--blue-hover); color: #fff; }
-  .button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-
-  /* Art gallery */
-  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .piece {
-    padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
-    background: var(--bg-2); cursor: zoom-in; display: block;
-  }
-  .piece.wide { grid-column: span 2; aspect-ratio: 2 / 1; }
-  .piece.sq { aspect-ratio: 1; }
-  .piece.banner { grid-column: 1 / -1; background: #6b6f78; }
-  .piece.banner img { height: auto; object-fit: contain; }
-  .piece img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  @media (min-width: 700px) {
-    .gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .piece.hero { grid-column: span 4; }
-    .piece.sq { aspect-ratio: auto; }
-  }
-  .piece:hover { border-color: #555; }
-  .piece:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  dialog#view {
-    padding: 0; border: 0; background: transparent; max-width: 96vw; max-height: 94vh;
-  }
-  dialog#view::backdrop { background: rgba(0,0,0,0.92); }
-  dialog#view img { display: block; max-width: 96vw; max-height: 88vh; width: auto; height: auto; border-radius: 6px; }
-  dialog#view button {
-    display: block; margin: 10px auto 0; min-height: 44px; padding: 0 20px;
-    background: var(--blue); color: #fff; border: 0; border-radius: 12px; font: inherit; font-weight: 600; cursor: pointer;
-  }
-  .wrap.wide-wrap { max-width: 1100px; }
-
-  /* Links */
-  .links { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-  .links a {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 14px 18px;
-    background: var(--bg-2);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    font-weight: 500;
-    text-decoration: none;
-    color: var(--text);
-  }
-  .links a span { color: var(--muted); font-size: 0.9rem; }
-  .links a:hover { border-color: #555; background: var(--bg-3); }
-
-  footer { padding: 32px 0 48px; color: #6f6f6f; font-size: 0.85rem; text-align: center; }
-
-  @media (max-width: 480px) {
-    body { font-size: 16px; }
-    header { padding: 52px 0 38px; }
-    section { padding: 44px 0; }
-    nav a { padding: 8px 10px; font-size: 0.92rem; }
-    dl.facts { grid-template-columns: 1fr; gap: 0; }
-    dl.facts dd { margin-bottom: 8px; }
-  }
-</style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<header>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="index.html">
+      <img src="pfp.jpg" alt="" width="32" height="32">
+      Emil van Dam
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Site">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="work.html">Work</a>
+      <a href="tools.html">Tools</a>
+      <a href="astronomy.html">Astronomy</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
   <div class="wrap">
     <img class="pfp" src="pfp.jpg" alt="Black-and-white portrait of Emil Ramon van Dam" width="260" height="260">
     <h1>Emil van Dam</h1>
@@ -260,9 +83,9 @@
       <a href="#links">Links</a>
     </nav>
   </div>
-</header>
+</div>
 
-<main>
+<main id="main">
   <section id="about">
     <div class="wrap">
       <h2>About</h2>
@@ -278,7 +101,7 @@
   <section id="art">
     <div class="wrap wide-wrap">
       <h2>Work</h2>
-      <p class="muted">Space scenes and spacecraft, built and rendered in Blender. Tap an image to view it large.</p>
+      <p class="muted">Space scenes and spacecraft, built and rendered in Blender. Tap an image to view it large. <a href="work.html">Open the full gallery</a>.</p>
       <div class="gallery">
         <button class="piece wide hero" type="button" data-full="art/01.jpg"><img src="art/01.jpg" alt="A giant banded planet with a large red storm hangs over a dark, rugged moon surface, with a small moon beside it" loading="lazy" width="1600" height="796"></button>
         <button class="piece wide" type="button" data-full="art/02.jpg"><img src="art/02.jpg" alt="A blue ocean world with white cloud bands and a bright sun glint" loading="lazy" width="1600" height="796"></button>
@@ -306,6 +129,7 @@
         <p>Converts procedural node graphs between Blender, Houdini and Unreal Engine 5, so a setup built in one program doesn't have to be rebuilt by hand in another. In development.</p>
         <a class="button" href="https://github.com/Plygonality/NodeBridge">View on GitHub →</a>
       </article>
+      <p class="muted" style="margin-top:16px"><a href="tools.html">See Plygon-mcp, WCSScene and related tools</a>.</p>
     </div>
   </section>
 
@@ -338,6 +162,7 @@
 
         <a class="button" href="https://github.com/Plygonality/TIC259784884-eclipsing-binary">View the repository →</a>
       </article>
+      <p class="muted" style="margin-top:16px"><a href="astronomy.html">Read the astronomy notes</a>.</p>
     </div>
   </section>
 
@@ -356,26 +181,30 @@
   </section>
 </main>
 
-<footer>
-  <div class="wrap">© 2026 Emil van Dam. All artwork rights reserved.</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <ul class="footer-nav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="work.html">Work</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="astronomy.html">Astronomy</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <p>© 2026 Emil van Dam. All artwork rights reserved.</p>
+  </div>
 </footer>
 
-<dialog id="view" aria-label="Artwork">
-  <img id="view-img" src="" alt="">
-  <button type="button" id="view-close">Close</button>
+<dialog id="lightbox" aria-label="Artwork">
+  <img id="view-img" alt="">
+  <p class="lightbox-caption"></p>
+  <div class="lightbox-bar">
+    <button type="button" data-prev>Previous</button>
+    <button type="button" data-close>Close</button>
+    <button type="button" data-next>Next</button>
+  </div>
 </dialog>
 
-<script>
-{
-  const d = document.getElementById('view'), im = document.getElementById('view-img');
-  document.querySelectorAll('.piece').forEach(b => b.addEventListener('click', () => {
-    const s = b.querySelector('img'); im.src = b.dataset.full; im.alt = s.alt;
-    if (d.showModal) d.showModal();
-  }));
-  document.getElementById('view-close').addEventListener('click', () => d.close());
-  d.addEventListener('click', e => { if (e.target === d) d.close(); });
-}
-</script>
-
+<script src="js/site.js"></script>
 </body>
 </html>
