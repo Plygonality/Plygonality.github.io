@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding an eclipsing binary in public TESS data | Emil van Dam</title>
+<meta name="description" content="How I found the eclipses of TIC 259784884, a pair of stars on a stretched 28.6-day orbit, and what still needs checking.">
+<meta name="author" content="Emil Ramon van Dam">
+<link rel="canonical" href="https://plygonality.github.io/blog/tic-259784884.html">
+<link rel="icon" href="../favicon.png" type="image/png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Finding an eclipsing binary in public TESS data | Emil van Dam">
+<meta property="og:description" content="How I found the eclipses of TIC 259784884, a pair of stars on a stretched 28.6-day orbit, and what still needs checking.">
+<meta property="og:url" content="https://plygonality.github.io/blog/tic-259784884.html">
+<meta property="og:image" content="https://plygonality.github.io/phase_plot_dark.png">
+<meta name="color-scheme" content="dark">
+<link rel="preload" href="../fonts/Achtkant-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../css/styles.css?v=8">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="../index.html">
+      <img src="../pfp.jpg" alt="" width="32" height="32">
+      Emil van Dam
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Site">
+      <a href="../index.html">Home</a>
+      <a href="../work.html">Work</a>
+      <a href="../tools.html">Tools</a>
+      <a href="../astronomy.html">Astronomy</a>
+      <a href="../blog.html" aria-current="true">Blog</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-hero">
+    <div class="wrap">
+      <p class="kicker"><a href="../blog.html">Blog</a> / Astronomy</p>
+      <h1>Finding an eclipsing binary in public TESS data</h1>
+      <p class="post-date">Emil van Dam · <time datetime="2026-12-22">22 December 2026</time></p>
+    </div>
+  </div>
+
+  <section>
+    <article class="wrap post">
+      <p>TIC 259784884 is a star in the southern constellation Indus. Every 28.6 days it gets about 2.4 percent dimmer for a few hours. Roughly 19 days later it dims again, this time by only 0.3 percent.</p>
+      <p>Those two dips mean it isn't one star but two, passing in front of each other as seen from Earth. I found them this month in public data from NASA's TESS telescope, and I haven't found any earlier report of them.</p>
+
+      <h2>888 light curves</h2>
+      <p>In December I searched public data from Hubble, Chandra, TESS, Gaia, WISE and gravitational-wave detectors for anything unusual. Most of what came up was already known or a false alarm.</p>
+      <p>The strongest result came from a set of 888 TESS light curves. A light curve is a record of a star's brightness over time, and for this star TESS took a measurement every two minutes. It was observed in seven separate periods between 2018 and 2026, which together caught four of the deep eclipses and seven of the shallow ones.</p>
+
+      <figure>
+        <img src="../phase_plot_dark.png" alt="Phase-folded TESS light curve of TIC 259784884, showing a 2.4 percent deep primary eclipse at phase 0 and a 0.3 percent deep secondary eclipse at phase 0.67" width="1350" height="1125">
+        <figcaption>All the TESS data stacked on one 28.63-day cycle. Phase 0 is the deep eclipse, and phase 1 is one full orbit later.</figcaption>
+      </figure>
+
+      <h2>The second eclipse is late</h2>
+      <p>If two stars circle each other on a round orbit, the eclipses are evenly spaced: the second comes exactly halfway, at phase 0.5. Here it comes at phase 0.670. The wait is about 19 days one way and nine and a half days the other.</p>
+      <p>That means the orbit is stretched. The stars speed up when they're close together and slow down when they're far apart, so one half of the trip takes longer than the other.</p>
+      <p>The shape of the eclipses shows it too. The shallow eclipse lasts about twice as long as the deep one, because it happens on the slow part of the orbit.</p>
+
+      <figure>
+          <svg class="orbit" viewBox="0 0 480 446" role="img" aria-labelledby="orbit-title">
+            <title id="orbit-title">Orbit seen from above. The primary eclipse happens where the stars are close together and moving fast, the secondary where they are far apart and moving slowly.</title>
+            <path d="M151.1 333.2 L153.8 334.9 L156.6 336.6 L159.4 338.1 L162.3 339.6 L165.2 341.1 L168.1 342.4 L171.1 343.7 L174.1 344.9 L177.1 346.1 L180.2 347.2 L183.4 348.2 L186.6 349.2 L189.8 350.0 L193.0 350.8 L196.4 351.6 L199.7 352.2 L203.1 352.8 L206.5 353.3 L210.0 353.7 L213.5 354.0 L217.0 354.3 L220.6 354.4 L224.2 354.5 L227.9 354.4 L231.6 354.3 L235.4 354.1 L239.2 353.8 L243.0 353.4 L246.8 352.8 L250.7 352.2 L254.7 351.4 L258.7 350.6 L262.7 349.6 L266.7 348.5 L270.8 347.3 L274.9 345.9 L279.0 344.4 L283.1 342.8 L287.3 341.0 L291.5 339.1 L295.7 337.0 L299.9 334.8 L304.1 332.4 L308.3 329.9 L312.6 327.2 L316.8 324.3 L321.0 321.2 L325.2 318.0 L329.3 314.5 L333.5 310.9 L337.6 307.1 L341.6 303.1 L345.6 298.8 L349.5 294.4 L353.4 289.8 L357.1 284.9 L360.8 279.9 L364.3 274.6 L367.7 269.1 L371.0 263.4 L374.1 257.5 L377.0 251.3 L379.8 245.0 L382.3 238.5 L384.6 231.8 L386.7 224.9 L388.5 217.8 L390.1 210.5 L391.3 203.2 L392.3 195.6 L392.9 188.0 L393.1 180.2 L393.0 172.4 L392.5 164.6 L391.7 156.7 L390.4 148.8 L388.7 140.9 L386.6 133.1 L384.1 125.3 L381.1 117.7 L377.7 110.3 L373.9 103.0 L369.6 95.9 L364.9 89.1 L359.8 82.6 L354.4 76.4 L348.5 70.5 L342.3 65.0 L335.7 59.9 L328.9 55.2 L321.8 51.0 L314.4 47.2 L306.8 43.8 L299.0 41.0 L291.1 38.6 L283.0 36.7 L274.9 35.3 L266.7 34.4 L258.4 34.0 L250.2 34.0 L242.1 34.5 L234.0 35.5 L226.0 36.8 L218.2 38.6 L210.5 40.8 L202.9 43.3 L195.6 46.2 L188.5 49.4 L181.5 52.8 L174.9 56.6 L168.4 60.6 L162.2 64.8 L156.3 69.3 L150.6 73.9 L145.2 78.7 L140.1 83.6 L135.3 88.7 L130.7 93.8 L126.3 99.0 L122.3 104.3 L118.5 109.7 L114.9 115.1 L111.6 120.5 L108.5 126.0 L105.7 131.4 L103.1 136.8 L100.7 142.2 L98.6 147.6 L96.6 153.0 L94.9 158.3 L93.3 163.6 L91.9 168.8 L90.7 174.0 L89.7 179.1 L88.9 184.1 L88.2 189.1 L87.6 194.0 L87.2 198.8 L87.0 203.6 L86.9 208.3 L86.9 212.9 L87.0 217.4 L87.3 221.8 L87.7 226.2 L88.2 230.5 L88.7 234.7 L89.4 238.8 L90.2 242.9 L91.1 246.8 L92.1 250.7 L93.1 254.5 L94.3 258.3 L95.5 261.9 L96.8 265.5 L98.2 269.0 L99.6 272.4 L101.1 275.7 L102.7 279.0 L104.4 282.2 L106.1 285.3 L107.8 288.4 L109.7 291.3 L111.5 294.2 L113.5 297.1 L115.5 299.8 L117.5 302.5 L119.6 305.2 L121.8 307.7 L123.9 310.2 L126.2 312.6 L128.5 315.0 L130.8 317.3 L133.2 319.5 L135.6 321.7 L138.1 323.7 L140.6 325.8 L143.2 327.7 L145.8 329.6 L148.4 331.5 Z" fill="none" stroke="#6f6f6f" stroke-width="1.2"/>
+            <line x1="200.7" y1="44.1" x2="200.7" y2="412" stroke="#6f6f6f" stroke-width="1.2" stroke-dasharray="4 5"/>
+            <g fill="#9b9b9b"><circle cx="254.3" cy="351.5" r="2.6"/><circle cx="299.7" cy="334.9" r="2.6"/><circle cx="334.8" cy="309.7" r="2.6"/><circle cx="360.3" cy="280.4" r="2.6"/><circle cx="377.7" cy="249.8" r="2.6"/><circle cx="388.1" cy="219.4" r="2.6"/><circle cx="392.7" cy="190.0" r="2.6"/><circle cx="392.3" cy="162.4" r="2.6"/><circle cx="387.7" cy="136.8" r="2.6"/><circle cx="379.3" cy="113.6" r="2.6"/><circle cx="367.6" cy="92.9" r="2.6"/><circle cx="353.1" cy="75.0" r="2.6"/><circle cx="336.1" cy="60.1" r="2.6"/><circle cx="316.9" cy="48.4" r="2.6"/><circle cx="295.8" cy="40.0" r="2.6"/><circle cx="273.2" cy="35.1" r="2.6"/><circle cx="249.3" cy="34.1" r="2.6"/><circle cx="224.5" cy="37.1" r="2.6"/><circle cx="199.3" cy="44.7" r="2.6"/><circle cx="174.1" cy="57.1" r="2.6"/><circle cx="149.6" cy="74.8" r="2.6"/><circle cx="126.8" cy="98.5" r="2.6"/><circle cx="107.2" cy="128.6" r="2.6"/><circle cx="92.7" cy="165.6" r="2.6"/><circle cx="86.9" cy="209.6" r="2.6"/><circle cx="94.4" cy="258.6" r="2.6"/><circle cx="120.7" cy="306.4" r="2.6"/><circle cx="166.2" cy="341.5" r="2.6"/></g>
+            <circle cx="200.7" cy="255.7" r="13" fill="#f2f2f2"/>
+            <circle cx="200.7" cy="352.4" r="7" fill="#5b78ff"/>
+            <circle cx="200.7" cy="44.1" r="7" fill="#5b78ff"/>
+            <g fill="#f2f2f2" font-size="15">
+              <text x="216.7" y="376.4">Primary eclipse</text>
+              <text x="188" y="30" text-anchor="end">Secondary eclipse</text>
+              <text x="200.7" y="436" text-anchor="middle" fill="#9b9b9b">To Earth</text>
+            </g>
+          </svg>
+        <figcaption>The orbit from above, drawn to scale from the Gaia values, with one star held still. The grey dots are one day apart. The sizes of the stars are not to scale.</figcaption>
+      </figure>
+
+      <h2>Gaia had already measured the orbit</h2>
+      <p>The best check came from a different telescope. ESA's Gaia mission doesn't only map positions. It also measures how fast stars move towards and away from us, and it had already listed this star as a binary, with an orbit of its own.</p>
+
+      <table class="post-table">
+        <thead><tr><th scope="col"></th><th scope="col">TESS eclipses</th><th scope="col">Gaia DR3 orbit</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Period</th><td>28.63463 days</td><td>28.650 ± 0.012 days</td></tr>
+          <tr><th scope="row">Second eclipse</th><td>Phase 0.670</td><td>Phase 0.661 (predicted)</td></tr>
+          <tr><th scope="row">Eccentricity</th><td>Not circular</td><td>0.442 ± 0.021</td></tr>
+        </tbody>
+      </table>
+
+      <p>Gaia measured motion and TESS measured brightness, and the two agree closely. The periods differ by 0.015 days, about 1.3 times Gaia's stated uncertainty. An eccentricity of 0 is a perfect circle, so 0.44 is strongly stretched.</p>
+
+      <h2>What is new, and what isn't</h2>
+      <p>The binary itself isn't new, because Gaia had already found it. What appears to be new is that the two stars eclipse each other. On 19 December 2026 I checked VSX, GCVS, ASAS-SN, Gaia's variable star data, SIMBAD and ADS, and none of them listed the star as variable.</p>
+      <p>Eclipses matter because they make a binary measurable. Combined with speeds from spectra, they can give the sizes and masses of the stars. I haven't done that yet, so I can't say what kind of stars these are.</p>
+
+      <h2>What happens next</h2>
+      <ul class="status">
+        <li class="done">Reported to the AAVSO's variable star team by email on 19 December 2026</li>
+        <li>Submission to VSX, the international variable star index: waiting for an account</li>
+        <li>A short Research Note (RNAAS): planned</li>
+      </ul>
+      <p>Until someone else has checked it, treat this as a well-supported find and not a confirmed one. If you observe eclipsing binaries, or spot a mistake, please <a href="mailto:er.vandam.3d@gmail.com">email me</a>.</p>
+
+      <h2>Data and credits</h2>
+      <dl class="facts">
+        <dt>Names</dt><dd>TIC 259784884, Gaia DR3 6403954258773075328, UCAC4 143-216099</dd>
+        <dt>Position</dt><dd>21h 34m 28.55s, −61° 34′ 58.2″ (J2000)</dd>
+        <dt>Primary eclipse</dt><dd>BJD 2458347.1840 + 28.63463 × E</dd>
+        <dt>Data</dt><dd>TESS SPOC two-minute light curves, sectors 1, 67 and 101–105 (Ricker et al. 2014); Gaia DR3 (Gaia Collaboration 2023)</dd>
+      </dl>
+      <p class="muted">I design and direct my astronomy projects, and use AI assistance for the code, data analysis and writing.</p>
+      <p><a class="button" href="https://github.com/Plygonality/TIC259784884-eclipsing-binary">View the repository</a></p>
+    </article>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <ul class="footer-nav">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../work.html">Work</a></li>
+      <li><a href="../tools.html">Tools</a></li>
+      <li><a href="../astronomy.html">Astronomy</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+    <p>© 2026 Emil van Dam. All artwork rights reserved.</p>
+  </div>
+</footer>
+
+<script src="../js/site.js"></script>
+</body>
+</html>
