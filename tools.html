@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=5">
+<link rel="stylesheet" href="css/styles.css?v=6">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -45,7 +45,7 @@
 
 <main id="main">
   <div class="page-hero">
-    <div class="wrap">
+    <div class="wrap wide-wrap">
       <p class="kicker"><span>03</span> / Tools</p>
       <h1>Open-source tools</h1>
       <p class="lede">Pipeline tools for 3D software, plus astronomy software used with public telescope archives.</p>
@@ -53,10 +53,11 @@
   </div>
 
   <section>
-    <div class="wrap">
+    <div class="wrap wide-wrap">
       <p class="section-label"><span>01</span> / 3D tools</p>
       <h2>Procedural and scene tools</h2>
 
+      <div class="card-grid two">
       <article class="card">
         <h3>NodeBridge</h3>
         <p>Converts procedural node graphs between Blender, Houdini and Unreal Engine 5, so a setup built in one program doesn't have to be rebuilt by hand in another. In development.</p>
@@ -74,14 +75,16 @@
         <p>Brings telescope images and source catalogues into Blender, with positions checked against their real sky coordinates.</p>
         <a class="button" href="https://github.com/Plygonality/WCSScene">View on GitHub</a>
       </article>
+      </div>
     </div>
   </section>
 
   <section>
-    <div class="wrap">
+    <div class="wrap wide-wrap">
       <p class="section-label"><span>02</span> / Astronomy tools</p>
       <h2>Archive and Roman tools</h2>
 
+      <div class="card-grid two">
       <article class="card">
         <h3>ASTRON</h3>
         <p>Open-source Python software that reads data from Roman, JWST, Hubble, TESS and other observatories into one common format. It detects and measures sources, ranks the unusual ones, tests how reliable the detections are and keeps a record of every candidate. It is an early version.</p>
@@ -99,14 +102,16 @@
         <p>Earlier Nancy Grace Roman Space Telescope tool for measuring how many sources a search misses.</p>
         <a class="button" href="https://github.com/Plygonality/RomanRecover">View on GitHub</a>
       </article>
+      </div>
     </div>
   </section>
 
   <section>
-    <div class="wrap">
+    <div class="wrap wide-wrap">
       <p class="section-label"><span>03</span> / Skills</p>
       <h2>Practice and tooling</h2>
 
+      <div class="card-grid two">
       <article class="card">
         <h3>3D and procedural</h3>
         <dl class="facts">
@@ -142,6 +147,7 @@
           <dt>Astrometry and visualization</dt><dd>World Coordinate System (WCS) projection and importing real telescope imagery and sky catalogues into Blender (WCSScene)</dd>
         </dl>
       </article>
+      </div>
     </div>
   </section>
 </main>
