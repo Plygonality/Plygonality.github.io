@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plygon-mcp 0.2.5: look, but don't touch | Emil van Dam</title>
+<meta name="description" content="A read-only mode for all seven programs, and a way for the agent to undo its own last step in three of them.">
+<meta name="author" content="Emil Ramon van Dam">
+<link rel="canonical" href="https://plygonality.github.io/blog/plygon-mcp-0-2-5.html">
+<link rel="icon" href="../favicon.png" type="image/png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Plygon-mcp 0.2.5: look, but don&#x27;t touch | Emil van Dam">
+<meta property="og:description" content="A read-only mode for all seven programs, and a way for the agent to undo its own last step in three of them.">
+<meta property="og:url" content="https://plygonality.github.io/blog/plygon-mcp-0-2-5.html">
+<meta property="og:image" content="https://plygonality.github.io/art/blog/plygon-mcp-chess-1600.jpg">
+<meta name="color-scheme" content="dark">
+<link rel="preload" href="../fonts/Achtkant-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../css/styles.css?v=11">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="../index.html">
+      <img src="../pfp.jpg" alt="" width="32" height="32">
+      Emil van Dam
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Site">
+      <a href="../index.html">Home</a>
+      <a href="../work.html">Work</a>
+      <a href="../tools.html">Tools</a>
+      <a href="../astronomy.html">Astronomy</a>
+      <a href="../blog.html" aria-current="true">Blog</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-hero">
+    <div class="wrap">
+      <p class="kicker"><a href="../blog.html">Blog</a> / Tools</p>
+      <h1>Plygon-mcp 0.2.5: look, but don't touch</h1>
+      <p class="post-date">Emil van Dam · <time datetime="2026-12-07">7 December 2026</time></p>
+    </div>
+  </div>
+
+  <section>
+    <article class="wrap post">
+      <p>An agent that can edit your scene can also ruin it. Version 0.2.5 adds two safety nets: a mode where it can only look, and a way to take back its last step.</p>
+
+      <h2>Read-only mode</h2>
+      <p>Every tool is now marked as either "read" or "write". Turn on read-only mode, and the agent can still inspect the scene and take screenshots, but every tool that changes something is refused. That includes running code.</p>
+      <p>It works in all seven programs. You switch it on with one setting in the server's configuration:</p>
+      <pre><code>PLYGON_READ_ONLY=1</code></pre>
+      <p>This is useful when you want advice on a scene without risking it. An automatic test fails if a new tool is added without a mark, so nothing slips through unnoticed.</p>
+
+      <h2>Undo for the agent</h2>
+      <p>In Blender, Houdini and Unreal, each change is now its own undo step, and the agent has a tool to take back its last one. After a change it can also get a short list of what was added, removed, renamed or modified.</p>
+      <p>There's one catch in Blender. It has a single undo history for everything, so if you edit something after the agent did, your edit is undone first.</p>
+      <p>Undo also doesn't touch files. Anything the agent exported or saved stays on your disk.</p>
+
+      <h2>Why not everywhere</h2>
+      <p>SOLIDWORKS, Painter and Designer have no reliable, documented way to undo from a script. ZBrush only has its own single undo shortcut. So these four have read-only mode, but not the new undo tool.</p>
+
+      <h2>Credit</h2>
+      <p>Read-only mode, one undo step per change and the list of changes follow the design of <a href="https://github.com/EL4CTEO/rust-blender-mcp">rust-blender-mcp</a> by EL4CTEO. No code was copied.</p>
+
+      <p class="muted">I direct this project. The code is written with Cursor's AI agents, and I use AI assistance for the writing.</p>
+      <p><a class="button" href="https://github.com/Plygonality/Plygon-mcp/releases/tag/v0.2.5">View this version on GitHub</a></p>
+    </article>
+  </section>
+
+  <nav class="project-nav" aria-label="Plygon-mcp versions">
+    <div class="wrap">
+      <a href="plygon-mcp-0-2-4.html"><span>Previous version</span>0.2.3 and 0.2.4</a>
+    </div>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <ul class="footer-nav">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../work.html">Work</a></li>
+      <li><a href="../tools.html">Tools</a></li>
+      <li><a href="../astronomy.html">Astronomy</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+    <p>© 2026 Emil van Dam. All artwork rights reserved.</p>
+  </div>
+</footer>
+
+<script src="../js/site.js"></script>
+</body>
+</html>
