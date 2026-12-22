@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Second by ten minutes: the fading light of AT 2026anlz | Emil van Dam</title>
-<meta name="description" content="How I found a fading point of light in the Roman telescope&#x27;s first public data, and why someone else&#x27;s name comes first.">
+<title>AT 2026anlz, a transient in the Roman commissioning data | Emil van Dam</title>
+<meta name="description" content="A fading point source in the COSMOS field that I reported to TNS ten minutes after someone else did.">
 <meta name="author" content="Emil Ramon van Dam">
 <link rel="canonical" href="https://plygonality.github.io/blog/at-2026anlz.html">
 <link rel="icon" href="../favicon.png" type="image/png">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Second by ten minutes: the fading light of AT 2026anlz | Emil van Dam">
-<meta property="og:description" content="How I found a fading point of light in the Roman telescope&#x27;s first public data, and why someone else&#x27;s name comes first.">
+<meta property="og:title" content="AT 2026anlz, a transient in the Roman commissioning data | Emil van Dam">
+<meta property="og:description" content="A fading point source in the COSMOS field that I reported to TNS ten minutes after someone else did.">
 <meta property="og:url" content="https://plygonality.github.io/blog/at-2026anlz.html">
 <meta property="og:image" content="https://plygonality.github.io/art/11.jpg">
 <meta name="color-scheme" content="dark">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../css/styles.css?v=11">
+<link rel="stylesheet" href="../css/styles.css?v=12">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -48,28 +48,23 @@
   <div class="page-hero">
     <div class="wrap">
       <p class="kicker"><a href="../blog.html">Blog</a> / Astronomy</p>
-      <h1>Second by ten minutes: the fading light of AT 2026anlz</h1>
+      <h1>AT 2026anlz, a transient in the Roman commissioning data</h1>
       <p class="post-date">Emil van Dam · <time datetime="2026-12-15">15 December 2026</time></p>
     </div>
   </div>
 
   <section>
     <article class="wrap post">
-      <p>On 15 December 2026, at 16:00:53 UT, I reported a new object to the Transient Name Server, the official register for things that appear and fade in the sky. Someone else had reported the same object 10 minutes and 35 seconds earlier.</p>
-      <p>It's now called AT 2026anlz. The first report came from Quinten Tomaro and mine was the second. This is what I found, and why coming second is still useful.</p>
-
-      <h2>A new telescope's test images</h2>
-      <p>NASA's Nancy Grace Roman Space Telescope launched on 30 August 2026. Before a telescope starts its real work it takes test images, and in early December those became public.</p>
+      <p>AT 2026anlz is a point source in the COSMOS field that faded by almost two magnitudes between late October and early December. I found it in the public commissioning data of the Nancy Grace Roman Space Telescope and reported it to the Transient Name Server on 15 December at 16:00:53 UT.</p>
+      <p>Quinten Tomaro had reported it at 15:50:18. So he has the discovery, and mine is the second report, ten and a half minutes later.</p>
 
       <figure>
         <img src="../art/11.jpg" alt="Blender render of the Roman Space Telescope, with a crinkled silver sunshield and an open hexagonal baffle" loading="lazy" width="1600" height="796">
-        <figcaption>My Blender render of the Roman Space Telescope.</figcaption>
+        <figcaption>My Blender render of Roman.</figcaption>
       </figure>
 
-      <p>Some of those images show the COSMOS field, a patch of sky that astronomers have studied for years. Roman had looked at it on several dates, so I could compare the visits and search for anything that had changed.</p>
-
-      <h2>A point of light that fades</h2>
-      <p>One small point of light was clearly getting fainter. I measured it in all 24 exposures that covered the spot, taken on three dates over 45 days.</p>
+      <h2>The data</h2>
+      <p>The position is covered by 24 exposures, taken on 24 October, 12 November and 8 December. I measured the brightness in each of them with forced PSF photometry.</p>
 
       <figure>
         <svg class="orbit" viewBox="0 0 480 280" font-size="14" role="img" aria-labelledby="lc-title">
@@ -77,29 +72,19 @@
           <text x="78" y="14" fill="#9b9b9b">Magnitude (lower on the chart is fainter)</text>
           <line x1="78" x2="406" y1="28.0" y2="28.0" stroke="#2a2a2a"/><text x="68" y="33.0" text-anchor="end" fill="#9b9b9b">23</text><line x1="78" x2="406" y1="74.7" y2="74.7" stroke="#2a2a2a"/><text x="68" y="79.7" text-anchor="end" fill="#9b9b9b">23.5</text><line x1="78" x2="406" y1="121.3" y2="121.3" stroke="#2a2a2a"/><text x="68" y="126.3" text-anchor="end" fill="#9b9b9b">24</text><line x1="78" x2="406" y1="168.0" y2="168.0" stroke="#2a2a2a"/><text x="68" y="173.0" text-anchor="end" fill="#9b9b9b">24.5</text><line x1="78" x2="406" y1="214.7" y2="214.7" stroke="#2a2a2a"/><text x="68" y="219.7" text-anchor="end" fill="#9b9b9b">25</text><text x="92.0" y="264" text-anchor="middle" fill="#9b9b9b">24 Oct</text><text x="218.7" y="264" text-anchor="middle" fill="#9b9b9b">12 Nov</text><text x="392.0" y="264" text-anchor="middle" fill="#9b9b9b">8 Dec</text><polyline points="92.0,49.5 218.7,164.3 392.0,219.3" fill="none" stroke="#7d95ff" stroke-width="2"/><circle cx="92.0" cy="49.5" r="5" fill="#7d95ff"/><circle cx="218.7" cy="164.3" r="5" fill="#7d95ff"/><circle cx="392.0" cy="219.3" r="5" fill="#7d95ff"/><text x="406.0" y="224.3" fill="#7d95ff">F062</text><polyline points="92.0,61.6 218.7,105.5 392.0,171.7" fill="none" stroke="#ef8a4c" stroke-width="2"/><circle cx="92.0" cy="61.6" r="5" fill="#ef8a4c"/><circle cx="218.7" cy="105.5" r="5" fill="#ef8a4c"/><circle cx="392.0" cy="171.7" r="5" fill="#ef8a4c"/><text x="406.0" y="176.7" fill="#ef8a4c">F158</text>
         </svg>
-        <figcaption>Brightness on each date in two Roman filters. F062 is mostly visible red light, F158 is infrared. Values are the median of each visit.</figcaption>
+        <figcaption>Median per visit, in AB magnitudes. F062 is roughly red visible light, F158 is near-infrared.</figcaption>
       </figure>
 
-      <p>In visible light it became more than five times fainter. In infrared it became about three times fainter, so it also turned redder as it faded. Even at its brightest it was several million times too faint to see with the naked eye.</p>
+      <p>In F062 it went from 23.23 to 25.05, which is a bit more than five times fainter. F158 dropped about three times. It got redder along the way.</p>
+      <p>The flux calibration of the commissioning data is still preliminary, so allow for around 0.1 mag of systematic error.</p>
 
-      <h2>Checking that it's real</h2>
-      <p>Test data is full of things that look like discoveries: cosmic rays, reflections and detector faults. Three checks suggest this one is real.</p>
-      <ul>
-        <li>The Roman team's own automatic catalogue had picked it up in 23 of the 24 exposures.</li>
-        <li>Older catalogues of the same spot show nothing there. I checked COSMOS2020, Gaia, Pan-STARRS, SDSS, 2MASS and WISE.</li>
-        <li>An independent expert took a brief look and judged it probably real.</li>
-      </ul>
+      <h2>Is it real?</h2>
+      <p>Probably. STScI's own source catalogue has it in 23 of the 24 exposures. There's nothing at that position in COSMOS2020, Gaia DR3, Pan-STARRS, SDSS, 2MASS or WISE. An independent expert had a brief look and also said probably real. And two people reporting the same position about ten minutes apart helps.</p>
+      <p><strong>Update, 18 December:</strong> RAPID has now reported it as well.</p>
 
-      <h2>Ten minutes and 35 seconds</h2>
-      <p>By the time my report arrived, the object was already in the register.</p>
-      <p>Coming second means I'm not the discoverer. It also means that people working separately found the same point of light in the same place, which is strong evidence that it's real.</p>
-      <p><strong>Update, 18 December 2026:</strong> RAPID, a team that searches Roman's images for changes, has now reported it too.</p>
+      <h2>What is it?</h2>
+      <p>Unknown. There's a galaxy 3.0 arcseconds away (COSMOS2020 734445, photometric redshift 0.25). If the source belongs to it, the absolute magnitude is around −17.3, which would fit a supernova, and so would the fading and reddening. The association isn't proven though, and without a spectrum it stays AT and not SN.</p>
 
-      <h2>What it might be</h2>
-      <p>I don't know yet. A supernova, the explosion of a star, would fit something that fades and reddens over weeks. There's a galaxy 3 arcseconds away on the sky, at a distance its light would take roughly three billion years to cross. If the object belongs to that galaxy, its brightness would fit a supernova too.</p>
-      <p>But being close together on the sky doesn't prove they belong together, and only a spectrum can show what the object is. That's why its name starts with AT, for astronomical transient, and not SN for supernova.</p>
-
-      <h2>Data and credits</h2>
       <dl class="facts">
         <dt>Names</dt><dd>AT 2026anlz. My own label was NGRST-G-T1-02</dd>
         <dt>Position</dt><dd>10h 00m 38.89s, +02° 07′ 01.3″ (J2000)</dd>
@@ -107,8 +92,8 @@
         <dt>My report</dt><dd>15 December 2026, 16:00:53 UT</dd>
         <dt>Data</dt><dd>Public Roman commissioning data from the MAST archive, programme 1049. The brightness calibration is preliminary, to about 0.1 magnitude</dd>
       </dl>
-      <p class="muted">I design and direct my astronomy projects, and use AI assistance for the code, data analysis and writing.</p>
-      <p><a class="button" href="https://www.wis-tns.org/object/2026anlz">View the TNS entry</a></p>
+      <p class="muted">Code, analysis and text were done with AI assistance. Project design and direction are mine.</p>
+      <p><a class="button" href="https://www.wis-tns.org/object/2026anlz">TNS entry</a></p>
     </article>
   </section>
 </main>

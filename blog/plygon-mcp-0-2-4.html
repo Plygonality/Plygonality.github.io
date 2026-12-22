@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plygon-mcp 0.2.4: ZBrush and Substance, as experiments | Emil van Dam</title>
-<meta name="description" content="Three new bridges in one day bring the total to seven programs. All three are experimental, and this is why.">
+<title>Plygon-mcp 0.2.3 and 0.2.4: ZBrush, Painter and Designer | Emil van Dam</title>
+<meta name="description" content="Three experimental bridges, which brings the total to seven programs.">
 <meta name="author" content="Emil Ramon van Dam">
 <link rel="canonical" href="https://plygonality.github.io/blog/plygon-mcp-0-2-4.html">
 <link rel="icon" href="../favicon.png" type="image/png">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Plygon-mcp 0.2.4: ZBrush and Substance, as experiments | Emil van Dam">
-<meta property="og:description" content="Three new bridges in one day bring the total to seven programs. All three are experimental, and this is why.">
+<meta property="og:title" content="Plygon-mcp 0.2.3 and 0.2.4: ZBrush, Painter and Designer | Emil van Dam">
+<meta property="og:description" content="Three experimental bridges, which brings the total to seven programs.">
 <meta property="og:url" content="https://plygonality.github.io/blog/plygon-mcp-0-2-4.html">
 <meta property="og:image" content="https://plygonality.github.io/art/blog/plygon-mcp-chess-1600.jpg">
 <meta name="color-scheme" content="dark">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../css/styles.css?v=11">
+<link rel="stylesheet" href="../css/styles.css?v=12">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -48,14 +48,14 @@
   <div class="page-hero">
     <div class="wrap">
       <p class="kicker"><a href="../blog.html">Blog</a> / Tools</p>
-      <h1>Plygon-mcp 0.2.4: ZBrush and Substance, as experiments</h1>
+      <h1>Plygon-mcp 0.2.3 and 0.2.4: ZBrush, Painter and Designer</h1>
       <p class="post-date">Emil van Dam · <time datetime="2026-12-03">3 December 2026</time></p>
     </div>
   </div>
 
   <section>
     <article class="wrap post">
-      <p>Two versions landed today. 0.2.3 adds ZBrush, and 0.2.4 adds Substance 3D Painter and Substance 3D Designer. That makes seven programs, from sculpting to texturing to the game engine.</p>
+      <p>ZBrush went in as 0.2.3 and both Substance programs as 0.2.4, merged on the same evening. All three are experimental.</p>
 
       <table class="post-table">
         <thead><tr><th scope="col">Program</th><th scope="col">Since</th><th scope="col">Tools</th></tr></thead>
@@ -70,18 +70,16 @@
         </tbody>
       </table>
 
-      <h2>Why ZBrush is an experiment</h2>
-      <p>A bridge needs a regular moment to ask "is there a new request?" without freezing the program. Most 3D programs offer one. ZBrush doesn't.</p>
-      <p>On Windows I use a timer that Maxon, the maker of ZBrush, doesn't document. It could stop working after an update. If it fails, there's a button in ZBrush that keeps the bridge running by hand.</p>
+      <h2>ZBrush</h2>
+      <p>ZBrush has no per-tick callback, and its Python API can't be called from a background thread, so there's no clean way to check for incoming requests. On Windows the listener uses <code>SetTimer</code> on the UI thread. Maxon doesn't document or support that, so a ZBrush update could break it. The fallback is a Serve button that runs a loop until you stop it.</p>
+      <p>You need the full ZBrush 2026 or newer. ZBrushCore won't work.</p>
 
-      <h2>Why Substance is an experiment</h2>
-      <p>Painter and Designer do have official ways to run scripts, but with gaps. I found no documented way to undo a step from a script. Painter also has no documented function for a viewport screenshot, so the bridge captures the program's main window in both.</p>
-
-      <h2>What "experimental" means here</h2>
-      <p>These bridges can break, and they can change without warning. Work on a copy of your file, and start with something small. If something fails, <a href="https://github.com/Plygonality/Plygon-mcp/issues">open an issue</a> and tell me which version of the program you use.</p>
-
-      <p class="muted">I direct this project. The code is written with Cursor's AI agents, and I use AI assistance for the writing.</p>
-      <p><a class="button" href="https://github.com/Plygonality/Plygon-mcp/releases/tag/v0.2.4">View this version on GitHub</a></p>
+      <h2>Painter and Designer</h2>
+      <p>These use Adobe's own Python APIs with a Qt timer on the UI thread, which is a lot less hacky. Edits are grouped for undo, but neither API documents a way to trigger an undo from a script. Painter has no documented viewport capture either. Screenshots in both are a grab of the main window, interface and all.</p>
+      <p>Baking in Painter is asynchronous, so the agent gets a reply before the bake is finished.</p>
+      <p>If something breaks, <a href="https://github.com/Plygonality/Plygon-mcp/issues">open an issue</a> with your version number.</p>
+      <p class="muted">The code is written with Cursor's agents under my direction. This post was written with AI help too.</p>
+      <p><a class="button" href="https://github.com/Plygonality/Plygon-mcp/releases/tag/v0.2.4">0.2.4 on GitHub</a></p>
     </article>
   </section>
 

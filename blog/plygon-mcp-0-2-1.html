@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plygon-mcp 0.2.1: from art to engineering with SOLIDWORKS | Emil van Dam</title>
-<meta name="description" content="The third bridge connects an AI agent to SOLIDWORKS, a program that works in a different way from Blender and Houdini.">
+<title>Plygon-mcp 0.2.1: SOLIDWORKS | Emil van Dam</title>
+<meta name="description" content="A third bridge, for SOLIDWORKS 2022 and newer on Windows.">
 <meta name="author" content="Emil Ramon van Dam">
 <link rel="canonical" href="https://plygonality.github.io/blog/plygon-mcp-0-2-1.html">
 <link rel="icon" href="../favicon.png" type="image/png">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Plygon-mcp 0.2.1: from art to engineering with SOLIDWORKS | Emil van Dam">
-<meta property="og:description" content="The third bridge connects an AI agent to SOLIDWORKS, a program that works in a different way from Blender and Houdini.">
+<meta property="og:title" content="Plygon-mcp 0.2.1: SOLIDWORKS | Emil van Dam">
+<meta property="og:description" content="A third bridge, for SOLIDWORKS 2022 and newer on Windows.">
 <meta property="og:url" content="https://plygonality.github.io/blog/plygon-mcp-0-2-1.html">
 <meta property="og:image" content="https://plygonality.github.io/art/blog/plygon-mcp-chess-1600.jpg">
 <meta name="color-scheme" content="dark">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../css/styles.css?v=11">
+<link rel="stylesheet" href="../css/styles.css?v=12">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -48,35 +48,19 @@
   <div class="page-hero">
     <div class="wrap">
       <p class="kicker"><a href="../blog.html">Blog</a> / Tools</p>
-      <h1>Plygon-mcp 0.2.1: from art to engineering with SOLIDWORKS</h1>
+      <h1>Plygon-mcp 0.2.1: SOLIDWORKS</h1>
       <p class="post-date">Emil van Dam · <time datetime="2026-11-02">2 November 2026</time></p>
     </div>
   </div>
 
   <section>
     <article class="wrap post">
-      <p>Version 0.2.1 adds a third program: SOLIDWORKS. Blender and Houdini are made for artists. SOLIDWORKS is made for engineers, and it asks for a different approach.</p>
-
-      <h2>Outside looking in</h2>
-      <p>Blender and Houdini both have Python built in, so the bridge can run inside them. SOLIDWORKS doesn't. Here the listener is a separate Windows program that connects to a SOLIDWORKS window you've already opened.</p>
-      <p>For the agent, nothing changes. It still inspects, edits, takes a screenshot and exports.</p>
-
-      <h2>Tools that fit the program</h2>
-      <p>The bridge has 14 tools. Some are the same everywhere, but others only make sense for engineering:</p>
-      <ul>
-        <li>list the features a part is built from</li>
-        <li>read its mass properties</li>
-        <li>read and set custom properties, such as a part number</li>
-        <li>create a box with exact dimensions</li>
-        <li>rebuild, save and export the document</li>
-      </ul>
-      <p>For anything beyond that, the agent can run code, as in the other bridges.</p>
-
-      <h2>What to know first</h2>
-      <p>It works on Windows only, with SOLIDWORKS 2022 or newer. Changes made by the agent aren't grouped into one undo step, so save a copy before you let it edit a part you care about.</p>
-
-      <p class="muted">I direct this project. The code is written with Cursor's AI agents, and I use AI assistance for the writing.</p>
-      <p><a class="button" href="https://github.com/Plygonality/Plygon-mcp/releases/tag/v0.2.1">View this version on GitHub</a></p>
+      <p>0.2.1 adds SOLIDWORKS. It has no embedded Python like Blender and Houdini, so this listener runs as a separate process and attaches to the SOLIDWORKS window you already have open, through the COM API.</p>
+      <p>There are 14 tools. Besides the usual ping, screenshot, save, export and code execution, the agent can list features, read mass properties, read and set custom properties, create an extruded box, and rebuild the document.</p>
+      <p>The box is the only geometry with its own tool so far. Anything more complex goes through <code>execute_solidworks_code</code>.</p>
+      <p>Windows only, SOLIDWORKS 2022 or newer. Edits aren't grouped into a single undo step, so undoing one agent action can take a few presses. Work on a copy.</p>
+      <p class="muted">The code is written with Cursor's agents under my direction. This post was written with AI help too.</p>
+      <p><a class="button" href="https://github.com/Plygonality/Plygon-mcp/releases/tag/v0.2.1">0.2.1 on GitHub</a></p>
     </article>
   </section>
 

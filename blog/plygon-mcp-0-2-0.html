@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plygon-mcp 0.2.0: fixing what real use broke | Emil van Dam</title>
-<meta name="description" content="A frozen Houdini, a security hole and a chess set: what two months of real use changed in Plygon-mcp.">
+<title>Plygon-mcp 0.2.0 | Emil van Dam</title>
+<meta name="description" content="Security fix for the Blender and Houdini listeners, a Houdini deadlock, and a lot of smaller repairs.">
 <meta name="author" content="Emil Ramon van Dam">
 <link rel="canonical" href="https://plygonality.github.io/blog/plygon-mcp-0-2-0.html">
 <link rel="icon" href="../favicon.png" type="image/png">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Plygon-mcp 0.2.0: fixing what real use broke | Emil van Dam">
-<meta property="og:description" content="A frozen Houdini, a security hole and a chess set: what two months of real use changed in Plygon-mcp.">
+<meta property="og:title" content="Plygon-mcp 0.2.0 | Emil van Dam">
+<meta property="og:description" content="Security fix for the Blender and Houdini listeners, a Houdini deadlock, and a lot of smaller repairs.">
 <meta property="og:url" content="https://plygonality.github.io/blog/plygon-mcp-0-2-0.html">
 <meta property="og:image" content="https://plygonality.github.io/art/blog/plygon-mcp-chess-1600.jpg">
 <meta name="color-scheme" content="dark">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../css/styles.css?v=11">
+<link rel="stylesheet" href="../css/styles.css?v=12">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -48,43 +48,39 @@
   <div class="page-hero">
     <div class="wrap">
       <p class="kicker"><a href="../blog.html">Blog</a> / Tools</p>
-      <h1>Plygon-mcp 0.2.0: fixing what real use broke</h1>
+      <h1>Plygon-mcp 0.2.0</h1>
       <p class="post-date">Emil van Dam · <time datetime="2026-10-28">28 October 2026</time></p>
     </div>
   </div>
 
   <section>
     <article class="wrap post">
-      <p>Version 0.2.0 adds no new programs. It's two months of repairs to the Blender and Houdini bridges.</p>
-      <p>The version number tells part of that story. On the first day I called the project 1.0.0. A day later I lowered it to 0.1.0, because I hadn't yet tested it against a live program.</p>
+      <p>If you're running anything older than this, update. The listeners used to accept whatever arrived on their port, so a web page open in your browser could <code>fetch</code> localhost with an <code>execute_code</code> command in the request body, and it would run. Both listeners now reject HTTP requests, also when the request line comes in split over several reads.</p>
+      <p>There's still no authentication between local processes. Keep the ports on loopback.</p>
 
-      <h2>The ping that froze Houdini</h2>
-      <p>The simplest test is a ping: the agent asks "are you there?" and Houdini answers. In early September that question froze the whole program.</p>
-      <p>Houdini can only be changed from its main thread, the part that also draws the interface. The bridge was already running there, and then waited for the main thread to become free. It was waiting for itself. The fix itself took only a few lines.</p>
+      <h2>Houdini deadlock</h2>
+      <p>Until 7 September, pinging Houdini froze it. The listener runs from Houdini's UI event loop, so it's already on the main thread, but it was calling <code>executeInMainThreadWithResult</code> and waiting for that same thread. It now calls the command directly.</p>
+      <p>(The version went from 1.0.0 back to 0.1.0 a day after the first push, because it hadn't been tested with a live ping yet.)</p>
 
-      <h2>A chess set</h2>
-      <p>After that came a proper installation on Windows, and a first real task: a chess set in Houdini, made from two written prompts.</p>
+      <h2>Chess set</h2>
+      <p>With that fixed and the Windows install sorted out, I had it build a chess set in Houdini. Two prompts: one for the pieces, one for a board with adjustable tile counts.</p>
 
       <figure>
         <a href="../art/blog/plygon-mcp-chess.jpg"><img src="../art/blog/plygon-mcp-chess-1600.jpg" alt="Houdini with a chess rook, bishop and pawn on a board, next to a Cursor chat with the prompts that made them" loading="lazy" width="1600" height="826"></a>
-        <figcaption>The result in Houdini, with the prompts on the right. The number of tiles on the board can be changed. Select the image to enlarge it.</figcaption>
+        <figcaption>Houdini on the left, the prompts in Cursor on the right.</figcaption>
       </figure>
 
-      <h2>A door that was open too wide</h2>
-      <p>The most important fix is about security. The bridge listens on a port on your own computer, and any program on that computer can send something to it. That includes your browser.</p>
-      <p>A web page could have hidden a command inside an ordinary web request, and the bridge would have run it. Because one of the tools runs code, that was a serious hole. The bridge now refuses anything that looks like a web request. <strong>If you have an older version, update it.</strong></p>
-      <p>Other programs on your computer can still reach the port without a password, so never open it to a network.</p>
-
-      <h2>Smaller repairs</h2>
+      <h2>Other fixes</h2>
       <ul>
-        <li>Adding a torus in Blender no longer crashes.</li>
-        <li>Screenshots work even when no 3D viewport is open in Blender.</li>
-        <li>Two programs on Windows can no longer share the same port by accident.</li>
-        <li>Automatic tests now run on every change.</li>
+        <li>Blender: <code>create_primitive</code> crashed on a torus, because that operator has no scale property.</li>
+        <li>Blender: screenshots now work in workspaces without a 3D viewport.</li>
+        <li>Blender: printed output is cut off at 256 KiB, so a huge <code>print</code> can't break the connection.</li>
+        <li>Houdini: tuple parameters such as <code>t: [1, 2, 3]</code> work.</li>
+        <li>Windows: a second process can't bind to the same port anymore.</li>
+        <li>Tests run in GitHub Actions.</li>
       </ul>
-
-      <p class="muted">I direct this project. The code is written with Cursor's AI agents, and I use AI assistance for the writing.</p>
-      <p><a class="button" href="https://github.com/Plygonality/Plygon-mcp/releases/tag/v0.2.0">View this version on GitHub</a></p>
+      <p class="muted">The code is written with Cursor's agents under my direction. This post was written with AI help too.</p>
+      <p><a class="button" href="https://github.com/Plygonality/Plygon-mcp/releases/tag/v0.2.0">0.2.0 on GitHub</a></p>
     </article>
   </section>
 
