@@ -560,8 +560,15 @@ dl.project-facts { margin: 24px 0 0; }
   .project-gallery .gallery-card.full { grid-column: 1 / -1; }
 }
 
+.subhead { margin: 40px 0 16px; }
+.more { margin: 20px 0 0; }
+.more + p { margin-top: 10px; }
+.links a span { flex: none; }
+
 /* Blog */
 .post-card h2 { margin: 0 0 10px; font-size: clamp(1.4rem, 3vw, 1.8rem); }
+.post-card h3 a { text-decoration: none; }
+.post-card h3 a:hover { text-decoration: underline; }
 .post-card h2 a { text-decoration: none; }
 .post-card h2 a:hover { text-decoration: underline; }
 .post-card p:last-child { margin: 0; }
@@ -735,6 +742,10 @@ dialog#view button {
   .site-header-inner { position: relative; }
   .site-nav.is-open { display: flex; }
   .site-nav a { padding: 12px 14px; }
+}
+
+@media (max-width: 699px) {
+  #art .gallery { grid-auto-flow: dense; }
 }
 
 @media (max-width: 480px) {
