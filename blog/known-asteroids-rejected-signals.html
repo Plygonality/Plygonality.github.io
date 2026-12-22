@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Known asteroids and rejected TESS signals | Emil van Dam</title>
+<meta name="description" content="Four asteroids recovered from ZTF images, and how I throw out false detections in ZTF and TESS data.">
+<meta name="author" content="Emil Ramon van Dam">
+<link rel="canonical" href="https://plygonality.github.io/blog/known-asteroids-rejected-signals.html">
+<link rel="icon" href="../favicon.png" type="image/png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Known asteroids and rejected TESS signals | Emil van Dam">
+<meta property="og:description" content="Four asteroids recovered from ZTF images, and how I throw out false detections in ZTF and TESS data.">
+<meta property="og:url" content="https://plygonality.github.io/blog/known-asteroids-rejected-signals.html">
+<meta property="og:image" content="https://plygonality.github.io/art/blog/levi-montalcini.jpg">
+<meta name="color-scheme" content="dark">
+<link rel="preload" href="../fonts/Achtkant-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../css/styles.css?v=13">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="../index.html">
+      <img src="../pfp.jpg" alt="" width="32" height="32">
+      Emil van Dam
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Site">
+      <a href="../index.html">Home</a>
+      <a href="../work.html">Work</a>
+      <a href="../tools.html">Tools</a>
+      <a href="../astronomy.html">Astronomy</a>
+      <a href="../blog.html" aria-current="true">Blog</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-hero">
+    <div class="wrap">
+      <p class="kicker"><a href="../blog.html">Blog</a> / Astronomy</p>
+      <h1>Known asteroids and rejected TESS signals</h1>
+      <p class="post-date">Emil van Dam · <time datetime="2026-12-22">22 December 2026</time></p>
+    </div>
+  </div>
+
+  <section>
+    <article class="wrap post">
+      <p>Most of what my search code finds is either already known or wrong. This post covers both: four known asteroids it picked up in images from the Zwicky Transient Facility (ZTF), and the checks that removed false detections in ZTF and TESS data. Nothing here is a discovery.</p>
+
+      <h2>Four known asteroids</h2>
+      <p>ASTRON detects the sources in a few ZTF exposures of the same field, taken over one to three hours. A linker then looks for detections that line up along a straight path at a constant speed. These four matched known asteroids.</p>
+
+      <table class="post-table">
+        <thead><tr><th>Asteroid</th><th>Mag. (V)</th><th>Images</th><th>Path error</th></tr></thead>
+        <tbody>
+          <tr><td>(13502) 1987 WD</td><td>16.3</td><td>4</td><td>0.06″</td></tr>
+          <tr><td>(9722) Levi-Montalcini</td><td>18.1</td><td>4</td><td>0.10″</td></tr>
+          <tr><td>(16790) Yuuzou</td><td>17.7</td><td>3</td><td>0.02″</td></tr>
+          <tr><td>(9669) Symmetria</td><td>18.1</td><td>3</td><td>0.02″</td></tr>
+        </tbody>
+      </table>
+      <p>Path error is the RMS distance between the measured positions and the fitted straight line.</p>
+
+      <figure>
+        <a href="../art/blog/levi-montalcini.jpg"><img src="../art/blog/levi-montalcini.jpg" alt="Four ZTF cutouts of the same patch of sky. The stars stay in place while the circled asteroid moves from left to right." loading="lazy" width="1296" height="1388"></a>
+        <figcaption>(9722) Levi-Montalcini in four ZTF exposures over 88 minutes. The stars stay put and the circled asteroid moves. Data: ZTF.</figcaption>
+      </figure>
+
+      <h2>A false mover</h2>
+      <p>The linker also returns paths that match no known object. Close to the noise limit, three unrelated specks can line up by chance.</p>
+      <p>To test one, I look at all three positions in all three images. A real moving object is only at position 1 in image 1, position 2 in image 2, and position 3 in image 3. Everywhere else should be empty.</p>
+
+      <figure>
+        <a href="../art/blog/linker-check.jpg"><img src="../art/blog/linker-check.jpg" alt="Nine cutouts in a three by three grid, showing each of three positions in each of three images. No clear source is visible along the diagonal." loading="lazy" width="1322" height="1460"></a>
+        <figcaption>A candidate that failed. Green circles mark where it should be visible, yellow where it should not. Data: ZTF.</figcaption>
+      </figure>
+
+      <p>This one reached 2.0, 4.3 and 4.9 sigma along the diagonal. Position 3 also had 3.8 sigma in the first image, when nothing should have been there yet. So the first detection is missing and there is signal in the wrong place. Rejected.</p>
+
+      <h2>Rejected TESS signals</h2>
+      <p>For TESS I use a box least squares (BLS) search, which looks for repeating dips. It also responds strongly to things that aren't transits. These six are all red dwarfs, and all six were rejected.</p>
+
+      <table class="post-table">
+        <thead><tr><th>Star</th><th>BLS period</th><th>Actual cause</th></tr></thead>
+        <tbody>
+          <tr><td>TIC 427581922</td><td>0.879 d</td><td>Rotation</td></tr>
+          <tr><td>TIC 347363449</td><td>1.644 d</td><td>Rotation</td></tr>
+          <tr><td>TIC 376813692</td><td>0.769 d</td><td>Rotation, 0.154 d</td></tr>
+          <tr><td>TIC 376852030</td><td>0.770 d</td><td>Rotation, 0.385 d</td></tr>
+          <tr><td>TIC 366698898</td><td>12.100 d</td><td>Light from a brighter star nearby</td></tr>
+          <tr><td>TIC 347332024</td><td>5.545 d</td><td>Data gap, scattered light and a flare</td></tr>
+        </tbody>
+      </table>
+
+      <p>Four are rotation. Starspots turn in and out of view, so the brightness goes up and down smoothly instead of dropping for a few hours. For TIC 376813692 the search locked onto five rotations at once, which is easy to see in the folded data.</p>
+      <p>For TIC 366698898, only 9% of the light in the aperture comes from the target. The change in brightness peaks 110 arcseconds away from it.</p>
+
+      <figure>
+        <a href="../art/blog/tess-rejects.png"><img src="../art/blog/tess-rejects.png" alt="Left: folded light curve with five regular waves. Right: pixel map where the strongest change lies to the right of the outlined target aperture." loading="lazy" width="1050" height="488"></a>
+        <figcaption>Left: TIC 376813692 folded on the BLS period, with five waves instead of one dip. Right: difference image for TIC 366698898, with the target aperture in green. Data: TESS.</figcaption>
+      </figure>
+
+      <h2>A large flare</h2>
+      <p>TIC 427581922 was rejected as a transit, but its light curve has a flare in it that briefly raised the brightness of the star by about 80%. The small waves are the 0.88-day rotation.</p>
+
+      <figure>
+        <a href="../art/blog/tic-427581922.png"><img src="../art/blog/tic-427581922.png" alt="Light curve of TIC 427581922 in TESS Sector 22, with small regular waves and one narrow spike to 1.8 times the normal brightness." loading="lazy" width="1400" height="422"></a>
+        <figcaption>TIC 427581922 in TESS Sector 22. The vertical lines are the dips BLS expected. Data: TESS.</figcaption>
+      </figure>
+
+      <p class="muted">Code, analysis and text were done with AI assistance. Project design and direction are mine.</p>
+      <p><a class="button" href="https://github.com/Plygonality/ASTRON_Observatory_tools">ASTRON on GitHub</a></p>
+    </article>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <ul class="footer-nav">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../work.html">Work</a></li>
+      <li><a href="../tools.html">Tools</a></li>
+      <li><a href="../astronomy.html">Astronomy</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+    <p>© 2026 Emil van Dam. All artwork rights reserved.</p>
+  </div>
+</footer>
+
+<script src="../js/site.js"></script>
+</body>
+</html>
