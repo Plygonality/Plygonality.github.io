@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=15">
+<link rel="stylesheet" href="css/styles.css?v=16">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -54,56 +54,61 @@
   </div>
 
   <section>
-    <div class="wrap">
-      <article class="card post-card">
+    <div class="wrap" data-filtered>
+      <div class="filter" role="group" aria-label="Filter posts" hidden>
+        <button type="button" data-tag="" aria-pressed="true">All</button>
+        <button type="button" data-tag="astronomy" aria-pressed="false">Astronomy</button>
+        <button type="button" data-tag="tools" aria-pressed="false">Tools</button>
+      </div>
+      <article class="card post-card" data-tags="astronomy">
         <p class="meta">Astronomy · <time datetime="2026-12-19">19 December 2026</time></p>
         <h2><a href="blog/tic-259784884.html">TIC 259784884, an eclipsing binary in Indus</a></h2>
         <p>Eclipses in TESS data for a star that Gaia already listed as a binary, on an eccentric 28.6-day orbit.</p>
       </article>
 
-      <article class="card post-card">
+      <article class="card post-card" data-tags="astronomy">
         <p class="meta">Astronomy · <time datetime="2026-12-16">16 December 2026</time></p>
         <h2><a href="blog/gaia-tess-brown-dwarfs.html">Brown dwarf candidates from Gaia DR4 and TESS</a></h2>
         <p>I checked 1,463 stars with Gaia orbits for transits in TESS. Three new signals, none confirmed.</p>
       </article>
 
-      <article class="card post-card">
+      <article class="card post-card" data-tags="astronomy">
         <p class="meta">Astronomy · <time datetime="2026-12-15">15 December 2026</time></p>
         <h2><a href="blog/at-2026anlz.html">AT 2026anlz, a transient in the Roman commissioning data</a></h2>
         <p>A fading point source in the COSMOS field that I reported to TNS ten minutes after someone else did.</p>
       </article>
 
-      <article class="card post-card">
+      <article class="card post-card" data-tags="tools">
         <p class="meta">Tools · <time datetime="2026-12-07">7 December 2026</time></p>
         <h2><a href="blog/plygon-mcp-0-2-5.html">Plygon-mcp 0.2.5: read-only mode and undo</a></h2>
         <p>Block all write tools with one setting, and let the agent undo its own edits in Blender, Houdini and Unreal.</p>
       </article>
 
-      <article class="card post-card">
+      <article class="card post-card" data-tags="tools">
         <p class="meta">Tools · <time datetime="2026-12-03">3 December 2026</time></p>
         <h2><a href="blog/plygon-mcp-0-2-4.html">Plygon-mcp 0.2.3 and 0.2.4: ZBrush, Painter and Designer</a></h2>
         <p>Three experimental bridges, which brings the total to seven programs.</p>
       </article>
 
-      <article class="card post-card">
+      <article class="card post-card" data-tags="tools">
         <p class="meta">Tools · <time datetime="2026-11-10">10 November 2026</time></p>
         <h2><a href="blog/plygon-mcp-0-2-2.html">Plygon-mcp 0.2.2: Unreal Engine</a></h2>
         <p>A bridge for the Unreal Editor, with level editing, assets and basic PCG.</p>
       </article>
 
-      <article class="card post-card">
+      <article class="card post-card" data-tags="tools">
         <p class="meta">Tools · <time datetime="2026-11-02">2 November 2026</time></p>
         <h2><a href="blog/plygon-mcp-0-2-1.html">Plygon-mcp 0.2.1: SOLIDWORKS</a></h2>
         <p>A third bridge, for SOLIDWORKS 2022 and newer on Windows.</p>
       </article>
 
-      <article class="card post-card">
+      <article class="card post-card" data-tags="tools">
         <p class="meta">Tools · <time datetime="2026-10-28">28 October 2026</time></p>
         <h2><a href="blog/plygon-mcp-0-2-0.html">Plygon-mcp 0.2.0</a></h2>
         <p>Security fix for the Blender and Houdini listeners, a Houdini deadlock, and a lot of smaller repairs.</p>
       </article>
 
-      <article class="card post-card">
+      <article class="card post-card" data-tags="tools">
         <p class="meta">Tools · <time datetime="2026-08-27">27 August 2026</time></p>
         <h2><a href="blog/plygon-mcp-launch.html">Plygon-mcp: first release</a></h2>
         <p>MCP bridges for Blender and Houdini, so agents in Cursor can read and edit the open scene.</p>
@@ -127,6 +132,6 @@
   </div>
 </footer>
 
-<script src="js/site.js?v=14"></script>
+<script src="js/site.js?v=15"></script>
 </body>
 </html>

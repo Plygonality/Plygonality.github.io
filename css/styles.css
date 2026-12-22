@@ -802,7 +802,9 @@ dialog#lightbox .zoom-stage .zoom-detail.ready { opacity: 1; }
 /* Small quiet buttons: filter, zoom targets, figures */
 .filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
 .filter[hidden],
-.project-card[hidden] { display: none; }
+.project-card[hidden],
+.post-card[hidden] { display: none; }
+.filtered .post-card.first { margin-top: 0; }
 .filter button,
 .zoom-spots button,
 .lab-buttons button {

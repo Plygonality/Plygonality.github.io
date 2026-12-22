@@ -21,31 +21,43 @@
     });
   }
 
-  /* Project filter on the Work page */
+  /* Filter for the Work and Blog pages. The choice is kept in the address (blog.html#tools),
+     so a filtered list can be linked to and survives going back. */
   var filter = document.querySelector(".filter");
   if (filter) {
-    var grid = document.querySelector(".project-grid");
-    var cards = Array.prototype.slice.call(grid.children);
+    var list = document.querySelector("[data-filtered]");
+    var cards = Array.prototype.slice.call(list.querySelectorAll("[data-tags]"));
+    var tags = Array.prototype.map.call(filter.querySelectorAll("button"), function (b) { return b.getAttribute("data-tag"); });
     var apply = function (tag) {
       var shown = cards.filter(function (card) {
         var on = !tag || (" " + card.getAttribute("data-tags") + " ").indexOf(" " + tag + " ") > -1;
         card.hidden = !on;
-        card.classList.remove("wide");
+        card.classList.remove("wide", "first");
         return on;
       });
+      if (shown.length) shown[0].classList.add("first");
       // an odd count gets one full-width card, so no slot stays empty
       if (shown.length % 2) shown[0].classList.add("wide");
       filter.querySelectorAll("button").forEach(function (b) {
         b.setAttribute("aria-pressed", String(b.getAttribute("data-tag") === tag));
       });
     };
+    var fromAddress = function () {
+      var tag = location.hash.slice(1);
+      if (!tag || tags.indexOf(tag) > -1) apply(tag);
+    };
     filter.addEventListener("click", function (event) {
       var b = event.target.closest("button");
-      if (b) apply(b.getAttribute("data-tag"));
+      if (!b) return;
+      var tag = b.getAttribute("data-tag");
+      apply(tag);
+      history.replaceState(null, "", tag ? "#" + tag : location.pathname + location.search);
     });
-    grid.classList.add("filtered");
+    window.addEventListener("hashchange", fromAddress);
+    list.classList.add("filtered");
     filter.hidden = false;
     apply("");
+    fromAddress();
   }
 
   /* Section headings gain weight as they scroll into view. One-line headings only,
@@ -59,7 +71,7 @@
           seen.unobserve(entry.target);
         });
       }, { rootMargin: "0px 0px -18% 0px" });
-      document.querySelectorAll("main section h2:not(.visually-hidden)").forEach(function (h) {
+      document.querySelectorAll("main section h2:not(.visually-hidden):not(.post-card h2)").forEach(function (h) {
         var one = h.offsetHeight < 1.6 * parseFloat(getComputedStyle(h).lineHeight);
         if (!one || h.getBoundingClientRect().top < innerHeight) return;
         h.classList.add("weigh", "light");
