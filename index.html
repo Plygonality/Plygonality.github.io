@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=12">
+<link rel="stylesheet" href="css/styles.css?v=13">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -98,48 +98,94 @@
       <p class="section-label"><span>01</span> / About</p>
       <h2>About</h2>
       <p>I'm Emil Ramon van Dam, a 3D environment artist focused on procedural content generation: Blender Geometry Nodes, Houdini and Unreal Engine 5, plus Python add-ons that automate the boring parts of the pipeline. I'm studying Game Graphics Production at Howest DAE in Kortrijk, and I'm open to internships, junior roles and freelance work.</p>
-      <p>Most of my personal work is set in space: planets, moons, spacecraft and hard sci-fi megastructures. I also write open-source tools. <a href="https://github.com/Plygonality/Plygon-mcp">Plygon-mcp</a> lets AI assistants inspect and edit scenes in Blender, Houdini, Unreal Engine and other 3D software. <a href="https://github.com/Plygonality/WCSScene">WCSScene</a> brings telescope images and source catalogues into Blender, with positions checked against their real sky coordinates.</p>
-      <p>I'm also an amateur astronomer, working with public telescope archives. My main project is <a href="https://github.com/Plygonality/ASTRON_Observatory_tools">ASTRON</a>, open-source Python software that reads data from Roman, JWST, Hubble, TESS and other observatories into one common format. It detects and measures sources, ranks the unusual ones, tests how reliable the detections are and keeps a record of every candidate. It's an early version, built on my earlier tools for the Nancy Grace Roman Space Telescope, including <a href="https://github.com/Plygonality/RomanArtifactLens">RomanArtifactLens</a> for checking image artefacts and <a href="https://github.com/Plygonality/RomanRecover">RomanRecover</a> for measuring how many sources a search misses.</p>
-      <p>In December 2026 I ran a search across public Hubble, Chandra, TESS, Gaia, WISE and gravitational-wave data. Most of what it flagged turned out to be known objects or false alarms. The strongest result came from 888 TESS light curves: <a href="#research">TIC 259784884</a>, an eccentric eclipsing binary star with a 28.6-day period. Its eclipses match an orbit measured independently by Gaia, and I found no earlier report of them.</p>
-      <p>In a separate project I checked 1,463 stars with Gaia DR4 orbits against TESS data and <a href="https://zenodo.org/records/25304384">published a list of possible transiting brown dwarfs and very small stars</a>. Three of the signals are new, and all of them still need follow-up from a ground-based telescope. I also found the fading transient AT 2026anlz in Roman commissioning images and filed the second, independent report of it.</p>
-      <p class="muted">I design and direct the astronomy projects, and use AI assistance for the code and data analysis. Candidates stay candidates until someone has confirmed them.</p>
+      <p>Most of my personal work is set in space: planets, moons, spacecraft and hard sci-fi megastructures. I also write open-source tools, and I'm an amateur astronomer working with public telescope archives.</p>
+      <p><a href="about.html">Experience, education and skills</a></p>
     </div>
   </section>
 
   <section id="art">
     <div class="wrap wide-wrap">
       <p class="section-label"><span>02</span> / Work</p>
-      <h2>Work</h2>
-      <p class="muted">Space scenes and spacecraft, built and rendered in Blender. Tap an image to view it large. <a href="work.html">Open the full gallery</a>.</p>
+      <h2>Projects</h2>
+      <div class="project-grid">
+        <a class="project-card" href="projects/penrose-array.html">
+          <img src="art/projects/penrose-array/0006-1600.jpg" alt="" width="1600" height="796">
+          <div class="project-card-text">
+            <p class="meta">Epektasis Cosmica</p>
+            <h3>Penrose Array Megastructures</h3>
+            <p>Vast structures built around a black hole. Fully procedural in Blender.</p>
+          </div>
+        </a>
+        <a class="project-card" href="projects/europa-clipper.html">
+          <img src="art/projects/europa-clipper/0002-1600.jpg" alt="" width="1600" height="796" loading="lazy">
+          <div class="project-card-text">
+            <h3>Europa Clipper and Europa</h3>
+            <p>NASA's Europa Clipper above Jupiter's icy moon, and a landscape on its surface.</p>
+          </div>
+        </a>
+        <a class="project-card" href="projects/kepler-62-swarm.html">
+          <img src="art/projects/kepler-62-swarm/0181-1600.jpg" alt="" width="1600" height="796" loading="lazy">
+          <div class="project-card-text">
+            <p class="meta">Epektasis Cosmica</p>
+            <h3>Kepler-62 Stapledon Swarm</h3>
+            <p>A swarm of structures orbiting the star Kepler-62. Fully procedural in Blender.</p>
+          </div>
+        </a>
+        <a class="project-card" href="projects/titan-dragonfly.html">
+          <img src="art/projects/titan-dragonfly/0408-1600.jpg" alt="" width="1600" height="796" loading="lazy">
+          <div class="project-card-text">
+            <h3>Titan and Dragonfly</h3>
+            <p>Saturn's moon Titan, from orbit to the surface, with NASA's Dragonfly octocopter.</p>
+          </div>
+        </a>
+        <a class="project-card" href="projects/earth-2250.html">
+          <img src="art/projects/earth-2250/0171-1600.jpg" alt="" width="1600" height="796" loading="lazy">
+          <div class="project-card-text">
+            <p class="meta">Epektasis Cosmica</p>
+            <h3>Earth 2250 A.D.</h3>
+            <p>Orbital rings and structures around Earth in the year 2250.</p>
+          </div>
+        </a>
+      </div>
+
+      <h3 class="subhead">Other work</h3>
       <div class="gallery">
-        <button class="piece wide hero" type="button" data-full="art/01.jpg"><img src="art/01.jpg" alt="A giant banded planet with a large red storm hangs over a dark, rugged moon surface, with a small moon beside it" loading="lazy" width="1600" height="796"></button>
-        <button class="piece wide" type="button" data-full="art/02.jpg"><img src="art/02.jpg" alt="A blue ocean world with white cloud bands and a bright sun glint" loading="lazy" width="1600" height="796"></button>
-        <button class="piece wide" type="button" data-full="art/03.jpg"><img src="art/03.jpg" alt="A rotorcraft drone flying over orange, hazy terrain with a ringed planet faint in the sky" loading="lazy" width="1600" height="796"></button>
-        <button class="piece wide" type="button" data-full="art/04.jpg"><img src="art/04.jpg" alt="A pale, hazy moon in front of a ringed planet's rings" loading="lazy" width="1600" height="796"></button>
-        <button class="piece sq" type="button" data-full="art/09.jpg"><img src="art/09.jpg" alt="A thin sunlit mountain ridge curving through darkness, with a distant star" loading="lazy" width="1000" height="1000"></button>
         <button class="piece sq" type="button" data-full="art/05.jpg"><img src="art/05.jpg" alt="A lumpy, cratered asteroid lit against black space" loading="lazy" width="1000" height="1000"></button>
-        <button class="piece wide" type="button" data-full="art/07.jpg"><img src="art/07.jpg" alt="A dark moon partly eclipsing a glowing orange star with flares and faint rings" loading="lazy" width="1600" height="796"></button>
-        <button class="piece wide" type="button" data-full="art/08.jpg"><img src="art/08.jpg" alt="A black hole with a glowing orange accretion disk behind the silhouette of a vast lattice structure" loading="lazy" width="1600" height="796"></button>
         <button class="piece wide" type="button" data-full="art/11.jpg"><img src="art/11.jpg" alt="A space telescope with a silver, crinkled sunshield and an open hexagonal baffle" loading="lazy" width="1600" height="796"></button>
-        <button class="piece wide" type="button" data-full="art/13.jpg"><img src="art/13.jpg" alt="The curved limb of a planet at sunrise, with bright streaks of orbiting traffic above it" loading="lazy" width="1600" height="796"></button>
-        <button class="piece wide hero" type="button" data-full="art/14.jpg"><img src="art/14.jpg" alt="A spacecraft with long solar arrays and a tall boom above the cracked, icy surface of a moon" loading="lazy" width="1600" height="796"></button>
-        <button class="piece wide" type="button" data-full="art/06.jpg"><img src="art/06.jpg" alt="A spacecraft with long solar arrays flying past an icy, cracked moon" loading="lazy" width="1600" height="796"></button>
-        <button class="piece wide" type="button" data-full="art/10.jpg"><img src="art/10.jpg" alt="Close-up along a spacecraft's solar array toward its main body" loading="lazy" width="1600" height="796"></button>
+        <button class="piece sq" type="button" data-full="art/09.jpg"><img src="art/09.jpg" alt="A thin sunlit mountain ridge curving through darkness, with a distant star" loading="lazy" width="1000" height="1000"></button>
         <button class="piece banner" type="button" data-full="art/12.jpg"><img src="art/12.jpg" alt="Labelled side-view diagram of the Charybdis Interplanetary Transport Freighter, a 900-metre ship with a deuterium–helium-3 fusion drive, fuel tanks, cargo bays and spinning crew habitats" loading="lazy" width="2400" height="472"></button>
       </div>
+      <p class="more"><a href="work.html#gallery">Full gallery</a></p>
     </div>
   </section>
 
   <section id="tools">
-    <div class="wrap">
+    <div class="wrap wide-wrap">
       <p class="section-label"><span>03</span> / Tools</p>
       <h2>Tools</h2>
-      <article class="card">
-        <h3>NodeBridge</h3>
-        <p>Converts procedural node graphs between Blender, Houdini and Unreal Engine 5, so a setup built in one program doesn't have to be rebuilt by hand in another. In development.</p>
-        <a class="button" href="https://github.com/Plygonality/NodeBridge">View on GitHub →</a>
-      </article>
-      <p class="muted" style="margin-top:16px"><a href="tools.html">See Plygon-mcp, WCSScene and related tools</a>.</p>
+      <div class="card-grid two">
+        <article class="card">
+          <h3>Plygon-mcp</h3>
+          <p>Lets AI agents inspect and edit scenes in Blender, Houdini, Unreal Engine, SOLIDWORKS and, experimentally, ZBrush and Substance. <a href="blog/plygon-mcp-0-2-5.html">Latest version: 0.2.5</a>.</p>
+          <a class="button" href="https://github.com/Plygonality/Plygon-mcp">View on GitHub</a>
+        </article>
+        <article class="card">
+          <h3>NodeBridge</h3>
+          <p>Converts procedural node graphs between Blender, Houdini and Unreal Engine 5, so a setup built in one program doesn't have to be rebuilt by hand in another. In development.</p>
+          <a class="button" href="https://github.com/Plygonality/NodeBridge">View on GitHub</a>
+        </article>
+        <article class="card">
+          <h3>WCSScene</h3>
+          <p>Brings telescope images and source catalogues into Blender, with positions checked against their real sky coordinates.</p>
+          <a class="button" href="https://github.com/Plygonality/WCSScene">View on GitHub</a>
+        </article>
+        <article class="card">
+          <h3>ASTRON</h3>
+          <p>Reads data from Roman, JWST, Hubble, TESS and other observatories into one common format, then detects, measures and ranks sources. Early version.</p>
+          <a class="button" href="https://github.com/Plygonality/ASTRON_Observatory_tools">View on GitHub</a>
+        </article>
+      </div>
+      <p class="more"><a href="tools.html">All tools</a></p>
     </div>
   </section>
 
@@ -147,39 +193,47 @@
     <div class="wrap">
       <p class="section-label"><span>04</span> / Astronomy</p>
       <h2>Astronomy</h2>
-      <article class="card">
-        <h3>TIC 259784884: a new eccentric eclipsing binary</h3>
-        <p class="muted">A hobby project: found in archival TESS photometry, 2018–2026.</p>
-
-        <figure>
-          <img src="phase_plot_dark.png"
-               alt="Phase-folded TESS light curve of TIC 259784884, showing a 2.4 percent deep primary eclipse at phase 0 and a 0.3 percent deep secondary eclipse at phase 0.67"
-               loading="lazy" width="1350" height="1125">
-          <figcaption>TESS light curve folded on the 28.63-day period. The secondary eclipse at phase 0.67 shows that the orbit is eccentric.</figcaption>
-        </figure>
-
-        <dl class="facts">
-          <dt>Period</dt><dd>28.63463 d</dd>
-          <dt>Type</dt><dd>EA (detached eclipsing binary)</dd>
-          <dt>Position</dt><dd>21h 34m 28.55s, −61° 34′ 58.2″ (Indus)</dd>
-          <dt>Gaia orbit</dt><dd>e = 0.44, matching the eclipse timing</dd>
-        </dl>
-
-        <ul class="status">
-          <li class="done">Reported to the AAVSO VSX team by email (December 2026)</li>
-          <li>VSX submission: waiting for a VSX account</li>
-          <li>Research Note (RNAAS): planned</li>
-        </ul>
-
-        <a class="button" href="https://github.com/Plygonality/TIC259784884-eclipsing-binary">View the repository →</a>
+      <article class="card post-card">
+        <p class="meta">19 December 2026</p>
+        <h3><a href="blog/tic-259784884.html">TIC 259784884</a></h3>
+        <p>Eclipses in TESS data for a star that Gaia already listed as a binary. Eccentric 28.6-day orbit, no earlier report found.</p>
       </article>
-      <p class="muted" style="margin-top:16px"><a href="astronomy.html">Read the astronomy notes</a>.</p>
+
+      <article class="card post-card">
+        <p class="meta">16 December 2026</p>
+        <h3><a href="blog/gaia-tess-brown-dwarfs.html">Brown dwarf candidates</a></h3>
+        <p>1,463 stars with Gaia DR4 orbits, checked for transits in TESS. Three new signals, none confirmed yet.</p>
+      </article>
+
+      <article class="card post-card">
+        <p class="meta">15 December 2026</p>
+        <h3><a href="blog/at-2026anlz.html">AT 2026anlz</a></h3>
+        <p>A fading point source in the Roman commissioning data. Mine was the second report, after Quinten Tomaro. Type unknown.</p>
+      </article>
+
+      <p class="muted more">I design and direct the astronomy projects, and use AI assistance for the code and data analysis.</p>
+      <p><a href="astronomy.html">Data, status and repositories</a></p>
+    </div>
+  </section>
+
+  <section id="blog">
+    <div class="wrap">
+      <p class="section-label"><span>05</span> / Blog</p>
+      <h2>Latest posts</h2>
+      <ul class="links">
+        <li><a href="blog/tic-259784884.html">TIC 259784884, an eclipsing binary in Indus <span>19 December</span></a></li>
+        <li><a href="blog/gaia-tess-brown-dwarfs.html">Brown dwarf candidates from Gaia DR4 and TESS <span>16 December</span></a></li>
+        <li><a href="blog/at-2026anlz.html">AT 2026anlz, a transient in the Roman commissioning data <span>15 December</span></a></li>
+        <li><a href="blog/plygon-mcp-0-2-5.html">Plygon-mcp 0.2.5: read-only mode and undo <span>7 December</span></a></li>
+        <li><a href="blog/plygon-mcp-0-2-4.html">Plygon-mcp 0.2.3 and 0.2.4: ZBrush, Painter and Designer <span>3 December</span></a></li>
+      </ul>
+      <p class="more"><a href="blog.html">All posts</a></p>
     </div>
   </section>
 
   <section id="links">
     <div class="wrap">
-      <p class="section-label"><span>05</span> / Links</p>
+      <p class="section-label"><span>06</span> / Links</p>
       <h2>Links</h2>
       <ul class="links">
         <li><a href="https://www.artstation.com/emil_van_dam">ArtStation <span>Portfolio</span></a></li>
