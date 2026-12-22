@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../css/styles.css?v=14">
+<link rel="stylesheet" href="../css/styles.css?v=15">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -106,6 +106,16 @@
       <p>In F062 it went from 23.23 to 25.05, which is a bit more than five times fainter. F158 dropped about three times. It got redder along the way.</p>
       <p>The flux calibration of the commissioning data is still preliminary, so allow for around 0.1 mag of systematic error.</p>
 
+      <h2>Where it is</h2>
+      <figure>
+        <button class="sky-open" type="button" data-sky disabled aria-label="Open the sky viewer at AT 2026anlz">
+          <img src="../art/blog/at-2026anlz/webb-field.jpg" alt="Webb image of the field, with a crosshair on the position of AT 2026anlz, just beside a spiral galaxy" width="1464" height="823" loading="lazy">
+          <span class="sky-cross" aria-hidden="true"><span>AT 2026anlz</span></span>
+          <span class="sky-hint" aria-hidden="true">Open and zoom</span>
+        </button>
+        <figcaption>The position on a Webb image from before the source appeared, so there's nothing in the crosshair yet. Open it to zoom, switch telescope, or go out to the whole sky. Images: COSMOS-Web DR1 (NASA, ESA, CSA), Euclid, DESI Legacy Surveys and DSS, shown with <a href="https://aladin.cds.unistra.fr/">Aladin Lite</a>.</figcaption>
+      </figure>
+
       <h2>Is it real?</h2>
       <p>Probably. STScI's own source catalogue has it in 23 of the 24 exposures. There's nothing at that position in COSMOS2020, Gaia DR3, Pan-STARRS, SDSS, 2MASS or WISE. An independent expert had a brief look and also said probably real. And two people reporting the same position about ten minutes apart helps.</p>
       <p><strong>Update, 18 December:</strong> RAPID has now reported it as well.</p>
@@ -143,5 +153,6 @@
 
 <script src="../js/site.js?v=14"></script>
 <script src="../js/blog.js?v=14"></script>
+<script src="../js/sky.js?v=15"></script>
 </body>
 </html>
