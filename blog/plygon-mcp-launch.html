@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plygon-mcp: giving an AI agent hands in Blender | Emil van Dam</title>
-<meta name="description" content="The first day of Plygon-mcp: two small bridges that let an AI agent see and edit scenes in Blender and Houdini.">
+<title>Plygon-mcp: first release | Emil van Dam</title>
+<meta name="description" content="MCP bridges for Blender and Houdini, so agents in Cursor can read and edit the open scene.">
 <meta name="author" content="Emil Ramon van Dam">
 <link rel="canonical" href="https://plygonality.github.io/blog/plygon-mcp-launch.html">
 <link rel="icon" href="../favicon.png" type="image/png">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Plygon-mcp: giving an AI agent hands in Blender | Emil van Dam">
-<meta property="og:description" content="The first day of Plygon-mcp: two small bridges that let an AI agent see and edit scenes in Blender and Houdini.">
+<meta property="og:title" content="Plygon-mcp: first release | Emil van Dam">
+<meta property="og:description" content="MCP bridges for Blender and Houdini, so agents in Cursor can read and edit the open scene.">
 <meta property="og:url" content="https://plygonality.github.io/blog/plygon-mcp-launch.html">
 <meta property="og:image" content="https://plygonality.github.io/art/blog/plygon-mcp-chess-1600.jpg">
 <meta name="color-scheme" content="dark">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../css/styles.css?v=11">
+<link rel="stylesheet" href="../css/styles.css?v=12">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -48,47 +48,29 @@
   <div class="page-hero">
     <div class="wrap">
       <p class="kicker"><a href="../blog.html">Blog</a> / Tools</p>
-      <h1>Plygon-mcp: giving an AI agent hands in Blender</h1>
+      <h1>Plygon-mcp: first release</h1>
       <p class="post-date">Emil van Dam · <time datetime="2026-08-27">27 August 2026</time></p>
     </div>
   </div>
 
   <section>
     <article class="wrap post">
-      <p>AI agents are good at writing code, but they can't see your 3D scene. You can ask one for a Blender script, but you have to run it, look at the result and explain what went wrong.</p>
-      <p>Plygon-mcp closes that gap. It's a small bridge that lets an agent look at the scene, change it, and take a screenshot to check its own work. Today I published it with support for two programs: Blender and Houdini.</p>
-
-      <h2>How it works</h2>
-      <p>MCP stands for Model Context Protocol, a standard way for AI apps to use outside tools. The agent runs in the code editor Cursor. It sends a request to a server on your computer, which passes it to a listener inside Blender or Houdini.</p>
+      <p>Plygon-mcp connects the agents in Cursor to a running Blender or Houdini session. The agent can read the scene, edit it, and take a viewport screenshot to see what it actually did.</p>
+      <p>Cursor starts an MCP server, which talks over a local TCP port to a listener inside the 3D program. The listener runs the command and sends the result back.</p>
 
       <figure>
         <svg class="orbit" viewBox="0 0 480 110" font-size="14" role="img" aria-labelledby="flow-title">
           <title id="flow-title">The AI agent talks to the MCP server, which talks to a listener inside Blender. Messages go both ways.</title>
           <rect x="4" y="20" width="132" height="70" rx="10" fill="#111" stroke="#555"/><text x="70" y="51" text-anchor="middle" fill="#f2f2f2">AI agent</text><text x="70" y="72" text-anchor="middle" fill="#9b9b9b" font-size="12">in Cursor</text><path d="M140 55 h30 m-7 -5 l7 5 l-7 5 M140 55 m7 -5 l-7 5 l7 5" fill="none" stroke="#7d95ff" stroke-width="1.8"/><rect x="174" y="20" width="132" height="70" rx="10" fill="#111" stroke="#555"/><text x="240" y="51" text-anchor="middle" fill="#f2f2f2">MCP server</text><text x="240" y="72" text-anchor="middle" fill="#9b9b9b" font-size="12">on your PC</text><path d="M310 55 h30 m-7 -5 l7 5 l-7 5 M310 55 m7 -5 l-7 5 l7 5" fill="none" stroke="#7d95ff" stroke-width="1.8"/><rect x="344" y="20" width="132" height="70" rx="10" fill="#111" stroke="#555"/><text x="410" y="51" text-anchor="middle" fill="#f2f2f2">Listener</text><text x="410" y="72" text-anchor="middle" fill="#9b9b9b" font-size="12">inside Blender</text>
         </svg>
-        <figcaption>Requests go one way, results and screenshots come back.</figcaption>
+        <figcaption>Same setup for Houdini, on a different port.</figcaption>
       </figure>
 
-      <h2>What the agent can do</h2>
-      <p>The Blender bridge has 13 tools and the Houdini bridge has 16. The Blender ones cover the basics of working in a scene:</p>
-      <ul>
-        <li>list objects and read their details</li>
-        <li>add, move, select and delete objects</li>
-        <li>set materials</li>
-        <li>take a screenshot of the viewport</li>
-        <li>export the scene</li>
-        <li>run Python code for everything else</li>
-      </ul>
-      <p>The screenshot matters most. Without it the agent is guessing. With it, it can spot that a chair is floating, for example, and fix it.</p>
-
-      <h2>Local, with one exception</h2>
-      <p>The bridge runs on your own computer and collects no data. The AI model may not be local, though. What the agent reads from your scene, screenshots included, can be sent to the model you use in Cursor. Keep that in mind with confidential work.</p>
-
-      <h2>Built on someone else's idea</h2>
-      <p>The Blender bridge is a fork of <a href="https://github.com/ahujasid/blender-mcp">blender-mcp</a> by Siddharth Ahuja, shared under the MIT licence. The Houdini bridge is new, but follows the same design.</p>
-
-      <p class="muted">I direct this project. The code is written with Cursor's AI agents, and I use AI assistance for the writing.</p>
-      <p><a class="button" href="https://github.com/Plygonality/Plygon-mcp">View on GitHub</a></p>
+      <p>Blender has 13 tools: reading the scene and objects, adding primitives, transforms, selecting, deleting, materials, screenshots, export, and <code>execute_blender_code</code> for everything the others don't cover. Houdini has 16, built around nodes.</p>
+      <p>All of it runs on localhost, with no telemetry. Cursor does send what the agent reads, screenshots included, to whichever model you've picked, so check that before using it on client work.</p>
+      <p>The Blender bridge is a fork of <a href="https://github.com/ahujasid/blender-mcp">ahujasid/blender-mcp</a> (MIT). The Houdini one is new, on the same architecture.</p>
+      <p class="muted">The code is written with Cursor's agents under my direction. This post was written with AI help too.</p>
+      <p><a class="button" href="https://github.com/Plygonality/Plygon-mcp">Plygon-mcp on GitHub</a></p>
     </article>
   </section>
 

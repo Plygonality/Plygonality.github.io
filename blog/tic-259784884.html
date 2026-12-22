@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Finding an eclipsing binary in public TESS data | Emil van Dam</title>
-<meta name="description" content="How I found the eclipses of TIC 259784884, a pair of stars on a stretched 28.6-day orbit, and what still needs checking.">
+<title>TIC 259784884, an eclipsing binary in Indus | Emil van Dam</title>
+<meta name="description" content="Eclipses in TESS data for a star that Gaia already listed as a binary, on an eccentric 28.6-day orbit.">
 <meta name="author" content="Emil Ramon van Dam">
 <link rel="canonical" href="https://plygonality.github.io/blog/tic-259784884.html">
 <link rel="icon" href="../favicon.png" type="image/png">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Finding an eclipsing binary in public TESS data | Emil van Dam">
-<meta property="og:description" content="How I found the eclipses of TIC 259784884, a pair of stars on a stretched 28.6-day orbit, and what still needs checking.">
+<meta property="og:title" content="TIC 259784884, an eclipsing binary in Indus | Emil van Dam">
+<meta property="og:description" content="Eclipses in TESS data for a star that Gaia already listed as a binary, on an eccentric 28.6-day orbit.">
 <meta property="og:url" content="https://plygonality.github.io/blog/tic-259784884.html">
 <meta property="og:image" content="https://plygonality.github.io/phase_plot_dark.png">
 <meta name="color-scheme" content="dark">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../css/styles.css?v=11">
+<link rel="stylesheet" href="../css/styles.css?v=12">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -48,29 +48,25 @@
   <div class="page-hero">
     <div class="wrap">
       <p class="kicker"><a href="../blog.html">Blog</a> / Astronomy</p>
-      <h1>Finding an eclipsing binary in public TESS data</h1>
+      <h1>TIC 259784884, an eclipsing binary in Indus</h1>
       <p class="post-date">Emil van Dam · <time datetime="2026-12-19">19 December 2026</time></p>
     </div>
   </div>
 
   <section>
     <article class="wrap post">
-      <p>TIC 259784884 is a star in the southern constellation Indus. Every 28.6 days it gets about 2.4 percent dimmer for a few hours. Roughly 19 days later it dims again, this time by only 0.3 percent.</p>
-      <p>Those two dips mean it isn't one star but two, passing in front of each other as seen from Earth. I found them this month in public data from NASA's TESS telescope, and I haven't found any earlier report of them.</p>
-
-      <h2>888 light curves</h2>
-      <p>In December I searched public data from Hubble, Chandra, TESS, Gaia, WISE and gravitational-wave detectors for anything unusual. Most of what came up was already known or a false alarm.</p>
-      <p>The strongest result came from a set of 888 TESS light curves. A light curve is a record of a star's brightness over time, and for this star TESS took a measurement every two minutes. It was observed in seven separate periods between 2018 and 2026, which together caught four of the deep eclipses and seven of the shallow ones.</p>
+      <p>TIC 259784884 is a binary star in Indus with a period of 28.63 days. Gaia DR3 already had it as a spectroscopic binary. What I found in the TESS data is that it also eclipses, and as far as I can tell nobody had reported that.</p>
+      <p>It came out of a larger search this month through public data from Hubble, Chandra, TESS, Gaia, WISE and the gravitational-wave detectors. Most of what that flagged was already known or a false alarm. This was the strongest result, out of 888 TESS light curves.</p>
 
       <figure>
         <img src="../phase_plot_dark.png" alt="Phase-folded TESS light curve of TIC 259784884, showing a 2.4 percent deep primary eclipse at phase 0 and a 0.3 percent deep secondary eclipse at phase 0.67" width="1350" height="1125">
-        <figcaption>All the TESS data stacked on one 28.63-day cycle. Phase 0 is the deep eclipse, and phase 1 is one full orbit later.</figcaption>
+        <figcaption>All seven TESS sectors, folded on the period. Primary eclipse at phase 0, secondary at 0.670.</figcaption>
       </figure>
 
-      <h2>The second eclipse is late</h2>
-      <p>If two stars circle each other on a round orbit, the eclipses are evenly spaced: the second comes exactly halfway, at phase 0.5. Here it comes at phase 0.670. The wait is about 19 days one way and nine and a half days the other.</p>
-      <p>That means the orbit is stretched. The stars speed up when they're close together and slow down when they're far apart, so one half of the trip takes longer than the other.</p>
-      <p>The shape of the eclipses shows it too. The shallow eclipse lasts about twice as long as the deep one, because it happens on the slow part of the orbit.</p>
+      <p>The primary eclipse is 2.4 percent deep, the secondary only 0.3 percent. TESS caught four of the first and seven of the second between 2018 and 2026.</p>
+
+      <h2>The orbit</h2>
+      <p>On a circular orbit the secondary would be at phase 0.5. It's at 0.670, so the orbit is clearly eccentric. The secondary also lasts about twice as long as the primary, because the stars are further apart and moving slower at that point.</p>
 
       <figure>
           <svg class="orbit" viewBox="0 0 480 446" role="img" aria-labelledby="orbit-title">
@@ -87,11 +83,10 @@
               <text x="200.7" y="436" text-anchor="middle" fill="#9b9b9b">To Earth</text>
             </g>
           </svg>
-        <figcaption>The orbit from above, drawn to scale from the Gaia values, with one star held still. The grey dots are one day apart. The sizes of the stars are not to scale.</figcaption>
+        <figcaption>Relative orbit from the Gaia DR3 values. Dots are one day apart, star sizes are not to scale.</figcaption>
       </figure>
 
-      <h2>Gaia had already measured the orbit</h2>
-      <p>The best check came from a different telescope. ESA's Gaia mission doesn't only map positions. It also measures how fast stars move towards and away from us, and it had already listed this star as a binary, with an orbit of its own.</p>
+      <p>Gaia's orbit comes from radial velocities, so it's independent of the eclipses. Its eccentricity and orientation predict a secondary at phase 0.661.</p>
 
       <table class="post-table">
         <thead><tr><th scope="col"></th><th scope="col">TESS eclipses</th><th scope="col">Gaia DR3 orbit</th></tr></thead>
@@ -102,29 +97,20 @@
         </tbody>
       </table>
 
-      <p>Gaia measured motion and TESS measured brightness, and the two agree closely. The periods differ by 0.015 days, about 1.3 times Gaia's stated uncertainty. An eccentricity of 0 is a perfect circle, so 0.44 is strongly stretched.</p>
+      <p>The periods differ by about 1.3 times Gaia's error, which is fine.</p>
 
-      <h2>What is new, and what isn't</h2>
-      <p>The binary itself isn't new, because Gaia had already found it. What appears to be new is that the two stars eclipse each other. On 19 December 2026 I checked VSX, GCVS, ASAS-SN, Gaia's variable star data, SIMBAD and ADS, and none of them listed the star as variable.</p>
-      <p>Eclipses matter because they make a binary measurable. Combined with speeds from spectra, they can give the sizes and masses of the stars. I haven't done that yet, so I can't say what kind of stars these are.</p>
+      <h2>Status</h2>
+      <p>I checked VSX, GCVS, ASAS-SN, Gaia DR3 variability, SIMBAD and ADS on 19 December, and it isn't listed as variable in any of them. I've reported it to the AAVSO's VSX team by email. The actual VSX submission is waiting for an account, and I'm planning a short Research Note (RNAAS).</p>
+      <p>I haven't worked out masses or radii yet, so I can't say what kind of stars these are. Nobody else has confirmed it yet. If you find a mistake, <a href="mailto:er.vandam.3d@gmail.com">email me</a>.</p>
 
-      <h2>What happens next</h2>
-      <ul class="status">
-        <li class="done">Reported to the AAVSO's variable star team by email on 19 December 2026</li>
-        <li>Submission to VSX, the international variable star index: waiting for an account</li>
-        <li>A short Research Note (RNAAS): planned</li>
-      </ul>
-      <p>Until someone else has checked it, treat this as a well-supported find and not a confirmed one. If you observe eclipsing binaries, or spot a mistake, please <a href="mailto:er.vandam.3d@gmail.com">email me</a>.</p>
-
-      <h2>Data and credits</h2>
       <dl class="facts">
         <dt>Names</dt><dd>TIC 259784884, Gaia DR3 6403954258773075328, UCAC4 143-216099</dd>
         <dt>Position</dt><dd>21h 34m 28.55s, −61° 34′ 58.2″ (J2000)</dd>
         <dt>Primary eclipse</dt><dd>BJD 2458347.1840 + 28.63463 × E</dd>
         <dt>Data</dt><dd>TESS SPOC two-minute light curves, sectors 1, 67 and 101–105 (Ricker et al. 2014); Gaia DR3 (Gaia Collaboration 2023)</dd>
       </dl>
-      <p class="muted">I design and direct my astronomy projects, and use AI assistance for the code, data analysis and writing.</p>
-      <p><a class="button" href="https://github.com/Plygonality/TIC259784884-eclipsing-binary">View the repository</a></p>
+      <p class="muted">Code, analysis and text were done with AI assistance. Project design and direction are mine.</p>
+      <p><a class="button" href="https://github.com/Plygonality/TIC259784884-eclipsing-binary">Repository</a></p>
     </article>
   </section>
 </main>

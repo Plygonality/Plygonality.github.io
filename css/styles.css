@@ -585,6 +585,7 @@ dl.project-facts { margin: 24px 0 0; }
   font-size: 0.85rem;
 }
 .post pre code { font: inherit; }
+.post :not(pre) > code { font-family: var(--mono); font-size: 0.88em; overflow-wrap: anywhere; }
 .post ul:not(.status) { margin: 0 0 14px; padding-left: 1.2em; }
 .post ul:not(.status) li { margin: 0 0 8px; }
 .orbit {
