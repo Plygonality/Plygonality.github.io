@@ -1,0 +1,72 @@
+<p>Gaia DR4 includes spectroscopic orbits, which give you the approximate mass of an unseen companion. If that companion also transits its star, TESS gives you the radius. I combined the two for 1,463 stars, looking for objects around the limit between brown dwarfs and stars, at roughly 75 to 80 Jupiter masses.</p>
+      <p>You need the mass because the radius doesn't say much here. Jupiter, a brown dwarf and a small red dwarf can all be about the same size.</p>
+      <p>I only searched at the period Gaia had measured, and the Gaia orbit also predicts when the transit should happen. That rules out a lot. Three signals that aren't on any TESS candidate list were left:</p>
+
+      <table class="post-table">
+        <thead><tr><th scope="col">Star</th><th scope="col">Period</th><th scope="col">Companion</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">TIC 127799366</th><td>5.494 days</td><td>About 75 Jupiter masses, 1.12 times Jupiter's radius</td></tr>
+          <tr><th scope="row">TIC 227364383</th><td>2.877 days</td><td>About 82 Jupiter masses</td></tr>
+          <tr><th scope="row">TIC 33593420</th><td>7.829 days</td><td>About 88 Jupiter masses</td></tr>
+        </tbody>
+      </table>
+
+      <p>The last two are grazing transits, so there's no useful radius for them.</p>
+
+      <figure>
+        <svg class="orbit" viewBox="0 0 480 290" font-size="14" role="img" aria-labelledby="mc-title">
+          <title id="mc-title">Approximate companion masses in Jupiter masses: TOI-299.01 54, TOI-2817.01 72, TIC 127799366 75, TIC 227364383 82, TIC 33593420 88. The boundary between brown dwarfs and stars lies at roughly 75 to 80.</title>
+          <rect x="322.2" y="40" width="34.4" height="190" fill="#2c2c2c"/><text x="314.2" y="28" text-anchor="end" fill="#9b9b9b">Brown dwarfs</text><text x="364.7" y="28" fill="#9b9b9b">Stars</text><line x1="150" x2="460" y1="62" y2="62" stroke="#2a2a2a"/><text x="138" y="67" text-anchor="end" fill="#f2f2f2">TOI-299.01</text><circle cx="177.6" cy="62" r="6" fill="#0a0a0a" stroke="#f2f2f2" stroke-width="2"/><text x="189.6" y="67" fill="#f2f2f2">54</text><line x1="150" x2="460" y1="99" y2="99" stroke="#2a2a2a"/><text x="138" y="104" text-anchor="end" fill="#f2f2f2">TOI-2817.01</text><circle cx="301.6" cy="99" r="6" fill="#0a0a0a" stroke="#f2f2f2" stroke-width="2"/><text x="313.6" y="104" fill="#f2f2f2">72</text><line x1="150" x2="460" y1="136" y2="136" stroke="#2a2a2a"/><text x="138" y="141" text-anchor="end" fill="#f2f2f2">TIC 127799366</text><circle cx="322.2" cy="136" r="6" fill="#7d95ff"/><text x="334.2" y="141" fill="#f2f2f2">75</text><line x1="150" x2="460" y1="173" y2="173" stroke="#2a2a2a"/><text x="138" y="178" text-anchor="end" fill="#f2f2f2">TIC 227364383</text><circle cx="370.4" cy="173" r="6" fill="#7d95ff"/><text x="382.4" y="178" fill="#f2f2f2">82</text><line x1="150" x2="460" y1="210" y2="210" stroke="#2a2a2a"/><text x="138" y="215" text-anchor="end" fill="#f2f2f2">TIC 33593420</text><circle cx="411.8" cy="210" r="6" fill="#7d95ff"/><text x="423.8" y="215" fill="#f2f2f2">88</text><text x="150.0" y="252" text-anchor="middle" fill="#9b9b9b">50</text><text x="218.9" y="252" text-anchor="middle" fill="#9b9b9b">60</text><text x="287.8" y="252" text-anchor="middle" fill="#9b9b9b">70</text><text x="356.7" y="252" text-anchor="middle" fill="#9b9b9b">80</text><text x="425.6" y="252" text-anchor="middle" fill="#9b9b9b">90</text>
+          <text x="305" y="278" text-anchor="middle" fill="#9b9b9b">Mass (Jupiter = 1)</text>
+        </svg>
+        <figcaption>Approximate masses. Filled: new signals. Open: known candidates. Grey: the rough limit between brown dwarf and star.</figcaption>
+      </figure>
+
+      <h2 id="where-they-are">Where they are</h2>
+      <p>TESS pixels are large, so light from neighbouring stars gets mixed in. That matters most for the first two, which are close to the plane of the Milky Way. TIC 33593420 is far away from it and has almost nothing around it.</p>
+
+      <figure>
+        <div class="sky-three">
+        <div>
+        <button class="sky-open" type="button" data-sky="tic-127799366" disabled aria-label="Open the sky viewer at TIC 127799366">
+          <img src="../art/sky/tic-127799366.jpg" alt="Colour image of TIC 127799366, with many stars around it and a few small ones at the edge of the square" width="700" height="700" loading="lazy">
+          <span class="sky-pixel" aria-hidden="true"></span>
+          <span class="sky-cross" aria-hidden="true"></span>
+        </button>
+        <p class="sky-name">TIC 127799366 <span>Puppis</span></p>
+        </div>
+        <div>
+        <button class="sky-open" type="button" data-sky="tic-227364383" disabled aria-label="Open the sky viewer at TIC 227364383">
+          <img src="../art/sky/tic-227364383.jpg" alt="Colour image of TIC 227364383, with a dense field of stars, with a few faint ones inside the square" width="700" height="700" loading="lazy">
+          <span class="sky-pixel" aria-hidden="true"></span>
+          <span class="sky-cross" aria-hidden="true"></span>
+        </button>
+        <p class="sky-name">TIC 227364383 <span>Norma</span></p>
+        </div>
+        <div>
+        <button class="sky-open" type="button" data-sky="tic-33593420" disabled aria-label="Open the sky viewer at TIC 33593420">
+          <img src="../art/sky/tic-33593420.jpg" alt="Colour image of TIC 33593420, with a mostly empty field with a few distant galaxies" width="700" height="700" loading="lazy">
+          <span class="sky-pixel" aria-hidden="true"></span>
+          <span class="sky-cross" aria-hidden="true"></span>
+        </button>
+        <p class="sky-name">TIC 33593420 <span>Fornax</span></p>
+        </div>
+        </div>
+        <figcaption>Tap a star to open it and zoom. Each square is the size of one TESS pixel, 21 arcseconds. Images: DECaPS and DESI Legacy Surveys, rendered by the CDS, Strasbourg.</figcaption>
+      </figure>
+
+      <h2 id="earlier-work">Earlier work</h2>
+      <p>TOI-299.01 and TOI-2817.01 were already known candidates, and MV2 / Munim Technologies had published masses for both shortly before I did. My values agree with theirs. Version 1.0 of the dataset didn't credit that, 1.1 does. It also has a false-alarm estimate and a check for contamination by nearby stars.</p>
+      <p>TIC 53689408 has been downgraded. The README in the dataset explains why.</p>
+
+      <h2 id="status">Status</h2>
+      <p>None of these are confirmed. I put the chance of a false alarm at 10 to 15 percent for any one of them, and no professional astronomer has checked the analysis yet. Confirming them takes radial velocities from the ground. If you have access to a spectrograph, or see a mistake, <a href="{{EMAIL_LINK}}">email me</a>.</p>
+
+      <dl class="facts">
+        <dt>Dataset</dt><dd>van Dam, E. R. (2026), version 1.1, published 16 December 2026, <a href="https://doi.org/10.5281/zenodo.25304384">doi:10.5281/zenodo.25304384</a></dd>
+        <dt>Licence</dt><dd>CC BY 4.0</dd>
+        <dt>Earlier work</dt><dd>MV2 / Munim Technologies, <a href="https://doi.org/10.5281/zenodo.24578562">doi:10.5281/zenodo.24578562</a>; Binnenfeld et al. 2026 for TIC 53689408</dd>
+        <dt>Data</dt><dd>Gaia DR4 spectroscopic orbits and TESS light curves</dd>
+      </dl>
+      <p class="muted">Code, analysis and text were done with AI assistance. Project design and direction are mine.</p>
+      <p><a class="button" href="https://zenodo.org/records/25304384">Dataset on Zenodo</a></p>

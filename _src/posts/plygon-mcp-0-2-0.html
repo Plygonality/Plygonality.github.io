@@ -1,0 +1,26 @@
+<p>If you're running anything older than this, update. The listeners used to accept whatever arrived on their port, so a web page open in your browser could <code>fetch</code> localhost with an <code>execute_code</code> command in the request body, and it would run. Both listeners now reject HTTP requests, also when the request line comes in split over several reads.</p>
+      <p>There's still no authentication between local processes. Keep the ports on loopback.</p>
+
+      <h2>Houdini deadlock</h2>
+      <p>Until 7 September, pinging Houdini froze it. The listener runs from Houdini's UI event loop, so it's already on the main thread, but it was calling <code>executeInMainThreadWithResult</code> and waiting for that same thread. It now calls the command directly.</p>
+      <p>(The version went from 1.0.0 back to 0.1.0 a day after the first push, because it hadn't been tested with a live ping yet.)</p>
+
+      <h2>Chess set</h2>
+      <p>With that fixed and the Windows install sorted out, I had it build a chess set in Houdini. Two prompts: one for the pieces, one for a board with adjustable tile counts.</p>
+
+      <figure>
+        <a href="../art/blog/plygon-mcp-chess.jpg"><img src="../art/blog/plygon-mcp-chess-1600.jpg" alt="Houdini with a chess rook, bishop and pawn on a board, next to a Cursor chat with the prompts that made them" loading="lazy" width="1600" height="826"></a>
+        <figcaption>Houdini on the left, the prompts in Cursor on the right.</figcaption>
+      </figure>
+
+      <h2>Other fixes</h2>
+      <ul>
+        <li>Blender: <code>create_primitive</code> crashed on a torus, because that operator has no scale property.</li>
+        <li>Blender: screenshots now work in workspaces without a 3D viewport.</li>
+        <li>Blender: printed output is cut off at 256 KiB, so a huge <code>print</code> can't break the connection.</li>
+        <li>Houdini: tuple parameters such as <code>t: [1, 2, 3]</code> work.</li>
+        <li>Windows: a second process can't bind to the same port anymore.</li>
+        <li>Tests run in GitHub Actions.</li>
+      </ul>
+      <p class="muted">The code is written with Cursor's agents under my direction. This post was written with AI help too.</p>
+      <p><a class="button" href="https://github.com/Plygonality/Plygon-mcp/releases/tag/v0.2.0">0.2.0 on GitHub</a></p>

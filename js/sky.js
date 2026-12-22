@@ -1,6 +1,8 @@
 /* Sky viewer. Every [data-sky="key"] element opens it at that object.
-   Aladin Lite is only loaded when someone opens the viewer. */
+   Aladin Lite is only loaded when someone opens the viewer. Where its live survey tiles can't be reached
+   (no WebGL2, offline, or a preview that blocks other sites), sky-local.js shows stored images with the same controls. */
 (function () {
+  var HERE = document.currentScript.src.replace(/sky\.js.*$/, "");
   var openers = document.querySelectorAll("[data-sky]");
   if (!openers.length || !window.HTMLDialogElement) return;
 
@@ -36,7 +38,7 @@
   var inBlog = /\/blog\//.test(location.pathname);
 
   var dialog, stage, cross, label, pixel, status, objectRow, layerRow, viewRow, postLink;
-  var sky, loading = false, current, fly = 0, loop = 0;
+  var sky, loading = false, current, wish, fly = 0, loop = 0;
 
   function el(tag, cls, parent, text) {
     var n = document.createElement(tag);
@@ -94,7 +96,7 @@
     label.textContent = current.name;
     objectRow.hidden = keys.length < 2;
     fill(objectRow, keys.map(function (k) { return [OBJECTS[k].name, k]; }), function (k) {
-      if (OBJECTS[k] !== current) { choose(k); layer(current.layers[0][1]); }
+      wish = null; if (OBJECTS[k] !== current) { choose(k); layer(current.layers[0][1]); }
       go(current.views[2][1]);
     }, key);
     fill(layerRow, current.layers, function (url, b) { layer(url); press(layerRow, b); }, current.layers[0][1]);
@@ -161,31 +163,54 @@
 
   function fail() {
     status.hidden = false;
-    var gl = document.createElement("canvas").getContext("webgl2");
-    status.textContent = !gl ? "The sky viewer needs WebGL2, which this browser doesn't have or has turned off." : "The sky viewer couldn't load. Close it and try again.";
+    status.textContent = "The sky viewer couldn't load. Close it and try again.";
   }
+  // Can this page reach the live surveys?
+  function live() {
+    if (!document.createElement("canvas").getContext("webgl2")) return Promise.reject();
+    return Promise.race([fetch(CDS + "DSS/DSSColor/properties").then(function (r) { if (!r.ok) throw 0; }), new Promise(function (ok, no) { setTimeout(no, 7000); })]);
+  }
+  function stored() {
+    return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = HERE + "sky-local.js"; s.onload = ok; s.onerror = no; document.head.appendChild(s); }).then(function () {
+      begin(LocalSky(stage, { base: HERE, objects: OBJECTS, ra: current.ra, dec: current.dec, fov: first() }));
+      el("p", "sky-note", stage.parentNode, "Stored images: only the five objects are sharp here. Zooming in anywhere needs the live telescope map, which this page can't reach.");
+    });
+  }
+  function fromMap() { return !!document.querySelector(".sky-map"); }
+  function first() { return fromMap() ? 180 : target(); }
+  function target() { return wish && wish.fov || current.views[2][1]; }
 
   function start(module) {
-    var fromMap = !!document.querySelector(".sky-map");
     var A = module.default || window.A;
     return A.init.then(function () {
-      sky = A.aladin("#sky-view", {
-        survey: CDS + "DSS/DSSColor", target: current.ra + " " + current.dec, fov: fromMap ? 180 : current.views[2][1], cooFrame: "ICRS", projection: "SIN",
+      begin(A.aladin("#sky-view", {
+        survey: CDS + "DSS/DSSColor", target: current.ra + " " + current.dec, fov: first(), cooFrame: "ICRS", projection: "SIN",
         showReticle: false, showLayersControl: false, showFullscreenControl: false, showFrame: false,
         showCooLocation: false, showProjectionControl: false, showSettingsControl: false,
         showZoomControl: true, showFov: true, showStatusBar: false, showContextMenu: false, log: false
-      });
-      layer(current.layers[0][1]);
-      stage.addEventListener("pointerdown", function () { cancelAnimationFrame(fly); });
-      stage.addEventListener("wheel", function () { cancelAnimationFrame(fly); }, { capture: true, passive: true });
-      status.hidden = true;
-      follow();
-      // from the map: start with the whole sky, then fly in
-      if (fromMap) setTimeout(function () { if (dialog.open) go(current.views[2][1]); }, 1200);
+      }));
     });
   }
+  function begin(viewer) {
+    sky = viewer;
+    show();
+    stage.addEventListener("pointerdown", function () { cancelAnimationFrame(fly); });
+    stage.addEventListener("wheel", function () { cancelAnimationFrame(fly); }, { capture: true, passive: true });
+    status.hidden = true;
+    follow();
+    // from the map: start with the whole sky, then fly in
+    if (fromMap()) setTimeout(function () { if (dialog.open) go(target()); }, 1200);
+  }
+  // the image asked for by the button that opened the viewer, or the best one
+  function show() {
+    var n = 0;
+    current.layers.forEach(function (l, i) { if (wish && l[0] === wish.layer) n = i; });
+    layer(current.layers[n][1]);
+    press(layerRow, layerRow.children[n]);
+  }
 
-  function open(key) {
+  function open(key, fov, name) {
+    wish = { fov: fov, layer: name };
     if (!dialog) build();
     if (!sky) status.textContent = "Loading";
     var changed = current !== OBJECTS[key];
@@ -194,19 +219,19 @@
     var on = objectRow.querySelector('[aria-pressed="true"]');
     if (on) objectRow.scrollLeft = on.offsetLeft - (objectRow.clientWidth - on.offsetWidth) / 2;
     if (sky) {
-      if (changed) { layer(current.layers[0][1]); go(current.views[2][1]); }
+      if (changed || fov) { show(); go(target()); }
       return follow();
     }
     if (loading) return;
     loading = true;
-    import(LIB).then(start).catch(function () { loading = false; fail(); });
+    live().then(function () { return import(LIB); }).then(start).catch(stored).catch(function () { loading = false; fail(); });
   }
 
   openers.forEach(function (o) {
     o.disabled = false;
     o.addEventListener("click", function (event) {
       event.preventDefault();
-      open(o.getAttribute("data-sky"));
+      open(o.getAttribute("data-sky"), +o.getAttribute("data-level") || 0, o.getAttribute("data-tel"));
     });
   });
 })();

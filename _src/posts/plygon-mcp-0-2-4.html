@@ -1,0 +1,25 @@
+<p>ZBrush went in as 0.2.3 and both Substance programs as 0.2.4, merged on the same evening. All three are experimental.</p>
+
+      <table class="post-table">
+        <thead><tr><th scope="col">Program</th><th scope="col">Since</th><th scope="col">Tools</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Blender</th><td>First release</td><td>13</td></tr>
+          <tr><th scope="row">Houdini</th><td>First release</td><td>16</td></tr>
+          <tr><th scope="row">SOLIDWORKS</th><td>0.2.1</td><td>14</td></tr>
+          <tr><th scope="row">Unreal Engine</th><td>0.2.2</td><td>16</td></tr>
+          <tr><th scope="row">ZBrush</th><td>0.2.3, experimental</td><td>17</td></tr>
+          <tr><th scope="row">Substance Painter</th><td>0.2.4, experimental</td><td>18</td></tr>
+          <tr><th scope="row">Substance Designer</th><td>0.2.4, experimental</td><td>15</td></tr>
+        </tbody>
+      </table>
+
+      <h2>ZBrush</h2>
+      <p>ZBrush has no per-tick callback, and its Python API can't be called from a background thread, so there's no clean way to check for incoming requests. On Windows the listener uses <code>SetTimer</code> on the UI thread. Maxon doesn't document or support that, so a ZBrush update could break it. The fallback is a Serve button that runs a loop until you stop it.</p>
+      <p>You need the full ZBrush 2026 or newer. ZBrushCore won't work.</p>
+
+      <h2>Painter and Designer</h2>
+      <p>These use Adobe's own Python APIs with a Qt timer on the UI thread, which is a lot less hacky. Edits are grouped for undo, but neither API documents a way to trigger an undo from a script. Painter has no documented viewport capture either. Screenshots in both are a grab of the main window, interface and all.</p>
+      <p>Baking in Painter is asynchronous, so the agent gets a reply before the bake is finished.</p>
+      <p>If something breaks, <a href="https://github.com/Plygonality/Plygon-mcp/issues">open an issue</a> with your version number.</p>
+      <p class="muted">The code is written with Cursor's agents under my direction. This post was written with AI help too.</p>
+      <p><a class="button" href="https://github.com/Plygonality/Plygon-mcp/releases/tag/v0.2.4">0.2.4 on GitHub</a></p>

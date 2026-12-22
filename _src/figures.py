@@ -1,0 +1,6 @@
+"""Figures for the research records."""
+def _tl(rows): return '<ol class="time" style="margin-bottom:2rem">' + "".join(f'<li{" class=me" if me else ""}><span class="when">{w}</span><p>{t}</p></li>' for w, t, me in rows) + "</ol>"
+RECFIGS = {
+ "tic": '<figure style="margin:0 0 2rem"><div style="background:#111"><img src="{{phase_plot_mono.png}}" alt="Phase-folded TESS light curve of TIC 259784884 with a deep primary eclipse at phase 0 and a shallow secondary eclipse at phase 0.67" width="1350" height="1125" loading="lazy"></div><figcaption class="small soft" style="padding-top:.6rem">TESS light curve folded on the period. The post has an interactive model of the orbit.</figcaption></figure>',
+ "bd": "MASS", "at": _tl([("24 October 2026", "First Roman visit. The source is at its brightest of the three.", 0), ("12 November 2026", "Second visit. Fainter in both filters.", 0), ("8 December 2026", "Third visit. More than five times fainter in F062.", 0), ("15 December 2026, 15:50:18 UT", "Quinten Tomaro reports it to the Transient Name Server. He is credited with the discovery.", 0), ("15 December 2026, 16:00:53 UT", "I report it, independently.", 1), ("18 December 2026", "RAPID reports it as well.", 0)]),
+}

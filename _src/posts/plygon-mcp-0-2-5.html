@@ -1,0 +1,11 @@
+<p>Set <code>PLYGON_READ_ONLY=1</code> in a server's environment, or start it with <code>--read-only</code>, and every tool that writes is blocked. Code execution counts as a write, and so does export. Scene info and screenshots keep working. This is in all seven bridges.</p>
+      <p>Every tool is classified as read or write in the server code, and a test fails if a new one isn't.</p>
+
+      <h2>undo_last</h2>
+      <p>Blender, Houdini and Unreal get an <code>undo_last</code> tool. Each edit by the agent is its own undo step, and the reply can include a short diff of what was added, removed, renamed or modified.</p>
+      <p>Blender's undo stack is global. If you change something yourself after the agent did, <code>undo_last</code> takes back your change first. Houdini checks whether the next step on the stack belongs to Plygon before undoing it.</p>
+      <p>Exported and saved files aren't touched by any of this.</p>
+      <p>The other four don't get the tool. Painter and Designer have no documented undo call, SOLIDWORKS has no reliable one for these edits, and ZBrush already had a tool that sends a single Ctrl+Z.</p>
+      <p>The design (read-only mode, one undo step per edit, a diff in the reply) comes from <a href="https://github.com/EL4CTEO/rust-blender-mcp">EL4CTEO/rust-blender-mcp</a>. None of its code is used.</p>
+      <p class="muted">The code is written with Cursor's agents under my direction. This post was written with AI help too.</p>
+      <p><a class="button" href="https://github.com/Plygonality/Plygon-mcp/releases/tag/v0.2.5">0.2.5 on GitHub</a></p>

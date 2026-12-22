@@ -8,69 +8,32 @@
 <meta name="author" content="Emil Ramon van Dam">
 <link rel="canonical" href="https://plygonality.github.io/blog/plygon-mcp-0-2-5.html">
 <link rel="icon" href="../favicon.png" type="image/png">
+<link rel="alternate" type="application/atom+xml" title="Emil van Dam, blog" href="../feed.xml">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Plygon-mcp 0.2.5: read-only mode and undo | Emil van Dam">
 <meta property="og:description" content="Block all write tools with one setting, and let the agent undo its own edits in Blender, Houdini and Unreal.">
 <meta property="og:url" content="https://plygonality.github.io/blog/plygon-mcp-0-2-5.html">
 <meta property="og:image" content="https://plygonality.github.io/art/blog/plygon-mcp-chess-1600.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="dark">
-<link rel="preload" href="../fonts/Achtkant-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../css/styles.css?v=18">
+<meta name="theme-color" content="#050505">
+<link rel="preload" href="../fonts/JetBrainsMono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/FunnelSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css?v=49">
+<script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Plygon-mcp 0.2.5: read-only mode and undo", "datePublished": "2026-12-07", "author": {"@type": "Person", "name": "Emil Ramon van Dam", "url": "https://plygonality.github.io/"}, "description": "Block all write tools with one setting, and let the agent undo its own edits in Blender, Houdini and Unreal.", "url": "https://plygonality.github.io/blog/plygon-mcp-0-2-5.html"}</script>
 </head>
-<body>
-<a class="skip-link" href="#main">Skip to content</a>
-
-<header class="site-header">
-  <div class="site-header-inner">
-    <a class="brand" href="../index.html">
-      <img src="../pfp.jpg" alt="" width="32" height="32">
-      Emil van Dam
-    </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-      <span></span>
-    </button>
-    <nav class="site-nav" id="site-nav" aria-label="Site">
-      <a href="../index.html">Home</a>
-      <a href="../work.html">Work</a>
-      <a href="../tools.html">Tools</a>
-      <a href="../astronomy.html">Astronomy</a>
-      <a href="../blog.html" aria-current="true">Blog</a>
-      <a href="../about.html">About</a>
-      <a href="../contact.html">Contact</a>
-    </nav>
-  </div>
-</header>
-
+<body id="top" class="g-graphite">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top g-graphite"><div class="wrap top-in">
+<a class="brand" href="../index.html"><img src="../pfp-144.webp" alt="" width="36" height="36"><span>Emil van Dam</span></a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="../work.html">Work</a><a href="../tools.html">Tools</a><a href="../astronomy.html">Astronomy</a><a href="../blog.html" aria-current=page>Blog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a></nav></div><div class="progress" aria-hidden="true"></div></header>
 <main id="main">
-  <div class="page-hero">
-    <div class="wrap wide-wrap">
-      <p class="kicker"><a href="../blog.html">Blog</a> / Tools</p>
-      <h1>Plygon-mcp 0.2.5: read-only mode and undo</h1>
-      <p class="post-date">Emil van Dam · <time datetime="2026-12-07">7 December 2026</time></p>
-    </div>
-  </div>
-
-  <section>
-    <div class="wrap wide-wrap rail">
-      <nav class="rail-head toc" aria-label="Releases">
-        <p class="section-label">Releases</p>
-        <ul>
-            <li><a href="plygon-mcp-0-2-5.html" aria-current="page">0.2.5</a></li>
-            <li><a href="plygon-mcp-0-2-4.html">0.2.3 and 0.2.4</a></li>
-            <li><a href="plygon-mcp-0-2-2.html">0.2.2</a></li>
-            <li><a href="plygon-mcp-0-2-1.html">0.2.1</a></li>
-            <li><a href="plygon-mcp-0-2-0.html">0.2.0</a></li>
-            <li><a href="plygon-mcp-launch.html">First release</a></li>
-        </ul>
-      </nav>
-      <article class="rail-body post">
-      <p>Set <code>PLYGON_READ_ONLY=1</code> in a server's environment, or start it with <code>--read-only</code>, and every tool that writes is blocked. Code execution counts as a write, and so does export. Scene info and screenshots keep working. This is in all seven bridges.</p>
+<div class="g-graphite"><div class="wrap post-head"><div><p class="tag"><b>Blog</b> <i>/</i> tools</p><h1>Plygon-mcp 0.2.5: read-only mode and undo</h1></div><p class="meta"><span>Emil van Dam</span><time datetime="2026-12-07">7 December 2026</time><span>1 min read</span></p></div></div>
+<div class="g-slate" style="padding-block:var(--s5) var(--s6)"><div class="wrap post-grid"><nav class="toc" aria-label="Contents"><p>On this page</p><ol><li><a href="#undo-last">undo_last</a></li></ol><p style="margin-top:1.5rem">Releases</p><ol><li><a href="plygon-mcp-0-2-5.html" aria-current=page>0.2.5</a></li><li><a href="plygon-mcp-0-2-4.html">0.2.3 and 0.2.4</a></li><li><a href="plygon-mcp-0-2-2.html">0.2.2</a></li><li><a href="plygon-mcp-0-2-1.html">0.2.1</a></li><li><a href="plygon-mcp-0-2-0.html">0.2.0</a></li><li><a href="plygon-mcp-launch.html">First release</a></li></ol></nav><article class="post"><p>Set <code>PLYGON_READ_ONLY=1</code> in a server's environment, or start it with <code>--read-only</code>, and every tool that writes is blocked. Code execution counts as a write, and so does export. Scene info and screenshots keep working. This is in all seven bridges.</p>
       <p>Every tool is classified as read or write in the server code, and a test fails if a new one isn't.</p>
-
-      <h2>undo_last</h2>
+      <h2 id="undo-last">undo_last</h2>
       <p>Blender, Houdini and Unreal get an <code>undo_last</code> tool. Each edit by the agent is its own undo step, and the reply can include a short diff of what was added, removed, renamed or modified.</p>
       <p>Blender's undo stack is global. If you change something yourself after the agent did, <code>undo_last</code> takes back your change first. Houdini checks whether the next step on the stack belongs to Plygon before undoing it.</p>
       <p>Exported and saved files aren't touched by any of this.</p>
@@ -78,32 +41,11 @@
       <p>The design (read-only mode, one undo step per edit, a diff in the reply) comes from <a href="https://github.com/EL4CTEO/rust-blender-mcp">EL4CTEO/rust-blender-mcp</a>. None of its code is used.</p>
       <p class="muted">The code is written with Cursor's agents under my direction. This post was written with AI help too.</p>
       <p><a class="button" href="https://github.com/Plygonality/Plygon-mcp/releases/tag/v0.2.5">0.2.5 on GitHub</a></p>
-      </article>
-    </div>
-  </section>
-
-  <nav class="project-nav" aria-label="Plygon-mcp versions">
-    <div class="wrap wide-wrap">
-      <a href="plygon-mcp-0-2-4.html"><span>Previous version</span>0.2.3 and 0.2.4</a>
-    </div>
-  </nav>
+</article></div></div>
+<section class="g-slate sec same"><div class="wrap"><p class="tag no"><b>01</b> <i>/</i> Related</p><h2>More posts</h2><ul class="rows"><li data-tags="tools" data-text="ZBrush went in as 0.2.3 and both Substance programs as 0.2.4, merged on the same evening. All three are experimental. Program Since Tools Blender First release 13 Houdini First release 16 SOLIDWORKS 0.2.1 14 Unreal Engine 0.2.2 16 ZBrush 0.2.3, experimental 17 Substance Painter 0.2.4, experimental 18 Substance Designer 0.2.4, experimental 15 ZBrush ZBrush has no per-tick callback, and its Python API can&#x27;t be called from a background thread, so there&#x27;s no clean way to check for incoming requests. On Windows the listener uses SetTimer on the UI thread. Maxon doesn&#x27;t document or support that, so a ZBrush update could break it. The fallback is a Serve button that runs a loop until you stop it. You need the full ZBrush 2026 or newer. ZBrushCore won&#x27;t work. Painter and Designer These use Adobe&#x27;s own Python APIs with a Qt timer on the UI thread, which is a lot less hacky. Edits are grouped for undo, but neither API documents a way to trigger an undo from a script. Painter has no documented viewport capture either. Screenshots in both are a grab of the main window, interface and all. Baking in Painter is asynchronous, so the agent gets a reply before the bake is finished. If something breaks, open an issue with your version number. The code is written with Cursor&#x27;s agents under my direction. This post was written with AI help too. 0.2.4 on GitHub"><a class="row post" href="../blog/plygon-mcp-0-2-4.html"><span class="soft num"><time datetime="2026-12-03">3 December 2026</time></span><h3>Plygon-mcp 0.2.3 and 0.2.4: ZBrush, Painter and Designer</h3><p class="soft">Three experimental bridges, which brings the total to seven programs. 1 min read.</p></a></li><li data-tags="tools" data-text="If you&#x27;re running anything older than this, update. The listeners used to accept whatever arrived on their port, so a web page open in your browser could fetch localhost with an execute_code command in the request body, and it would run. Both listeners now reject HTTP requests, also when the request line comes in split over several reads. There&#x27;s still no authentication between local processes. Keep the ports on loopback. Houdini deadlock Until 7 September, pinging Houdini froze it. The listener runs from Houdini&#x27;s UI event loop, so it&#x27;s already on the main thread, but it was calling executeInMainThreadWithResult and waiting for that same thread. It now calls the command directly. (The version went from 1.0.0 back to 0.1.0 a day after the first push, because it hadn&#x27;t been tested with a live ping yet.) Chess set With that fixed and the Windows install sorted out, I had it build a chess set in Houdini. Two prompts: one for the pieces, one for a board with adjustable tile counts. Houdini on the left, the prompts in Cursor on the right. Other fixes Blender: create_primitive crashed on a torus, because that operator has no scale property. Blender: screenshots now work in workspaces without a 3D viewport. Blender: printed output is cut off at 256 KiB, so a huge print can&#x27;t break the connection. Houdini: tuple parameters such as t: [1, 2, 3] work. Windows: a second process can&#x27;t bind to the same port anymore. Tests run in GitHub Actions. The code is written with Cursor&#x27;s agents under my direction. This post was written with AI help too. 0.2.0 on GitHub"><a class="row post" href="../blog/plygon-mcp-0-2-0.html"><span class="soft num"><time datetime="2026-10-28">28 October 2026</time></span><h3>Plygon-mcp 0.2.0</h3><p class="soft">Security fix for the Blender and Houdini listeners, a Houdini deadlock, and a lot of smaller repairs. 1 min read.</p></a></li></ul></div></section>
 </main>
-
-<footer class="site-footer">
-  <div class="footer-inner">
-    <ul class="footer-nav">
-      <li><a href="../index.html">Home</a></li>
-      <li><a href="../work.html">Work</a></li>
-      <li><a href="../tools.html">Tools</a></li>
-      <li><a href="../astronomy.html">Astronomy</a></li>
-      <li><a href="../blog.html">Blog</a></li>
-      <li><a href="../about.html">About</a></li>
-      <li><a href="../contact.html">Contact</a></li>
-    </ul>
-    <p>© 2026 Emil van Dam. All artwork rights reserved.</p>
-  </div>
-</footer>
-
-<script src="../js/site.js?v=16"></script>
+<section class="sec contact"><div class="wrap"><p class="tag no"><b>02</b> <i>/</i> Contact</p><h2>Open to internships, junior roles and freelance work</h2><div class="btns"><a class="btn" href="../contact.html">Get in touch</a></div></div></section>
+<footer class="foot"><div class="wrap"><p class="tag">© 2026 Emil van Dam. All artwork rights reserved</p><ul class="links tag"><li><a class="out" href="https://www.artstation.com/emil_van_dam">ArtStation</a></li><li><a class="out" href="https://www.linkedin.com/in/emil-van-dam-220731198">LinkedIn</a></li><li><a class="out" href="https://github.com/Plygonality">GitHub</a></li><li><a class="out" href="https://youtube.com/@emiiiill20">YouTube</a></li><li><a class="out" href="https://www.instagram.com/er_vandam">Instagram</a></li><li><a href="../feed.xml">Feed</a></li></ul><a class="circle up" href="#top" aria-label="Back to top"></a></div></footer>
+<script src="../js/site.js?v=49"></script>
 </body>
 </html>
