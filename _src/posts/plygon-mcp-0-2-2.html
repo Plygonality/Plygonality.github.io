@@ -1,0 +1,7 @@
+<p>0.2.2 adds the Unreal Editor, 5.4 and up. The listener is Python running inside the editor, on the game thread.</p>
+      <p>16 tools: level and actor info, spawning (rect lights included), transforms, selecting, deleting, listing and importing assets, viewport screenshots and <code>execute_python</code>.</p>
+      <p>Three of those are for PCG. The agent can list the PCG components in a level, set graph parameters, and regenerate. It can't build a PCG graph from scratch with these, but it can tune one you already have and check each result with a screenshot.</p>
+      <p>Edits are wrapped in <code>ScopedEditorTransaction</code>, so they show up in Unreal's undo history like your own.</p>
+      <p>Epic has its own MCP plugin for Unreal. This is a separate thing and doesn't depend on it.</p>
+      <p class="muted">The code is written with Cursor's agents under my direction. This post was written with AI help too.</p>
+      <p><a class="button" href="https://github.com/Plygonality/Plygon-mcp/releases/tag/v0.2.2">0.2.2 on GitHub</a></p>

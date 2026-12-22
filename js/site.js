@@ -1,88 +1,144 @@
+/* Shared behaviour: menu, filters, article tools, image viewer. No dependencies. */
+document.documentElement.classList.add("js");
 (function () {
-  var toggle = document.querySelector(".nav-toggle");
-  var nav = document.getElementById("site-nav");
-  if (toggle && nav) {
-    toggle.addEventListener("click", function () {
-      var open = nav.classList.toggle("is-open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-    nav.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        nav.classList.remove("is-open");
-        toggle.setAttribute("aria-expanded", "false");
-      });
-    });
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && nav.classList.contains("is-open")) {
-        nav.classList.remove("is-open");
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.focus();
-      }
-    });
+  var $ = function (q, r) { return (r || document).querySelector(q); };
+  var $$ = function (q, r) { return Array.prototype.slice.call((r || document).querySelectorAll(q)); };
+
+  /* Menu on small screens */
+  var burger = $(".burger"), nav = $(".nav");
+  if (burger) {
+    var set = function (on) { nav.classList.toggle("open", on); burger.setAttribute("aria-expanded", String(on)); burger.textContent = on ? "Close" : "Menu"; };
+    burger.addEventListener("click", function () { set(!nav.classList.contains("open")); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("open")) { set(false); burger.focus(); } });
   }
 
-  /* Filter for the Work and Blog pages. The choice is kept in the address (blog.html#tools),
-     so a filtered list can be linked to and survives going back. */
-  var filter = document.querySelector(".filter");
-  if (filter) {
-    var list = document.querySelector("[data-filtered]");
-    var cards = Array.prototype.slice.call(list.querySelectorAll("[data-tags]"));
-    var tags = Array.prototype.map.call(filter.querySelectorAll("button"), function (b) { return b.getAttribute("data-tag"); });
-    var apply = function (tag) {
-      var shown = cards.filter(function (card) {
-        var on = !tag || (" " + card.getAttribute("data-tags") + " ").indexOf(" " + tag + " ") > -1;
-        card.hidden = !on;
-        card.classList.remove("wide", "first", "big");
-        return on;
+  var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* One marker that glides to the chosen option (aria-pressed, aria-current), or follows the pointer over a list */
+  function glide(box, chosen, items) {
+    var g = document.createElement(/^[UO]L$/.test(box.tagName) ? "li" : "span"), hot = null; g.className = "glide"; g.setAttribute("aria-hidden", "true");
+    function put() {
+      if (g.parentNode !== box) box.appendChild(g);
+      var t = hot || (chosen && $(chosen, box)); if (!t || !t.offsetWidth) { g.classList.remove("on"); return; }
+      var fresh = !g.classList.contains("on"); if (fresh) g.style.transition = "none";
+      g.style.transform = "translate(" + t.offsetLeft + "px," + t.offsetTop + "px)"; g.style.width = t.offsetWidth + "px"; g.style.height = t.offsetHeight + "px";
+      if (fresh) { void g.offsetWidth; g.style.transition = ""; } g.classList.add("on");
+    }
+    if (chosen) new MutationObserver(put).observe(box, { childList: true, subtree: true, attributes: true, attributeFilter: ["aria-pressed", "aria-current"] });
+    if (items && matchMedia("(hover: hover)").matches) {
+      box.addEventListener("pointerover", function (e) { var t = e.target.closest(items); if (t && t !== g && box.contains(t) && t !== hot) { hot = t; put(); } });
+      box.addEventListener("pointerleave", function () { hot = null; put(); });
+    }
+    new ResizeObserver(put).observe(box); if (document.fonts) document.fonts.ready.then(put); put();
+  }
+  $$('.chips[role="group"]').forEach(function (b) { glide(b, 'button[aria-pressed="true"]'); });
+  $$(".nb-list").forEach(function (b) { glide(b, 'button[aria-pressed="true"]'); });
+  $$(".toc ol").forEach(function (b) { glide(b, "a[aria-current]"); });
+  if (nav) glide(nav, "a[aria-current]");
+  $$(".rows, .big-links").forEach(function (b) { if ($("li > a", b)) glide(b, null, "li"); });
+
+  /* Lists rearrange visibly, so you can see which entries stay. Skipped for reduced motion */
+  function rearrange(items, change) {
+    if (calm || !document.startViewTransition) return change();
+    items.forEach(function (it, i) { it.style.viewTransitionName = "item-" + i; });
+    document.startViewTransition(change).finished.finally(function () { items.forEach(function (it) { it.style.viewTransitionName = ""; }); });
+  }
+
+  /* Figures draw themselves once, when they come into view */
+  var seen = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("seen"); seen.unobserve(e.target); } }); }, { threshold: .35 });
+  $$(".find").forEach(function (f) { seen.observe(f); });
+
+  /* Sliders: the filled part of the track follows the value, also when a script sets it */
+  var native = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
+  $$('input[type="range"]').forEach(function (i) {
+    var fill = function () { i.style.setProperty("--v", (100 * (native.get.call(i) - i.min) / (i.max - i.min)).toFixed(2) + "%"); };
+    Object.defineProperty(i, "value", { configurable: true, get: function () { return native.get.call(i); }, set: function (v) { native.set.call(i, v); fill(); } });
+    i.addEventListener("input", fill); fill();
+  });
+
+  /* The render you choose becomes the cover of the next page */
+  $$(".work").forEach(function (w) { w.addEventListener("click", function () { $$(".work .pic").forEach(function (p) { p.style.viewTransitionName = ""; }); $(".pic", w).style.viewTransitionName = "cover"; }); });
+  addEventListener("pageshow", function (e) { if (e.persisted) $$(".work .pic").forEach(function (p) { p.style.viewTransitionName = ""; }); });
+
+  /* Filter plus search. The chosen tag lives in the address (blog.html#tools), so a filtered list can be linked to. */
+  $$("[data-filter]").forEach(function (box) {
+    var items = $$("[data-tags]", $("#" + box.getAttribute("data-filter"))), buttons = $$("button[data-tag]", box), input = $("input", box), count = $("[data-count]", box);
+    var tag = "", noun = box.getAttribute("data-noun");
+    function apply() {
+      var q = input ? input.value.trim().toLowerCase().split(/\s+/) : [], n = 0;
+      items.forEach(function (it) {
+        var text = (it.textContent + " " + (it.getAttribute("data-text") || "")).toLowerCase();
+        var ok = (!tag || (" " + it.getAttribute("data-tags") + " ").indexOf(" " + tag + " ") > -1) && q.every(function (w) { return text.indexOf(w) > -1; });
+        it.hidden = !ok; n += ok;
       });
-      if (shown.length) shown[0].classList.add("first");
-      // five or two cards: the first two are the large ones on wide screens
-      if (shown.length === 5 || shown.length === 2) shown.slice(0, 2).forEach(function (card) { card.classList.add("big"); });
-      // an odd count gets one full-width card, so no slot stays empty
-      if (shown.length % 2) shown[0].classList.add("wide");
-      filter.querySelectorAll("button").forEach(function (b) {
-        b.setAttribute("aria-pressed", String(b.getAttribute("data-tag") === tag));
+      buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-tag") === tag)); });
+      if (count) count.textContent = n ? n + " of " + items.length + " " + noun : "Nothing matches. Clear the search or choose All.";
+    }
+    function fromHash() { var h = location.hash.slice(1); if (buttons.some(function (b) { return b.getAttribute("data-tag") === h; })) { tag = h; apply(); } }
+    buttons.forEach(function (b) { b.addEventListener("click", function () { tag = b.getAttribute("data-tag"); rearrange(items, apply); try { history.replaceState(null, "", tag ? "#" + tag : location.pathname + location.search); } catch (e) {} }); });
+    if (input) input.addEventListener("input", apply);
+    addEventListener("hashchange", fromHash); box.hidden = false; apply(); fromHash();
+  });
+
+  /* Sortable tables */
+  $$("table[data-sort]").forEach(function (t) {
+    $$("thead th", t).forEach(function (th, i) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = th.textContent; th.textContent = ""; th.appendChild(b);
+      b.addEventListener("click", function () {
+        var up = th.getAttribute("aria-sort") !== "ascending", body = t.tBodies[0];
+        $$("thead th", t).forEach(function (x) { x.removeAttribute("aria-sort"); }); th.setAttribute("aria-sort", up ? "ascending" : "descending");
+        var val = function (r) { var c = r.cells[i], v = c.getAttribute("data-v"); return v === null ? c.textContent : v === "" ? null : +v; };
+        var rows = Array.prototype.slice.call(body.rows); rearrange(rows, function () { rows.sort(function (a, b) { var x = val(a), y = val(b); if (x === null || y === null) return (x === null) - (y === null); return (x > y ? 1 : x < y ? -1 : 0) * (up ? 1 : -1); }).forEach(function (r) { body.appendChild(r); }); });
       });
-    };
-    var fromAddress = function () {
-      var tag = location.hash.slice(1);
-      if (!tag || tags.indexOf(tag) > -1) apply(tag);
-    };
-    filter.addEventListener("click", function (event) {
-      var b = event.target.closest("button");
-      if (!b) return;
-      var tag = b.getAttribute("data-tag");
-      apply(tag);
-      history.replaceState(null, "", tag ? "#" + tag : location.pathname + location.search);
     });
-    window.addEventListener("hashchange", fromAddress);
-    list.classList.add("filtered");
-    filter.hidden = false;
-    apply("");
-    fromAddress();
+  });
+
+  /* Articles: reading progress and current section */
+  var post = $(".post"), bar = $(".progress");
+  if (!post && bar) {
+    var due = false, far = function () { due = false; bar.style.setProperty("--p", Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)).toFixed(4)); };
+    addEventListener("scroll", function () { if (!due) { due = true; requestAnimationFrame(far); } }, { passive: true }); far();
   }
 
-  /* Section headings gain weight as they scroll into view. One-line headings only,
-     so nothing below them can move. */
-  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    var start = function () {
-      var seen = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.remove("light");
-          seen.unobserve(entry.target);
-        });
-      }, { rootMargin: "0px 0px -18% 0px" });
-      document.querySelectorAll("main section h2:not(.visually-hidden):not(.post-card h2)").forEach(function (h) {
-        var one = h.offsetHeight < 1.6 * parseFloat(getComputedStyle(h).lineHeight);
-        if (!one || h.getBoundingClientRect().top < innerHeight) return;
-        h.classList.add("weigh", "light");
-        seen.observe(h);
-      });
+  /* The statement on Home lights up word by word while it is read */
+  var say = $(".say");
+  if (say && !calm) {
+    say.innerHTML = say.textContent.split(" ").map(function (w) { return "<span>" + w + "</span>"; }).join(" ");
+    var words = $$("span", say), wait = false, light = function () { wait = false; var r = say.getBoundingClientRect(), k = (innerHeight * .92 - r.top) / (innerHeight * .42 + r.height * .5) * (words.length + 4); words.forEach(function (w, i) { w.style.opacity = Math.max(.24, Math.min(1, (k - i) / 4)).toFixed(2); }); };
+    addEventListener("scroll", function () { if (!wait) { wait = true; requestAnimationFrame(light); } }, { passive: true }); light();
+  }
+  if (post && bar) {
+    var links = $$(".toc a[href^='#']"), heads = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); }), busy = false;
+    var read = function () {
+      busy = false; var r = post.getBoundingClientRect(), p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight * .8)));
+      bar.style.setProperty("--p", p.toFixed(4));
+      var cur = -1; heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < innerHeight * .35) cur = i; });
+      links.forEach(function (a, i) { if (i === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
     };
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
+    addEventListener("scroll", function () { if (!busy) { busy = true; requestAnimationFrame(read); } }, { passive: true }); read();
   }
 
+  /* Numbered spots on a screenshot */
+  $$("[data-spots]").forEach(function (box) {
+    var say = $("[data-say]", box), bs = $$(".spots button", box);
+    bs.forEach(function (b) { b.addEventListener("click", function () { bs.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); $("h3", say).textContent = b.getAttribute("data-title"); $("p", say).textContent = b.getAttribute("data-text"); }); });
+  });
+
+  /* Measured figure with a phase readout */
+  $$("[data-plot]").forEach(function (p) {
+    var P = JSON.parse(p.getAttribute("data-plot")), line = $("i", p), out = p.parentNode.querySelector("[data-phase]"), idle = out.textContent;
+    p.addEventListener("pointermove", function (e) {
+      var b = p.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+      var a = P.filter(function (q) { return x >= q.x0 && x <= q.x1 && y >= q.y0 && y <= q.y1; })[0];
+      p.classList.toggle("on", !!a); if (!a) { out.textContent = idle; return; }
+      line.style.left = x * 100 + "%"; line.style.top = a.y0 * 100 + "%"; line.style.height = (a.y1 - a.y0) * 100 + "%";
+      var ph = a.p0 + (x - a.x0) / (a.x1 - a.x0) * (a.p1 - a.p0);
+      out.textContent = "Phase " + ph.toFixed(a.d) + ", day " + ((((ph % 1) + 1) % 1) * 28.63463).toFixed(2) + " of 28.63";
+    });
+    p.addEventListener("pointerleave", function () { p.classList.remove("on"); out.textContent = idle; });
+  });
+
+  /* Image viewer with deep zoom */
   var pieces = Array.prototype.slice.call(document.querySelectorAll(".piece"));
   var dialog = document.getElementById("lightbox") || document.getElementById("view");
   if (!pieces.length || !dialog) return;
@@ -127,7 +183,7 @@
     if (event.target === dialog) dialog.close();
   });
 
-  dialog.addEventListener("keydown", function (event) {
+  document.addEventListener("keydown", function (event) {
     if (!dialog.open) return;
     if (event.key === "ArrowLeft") show(index - 1);
     if (event.key === "ArrowRight") show(index + 1);

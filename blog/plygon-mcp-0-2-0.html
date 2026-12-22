@@ -8,81 +8,41 @@
 <meta name="author" content="Emil Ramon van Dam">
 <link rel="canonical" href="https://plygonality.github.io/blog/plygon-mcp-0-2-0.html">
 <link rel="icon" href="../favicon.png" type="image/png">
+<link rel="alternate" type="application/atom+xml" title="Emil van Dam, blog" href="../feed.xml">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Plygon-mcp 0.2.0 | Emil van Dam">
 <meta property="og:description" content="Security fix for the Blender and Houdini listeners, a Houdini deadlock, and a lot of smaller repairs.">
 <meta property="og:url" content="https://plygonality.github.io/blog/plygon-mcp-0-2-0.html">
 <meta property="og:image" content="https://plygonality.github.io/art/blog/plygon-mcp-chess-1600.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="dark">
-<link rel="preload" href="../fonts/Achtkant-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../css/styles.css?v=18">
+<meta name="theme-color" content="#050505">
+<link rel="preload" href="../fonts/JetBrainsMono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/FunnelSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css?v=49">
+<script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Plygon-mcp 0.2.0", "datePublished": "2026-10-28", "author": {"@type": "Person", "name": "Emil Ramon van Dam", "url": "https://plygonality.github.io/"}, "description": "Security fix for the Blender and Houdini listeners, a Houdini deadlock, and a lot of smaller repairs.", "url": "https://plygonality.github.io/blog/plygon-mcp-0-2-0.html"}</script>
 </head>
-<body>
-<a class="skip-link" href="#main">Skip to content</a>
-
-<header class="site-header">
-  <div class="site-header-inner">
-    <a class="brand" href="../index.html">
-      <img src="../pfp.jpg" alt="" width="32" height="32">
-      Emil van Dam
-    </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-      <span></span>
-    </button>
-    <nav class="site-nav" id="site-nav" aria-label="Site">
-      <a href="../index.html">Home</a>
-      <a href="../work.html">Work</a>
-      <a href="../tools.html">Tools</a>
-      <a href="../astronomy.html">Astronomy</a>
-      <a href="../blog.html" aria-current="true">Blog</a>
-      <a href="../about.html">About</a>
-      <a href="../contact.html">Contact</a>
-    </nav>
-  </div>
-</header>
-
+<body id="top" class="g-graphite">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top g-graphite"><div class="wrap top-in">
+<a class="brand" href="../index.html"><img src="../pfp-144.webp" alt="" width="36" height="36"><span>Emil van Dam</span></a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="../work.html">Work</a><a href="../tools.html">Tools</a><a href="../astronomy.html">Astronomy</a><a href="../blog.html" aria-current=page>Blog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a></nav></div><div class="progress" aria-hidden="true"></div></header>
 <main id="main">
-  <div class="page-hero">
-    <div class="wrap wide-wrap">
-      <p class="kicker"><a href="../blog.html">Blog</a> / Tools</p>
-      <h1>Plygon-mcp 0.2.0</h1>
-      <p class="post-date">Emil van Dam · <time datetime="2026-10-28">28 October 2026</time></p>
-    </div>
-  </div>
-
-  <section>
-    <div class="wrap wide-wrap rail">
-      <nav class="rail-head toc" aria-label="Releases">
-        <p class="section-label">Releases</p>
-        <ul>
-            <li><a href="plygon-mcp-0-2-5.html">0.2.5</a></li>
-            <li><a href="plygon-mcp-0-2-4.html">0.2.3 and 0.2.4</a></li>
-            <li><a href="plygon-mcp-0-2-2.html">0.2.2</a></li>
-            <li><a href="plygon-mcp-0-2-1.html">0.2.1</a></li>
-            <li><a href="plygon-mcp-0-2-0.html" aria-current="page">0.2.0</a></li>
-            <li><a href="plygon-mcp-launch.html">First release</a></li>
-        </ul>
-      </nav>
-      <article class="rail-body post">
-      <p>If you're running anything older than this, update. The listeners used to accept whatever arrived on their port, so a web page open in your browser could <code>fetch</code> localhost with an <code>execute_code</code> command in the request body, and it would run. Both listeners now reject HTTP requests, also when the request line comes in split over several reads.</p>
+<div class="g-graphite"><div class="wrap post-head"><div><p class="tag"><b>Blog</b> <i>/</i> tools</p><h1>Plygon-mcp 0.2.0</h1></div><p class="meta"><span>Emil van Dam</span><time datetime="2026-10-28">28 October 2026</time><span>1 min read</span></p></div></div>
+<div class="g-slate" style="padding-block:var(--s5) var(--s6)"><div class="wrap post-grid"><nav class="toc" aria-label="Contents"><p>On this page</p><ol><li><a href="#houdini-deadlock">Houdini deadlock</a></li><li><a href="#chess-set">Chess set</a></li><li><a href="#other-fixes">Other fixes</a></li></ol><p style="margin-top:1.5rem">Releases</p><ol><li><a href="plygon-mcp-0-2-5.html">0.2.5</a></li><li><a href="plygon-mcp-0-2-4.html">0.2.3 and 0.2.4</a></li><li><a href="plygon-mcp-0-2-2.html">0.2.2</a></li><li><a href="plygon-mcp-0-2-1.html">0.2.1</a></li><li><a href="plygon-mcp-0-2-0.html" aria-current=page>0.2.0</a></li><li><a href="plygon-mcp-launch.html">First release</a></li></ol></nav><article class="post"><p>If you're running anything older than this, update. The listeners used to accept whatever arrived on their port, so a web page open in your browser could <code>fetch</code> localhost with an <code>execute_code</code> command in the request body, and it would run. Both listeners now reject HTTP requests, also when the request line comes in split over several reads.</p>
       <p>There's still no authentication between local processes. Keep the ports on loopback.</p>
-
-      <h2>Houdini deadlock</h2>
+      <h2 id="houdini-deadlock">Houdini deadlock</h2>
       <p>Until 7 September, pinging Houdini froze it. The listener runs from Houdini's UI event loop, so it's already on the main thread, but it was calling <code>executeInMainThreadWithResult</code> and waiting for that same thread. It now calls the command directly.</p>
       <p>(The version went from 1.0.0 back to 0.1.0 a day after the first push, because it hadn't been tested with a live ping yet.)</p>
-
-      <h2>Chess set</h2>
+      <h2 id="chess-set">Chess set</h2>
       <p>With that fixed and the Windows install sorted out, I had it build a chess set in Houdini. Two prompts: one for the pieces, one for a board with adjustable tile counts.</p>
-
       <figure>
-        <a href="../art/blog/plygon-mcp-chess.jpg"><img src="../art/blog/plygon-mcp-chess-1600.jpg" alt="Houdini with a chess rook, bishop and pawn on a board, next to a Cursor chat with the prompts that made them" loading="lazy" width="1600" height="826"></a>
+        <a href="../art/blog/plygon-mcp-chess.jpg"><img src="../art/blog/plygon-mcp-chess-1600.webp" alt="Houdini with a chess rook, bishop and pawn on a board, next to a Cursor chat with the prompts that made them" loading="lazy" width="1600" height="826"></a>
         <figcaption>Houdini on the left, the prompts in Cursor on the right.</figcaption>
       </figure>
-
-      <h2>Other fixes</h2>
+      <h2 id="other-fixes">Other fixes</h2>
       <ul>
         <li>Blender: <code>create_primitive</code> crashed on a torus, because that operator has no scale property.</li>
         <li>Blender: screenshots now work in workspaces without a 3D viewport.</li>
@@ -93,33 +53,11 @@
       </ul>
       <p class="muted">The code is written with Cursor's agents under my direction. This post was written with AI help too.</p>
       <p><a class="button" href="https://github.com/Plygonality/Plygon-mcp/releases/tag/v0.2.0">0.2.0 on GitHub</a></p>
-      </article>
-    </div>
-  </section>
-
-  <nav class="project-nav" aria-label="Plygon-mcp versions">
-    <div class="wrap wide-wrap">
-      <a href="plygon-mcp-launch.html"><span>Previous version</span>First release</a>
-      <a class="next" href="plygon-mcp-0-2-1.html"><span>Next version</span>0.2.1</a>
-    </div>
-  </nav>
+</article></div></div>
+<section class="g-slate sec same"><div class="wrap"><p class="tag no"><b>01</b> <i>/</i> Related</p><h2>More posts</h2><ul class="rows"><li data-tags="tools" data-text="0.2.1 adds SOLIDWORKS. It has no embedded Python like Blender and Houdini, so this listener runs as a separate process and attaches to the SOLIDWORKS window you already have open, through the COM API. There are 14 tools. Besides the usual ping, screenshot, save, export and code execution, the agent can list features, read mass properties, read and set custom properties, create an extruded box, and rebuild the document. The box is the only geometry with its own tool so far. Anything more complex goes through execute_solidworks_code . Windows only, SOLIDWORKS 2022 or newer. Edits aren&#x27;t grouped into a single undo step, so undoing one agent action can take a few presses. Work on a copy. The code is written with Cursor&#x27;s agents under my direction. This post was written with AI help too. 0.2.1 on GitHub"><a class="row post" href="../blog/plygon-mcp-0-2-1.html"><span class="soft num"><time datetime="2026-11-02">2 November 2026</time></span><h3>Plygon-mcp 0.2.1: SOLIDWORKS</h3><p class="soft">A third bridge, for SOLIDWORKS 2022 and newer on Windows. 1 min read.</p></a></li><li data-tags="tools" data-text="Plygon-mcp connects the agents in Cursor to a running Blender or Houdini session. The agent can read the scene, edit it, and take a viewport screenshot to see what it actually did. Cursor starts an MCP server, which talks over a local TCP port to a listener inside the 3D program. The listener runs the command and sends the result back. Same setup for Houdini, on a different port. Blender has 13 tools: reading the scene and objects, adding primitives, transforms, selecting, deleting, materials, screenshots, export, and execute_blender_code for everything the others don&#x27;t cover. Houdini has 16, built around nodes. All of it runs on localhost, with no telemetry. Cursor does send what the agent reads, screenshots included, to whichever model you&#x27;ve picked, so check that before using it on client work. The Blender bridge is a fork of ahujasid/blender-mcp (MIT). The Houdini one is new, on the same architecture. The code is written with Cursor&#x27;s agents under my direction. This post was written with AI help too. Plygon-mcp on GitHub"><a class="row post" href="../blog/plygon-mcp-launch.html"><span class="soft num"><time datetime="2026-08-27">27 August 2026</time></span><h3>Plygon-mcp: first release</h3><p class="soft">MCP bridges for Blender and Houdini, so agents in Cursor can read and edit the open scene. 1 min read.</p></a></li></ul></div></section>
 </main>
-
-<footer class="site-footer">
-  <div class="footer-inner">
-    <ul class="footer-nav">
-      <li><a href="../index.html">Home</a></li>
-      <li><a href="../work.html">Work</a></li>
-      <li><a href="../tools.html">Tools</a></li>
-      <li><a href="../astronomy.html">Astronomy</a></li>
-      <li><a href="../blog.html">Blog</a></li>
-      <li><a href="../about.html">About</a></li>
-      <li><a href="../contact.html">Contact</a></li>
-    </ul>
-    <p>© 2026 Emil van Dam. All artwork rights reserved.</p>
-  </div>
-</footer>
-
-<script src="../js/site.js?v=16"></script>
+<section class="sec contact"><div class="wrap"><p class="tag no"><b>02</b> <i>/</i> Contact</p><h2>Open to internships, junior roles and freelance work</h2><div class="btns"><a class="btn" href="../contact.html">Get in touch</a></div></div></section>
+<footer class="foot"><div class="wrap"><p class="tag">© 2026 Emil van Dam. All artwork rights reserved</p><ul class="links tag"><li><a class="out" href="https://www.artstation.com/emil_van_dam">ArtStation</a></li><li><a class="out" href="https://www.linkedin.com/in/emil-van-dam-220731198">LinkedIn</a></li><li><a class="out" href="https://github.com/Plygonality">GitHub</a></li><li><a class="out" href="https://youtube.com/@emiiiill20">YouTube</a></li><li><a class="out" href="https://www.instagram.com/er_vandam">Instagram</a></li><li><a href="../feed.xml">Feed</a></li></ul><a class="circle up" href="#top" aria-label="Back to top"></a></div></footer>
+<script src="../js/site.js?v=49"></script>
 </body>
 </html>
