@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Astronomy | Emil van Dam</title>
-<meta name="description" content="Astronomy notes by Emil van Dam, including TIC 259784884, Gaia DR4 and TESS work, and related open-source tools.">
+<meta name="description" content="Astronomy by Emil van Dam with public telescope data: the eclipses of TIC 259784884, a brown dwarf search with Gaia and TESS, and the transient AT 2026anlz.">
 <meta name="author" content="Emil Ramon van Dam">
 <link rel="canonical" href="https://plygonality.github.io/astronomy.html">
 <link rel="icon" href="favicon.png" type="image/png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Astronomy | Emil van Dam">
-<meta property="og:description" content="TIC 259784884 and other astronomy notes by Emil van Dam.">
+<meta property="og:description" content="The eclipses of TIC 259784884, a brown dwarf search with Gaia and TESS, and the transient AT 2026anlz.">
 <meta property="og:url" content="https://plygonality.github.io/astronomy.html">
 <meta property="og:image" content="https://plygonality.github.io/phase_plot_dark.png">
 <meta name="color-scheme" content="dark">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=9">
+<link rel="stylesheet" href="css/styles.css?v=10">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -49,18 +49,18 @@
     <div class="wrap">
       <p class="kicker"><span>04</span> / Astronomy</p>
       <h1>Public archive work</h1>
-      <p class="lede">Amateur astronomy with public telescope archives. Candidates stay candidates until someone has confirmed them.</p>
+      <p class="lede">Amateur astronomy with public telescope archives. Candidates stay candidates until someone has confirmed them. The full stories are on the <a href="blog.html">blog</a>.</p>
     </div>
   </div>
 
   <section>
     <div class="wrap">
       <p class="section-label"><span>01</span> / TIC 259784884</p>
-      <h2>A new eccentric eclipsing binary</h2>
+      <h2>Eclipses in a known binary star</h2>
       <article class="card">
-        <h3>TIC 259784884: a new eccentric eclipsing binary</h3>
-        <p class="muted">A hobby project: found in archival TESS photometry, 2018-2026.</p>
-        <p>In December 2026 I ran a search across public Hubble, Chandra, TESS, Gaia, WISE and gravitational-wave data. Most of what it flagged turned out to be known objects or false alarms. The strongest result came from 888 TESS light curves: TIC 259784884, an eccentric eclipsing binary star with a 28.6-day period. Its eclipses match an orbit measured independently by Gaia, and I found no earlier report of them.</p>
+        <p class="meta">Published <time datetime="2026-12-19">19 December 2026</time></p>
+        <p>TIC 259784884 was already listed by Gaia as a binary: two stars circling each other. In public TESS data I found that they also eclipse each other every 28.6 days, and I found no earlier report of that.</p>
+        <p>The second eclipse comes well past the halfway point, so the orbit is stretched. Gaia's own orbit, measured in a completely different way, predicts almost the same timing.</p>
 
         <figure>
           <img src="phase_plot_dark.png"
@@ -69,55 +69,77 @@
           <figcaption>TESS light curve folded on the 28.63-day period. The secondary eclipse at phase 0.67 shows that the orbit is eccentric.</figcaption>
         </figure>
 
-        <div class="stat-row">
-          <div class="stat"><strong>28.63463 d</strong><span>Period</span></div>
-          <div class="stat"><strong>EA</strong><span>Detached eclipsing binary</span></div>
-          <div class="stat"><strong>e = 0.44</strong><span>Gaia orbit</span></div>
-          <div class="stat"><strong>Indus</strong><span>Constellation</span></div>
-        </div>
-
         <dl class="facts">
-          <dt>Period</dt><dd>28.63463 d</dd>
+          <dt>Period</dt><dd>28.63463 days</dd>
           <dt>Type</dt><dd>EA (detached eclipsing binary)</dd>
+          <dt>Orbit</dt><dd>Eccentricity 0.44, from Gaia DR3</dd>
           <dt>Position</dt><dd>21h 34m 28.55s, −61° 34′ 58.2″ (Indus)</dd>
-          <dt>Gaia orbit</dt><dd>e = 0.44, matching the eclipse timing</dd>
         </dl>
-
         <ul class="status">
-          <li class="done">Reported to the AAVSO VSX team by email (December 2026)</li>
+          <li class="done">Reported to the AAVSO VSX team by email (19 December 2026)</li>
           <li>VSX submission: waiting for a VSX account</li>
           <li>Research Note (RNAAS): planned</li>
         </ul>
-
-        <p><a href="blog/tic-259784884.html">Read the blog post about this star</a></p>
-        <a class="button" href="https://github.com/Plygonality/TIC259784884-eclipsing-binary">View the repository</a>
+        <div class="button-row">
+          <a class="button" href="blog/tic-259784884.html">Read the blog post</a>
+          <a class="button button-quiet" href="https://github.com/Plygonality/TIC259784884-eclipsing-binary">View the repository</a>
+        </div>
       </article>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <p class="section-label"><span>02</span> / Other notes</p>
-      <h2>Further archive work</h2>
-
+      <p class="section-label"><span>02</span> / Gaia and TESS</p>
+      <h2>Between brown dwarf and star</h2>
       <article class="card">
-        <h3>Gaia DR4 orbits and TESS</h3>
-        <p>In a separate project I checked 1,463 stars with Gaia DR4 orbits against TESS data and published a list of possible transiting brown dwarfs and very small stars. Three of the signals are new, and all of them still need follow-up from a ground-based telescope.</p>
-        <p><a href="blog/gaia-tess-brown-dwarfs.html">Read the blog post about this search</a></p>
-        <a class="button" href="https://zenodo.org/records/25304384">View the Zenodo record</a>
-      </article>
-
-      <article class="card">
-        <h3>AT 2026anlz</h3>
-        <p>I found the fading transient AT 2026anlz in Roman commissioning images and filed the second, independent report of it.</p>
-        <p><a href="blog/at-2026anlz.html">Read the blog post about this object</a></p>
+        <p class="meta">Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>I checked 1,463 stars with Gaia DR4 orbits against TESS data, looking for brown dwarfs and very small stars that pass in front of their star. Three signals are new. Each shows a dip at the time Gaia's orbit predicts.</p>
+        <dl class="facts">
+          <dt>TIC 127799366</dt><dd>5.494 days, about 75 Jupiter masses</dd>
+          <dt>TIC 227364383</dt><dd>2.877 days, about 82 Jupiter masses</dd>
+          <dt>TIC 33593420</dt><dd>7.829 days, about 88 Jupiter masses</dd>
+        </dl>
+        <ul class="status">
+          <li class="done">Dataset published on Zenodo, version 1.1</li>
+          <li>Check by a professional astronomer: not yet</li>
+          <li>Confirmation with a ground-based telescope: needed for all three</li>
+        </ul>
+        <div class="button-row">
+          <a class="button" href="blog/gaia-tess-brown-dwarfs.html">Read the blog post</a>
+          <a class="button button-quiet" href="https://zenodo.org/records/25304384">View the dataset</a>
+        </div>
       </article>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <p class="section-label"><span>03</span> / Software</p>
+      <p class="section-label"><span>03</span> / AT 2026anlz</p>
+      <h2>A fading light in Roman data</h2>
+      <article class="card">
+        <p class="meta">Published <time datetime="2026-12-15">15 December 2026</time></p>
+        <p>In the first public images from the Nancy Grace Roman Space Telescope I found a point of light that faded over 45 days. I reported it to the Transient Name Server 10 minutes and 35 seconds after Quinten Tomaro, who is credited with the first report. Mine was the second, independent one.</p>
+        <dl class="facts">
+          <dt>Fading</dt><dd>More than 5 times fainter in visible light, about 3 times in infrared</dd>
+          <dt>Dates</dt><dd>24 October to 8 December 2026</dd>
+          <dt>Position</dt><dd>10h 00m 38.89s, +02° 07′ 01.3″ (COSMOS field)</dd>
+        </dl>
+        <ul class="status">
+          <li class="done">Registered as AT 2026anlz, with reports from three separate sources</li>
+          <li>Type: unknown. A supernova would fit, but it needs a spectrum</li>
+        </ul>
+        <div class="button-row">
+          <a class="button" href="blog/at-2026anlz.html">Read the blog post</a>
+          <a class="button button-quiet" href="https://www.wis-tns.org/object/2026anlz">View the TNS entry</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="section-label"><span>04</span> / Software</p>
       <h2>Repositories</h2>
       <p>My main astronomy project is ASTRON, built on earlier tools for the Nancy Grace Roman Space Telescope.</p>
       <ul class="links">
