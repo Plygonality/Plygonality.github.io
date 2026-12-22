@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../css/styles.css?v=16">
+<link rel="stylesheet" href="../css/styles.css?v=17">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -79,6 +79,39 @@
         <figcaption>Approximate masses. Filled: new signals. Open: known candidates. Grey: the rough limit between brown dwarf and star.</figcaption>
       </figure>
 
+      <h2>Where they are</h2>
+      <p>TESS pixels are large, so light from neighbouring stars gets mixed in. That matters most for the first two, which are close to the plane of the Milky Way. TIC 33593420 is far away from it and has almost nothing around it.</p>
+
+      <figure>
+        <div class="sky-three">
+        <div>
+        <button class="sky-open" type="button" data-sky="tic-127799366" disabled aria-label="Open the sky viewer at TIC 127799366">
+          <img src="../art/sky/tic-127799366.jpg" alt="Colour image of TIC 127799366, with many stars around it and a few small ones at the edge of the square" width="700" height="700" loading="lazy">
+          <span class="sky-pixel" aria-hidden="true"></span>
+          <span class="sky-cross" aria-hidden="true"></span>
+        </button>
+        <p class="sky-name">TIC 127799366 <span>Puppis</span></p>
+        </div>
+        <div>
+        <button class="sky-open" type="button" data-sky="tic-227364383" disabled aria-label="Open the sky viewer at TIC 227364383">
+          <img src="../art/sky/tic-227364383.jpg" alt="Colour image of TIC 227364383, with a dense field of stars, with a few faint ones inside the square" width="700" height="700" loading="lazy">
+          <span class="sky-pixel" aria-hidden="true"></span>
+          <span class="sky-cross" aria-hidden="true"></span>
+        </button>
+        <p class="sky-name">TIC 227364383 <span>Norma</span></p>
+        </div>
+        <div>
+        <button class="sky-open" type="button" data-sky="tic-33593420" disabled aria-label="Open the sky viewer at TIC 33593420">
+          <img src="../art/sky/tic-33593420.jpg" alt="Colour image of TIC 33593420, with a mostly empty field with a few distant galaxies" width="700" height="700" loading="lazy">
+          <span class="sky-pixel" aria-hidden="true"></span>
+          <span class="sky-cross" aria-hidden="true"></span>
+        </button>
+        <p class="sky-name">TIC 33593420 <span>Fornax</span></p>
+        </div>
+        </div>
+        <figcaption>Tap a star to open it and zoom. Each square is the size of one TESS pixel, 21 arcseconds. Images: DECaPS and DESI Legacy Surveys, shown with <a href="https://aladin.cds.unistra.fr/">Aladin Lite</a>.</figcaption>
+      </figure>
+
       <h2>Earlier work</h2>
       <p>TOI-299.01 and TOI-2817.01 were already known candidates, and MV2 / Munim Technologies had published masses for both shortly before I did. My values agree with theirs. Version 1.0 of the dataset didn't credit that, 1.1 does. It also has a false-alarm estimate and a check for contamination by nearby stars.</p>
       <p>TIC 53689408 has been downgraded. The README in the dataset explains why.</p>
@@ -114,5 +147,6 @@
 </footer>
 
 <script src="../js/site.js?v=15"></script>
+<script src="../js/sky.js?v=17"></script>
 </body>
 </html>

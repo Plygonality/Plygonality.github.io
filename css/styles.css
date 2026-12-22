@@ -953,7 +953,10 @@ dialog.sky::backdrop { background: rgba(0, 0, 0, 0.92); }
 .sky-status { position: absolute; inset: auto 20px 50%; margin: 0; text-align: center; }
 .sky-status[hidden] { display: none; }
 .sky-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; }
-.sky-row button {
+.sky-row[hidden],
+.sky-row a[hidden] { display: none; }
+.sky-row button,
+.sky-row a {
   min-height: 40px;
   padding: 0 14px;
   background: transparent;
@@ -964,6 +967,8 @@ dialog.sky::backdrop { background: rgba(0, 0, 0, 0.92); }
   font-size: 0.74rem;
   cursor: pointer;
 }
+.sky-row a { display: inline-flex; align-items: center; text-decoration: none; }
+.sky-row a:hover,
 .sky-row button:hover { background: var(--bg-3); }
 .sky-row button[aria-pressed="true"],
 .sky-row .sky-close { background: var(--blue); border-color: var(--blue); color: #fff; }
@@ -971,4 +976,63 @@ dialog.sky::backdrop { background: rgba(0, 0, 0, 0.92); }
 @media (max-width: 520px) {
   .sky-stage { height: 66vh; height: 66dvh; }
   .sky-row button { padding: 0 11px; font-size: 0.7rem; }
+}
+
+/* One TESS pixel, drawn to scale */
+.sky-pixel { position: absolute; left: 0; top: 0; border: 1.5px solid #8fa5ff; box-sizing: border-box; pointer-events: none; z-index: 1; }
+.sky-pixel[hidden] { display: none; }
+.sky-pixel span { display: none; position: absolute; left: 0; bottom: 100%; padding-bottom: 5px; color: #b9c6ff; font-family: var(--mono); font-size: 0.74rem; white-space: nowrap; text-shadow: 0 0 4px #000, 0 0 2px #000; }
+.sky-pixel.named span { display: block; }
+.sky-open .sky-pixel { left: 50%; top: 50%; aspect-ratio: 1; transform: translate(-50%, -50%); }
+.sky-wide .sky-pixel { width: 8.75%; }
+.sky-wide .sky-cross,
+.sky-three .sky-cross { display: none; }
+.sky-three { display: grid; gap: 14px; }
+.sky-three .sky-pixel { width: 14.58%; }
+.sky-three .sky-open img { aspect-ratio: 16 / 10; object-fit: cover; }
+.sky-name { margin: 8px 0 0; font-size: 0.95rem; }
+.sky-name span { color: var(--muted); }
+@media (min-width: 620px) {
+  .sky-three { grid-template-columns: repeat(3, 1fr); }
+  .sky-three .sky-open img { aspect-ratio: 1; }
+  .sky-name span { display: block; }
+}
+
+/* Sky map on the Astronomy page */
+.sky-map { margin: 22px 0 0; }
+.sky-globe { position: relative; aspect-ratio: 2; }
+.sky-globe img,
+.sky-globe svg { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; border-radius: 0; }
+.sky-globe .hit { fill: transparent; }
+.sky-globe .dot { fill: #ff9a5c; stroke: #0a0a0a; stroke-width: 3; transition: fill 0.2s; }
+.sky-globe text { fill: #0a0a0a; font: 700 20px var(--mono); pointer-events: none; }
+.sky-globe a { cursor: pointer; }
+.sky-globe a:hover .dot,
+.sky-globe a:focus-visible .dot { fill: #fff; }
+.sky-globe a:focus { outline: none; }
+.sky-globe a:focus-visible .dot { stroke: #5b78ff; stroke-width: 6; }
+.sky-list { display: grid; gap: 0; margin: 18px 0 0; padding: 0; list-style: none; }
+.sky-list li { display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--line); }
+.sky-list li:last-child { border-bottom: 1px solid var(--line); }
+.sky-item { flex: 1; display: flex; align-items: center; gap: 14px; padding: 12px 0; color: var(--muted); text-decoration: none; line-height: 1.45; }
+.sky-item strong { color: var(--text); font-weight: 500; }
+.sky-item:hover strong { text-decoration: underline; }
+.sky-item .num { flex: none; display: grid; place-items: center; width: 30px; height: 30px; background: #ff9a5c; color: #0a0a0a; border-radius: 50%; font: 700 0.9rem var(--mono); }
+.sky-post { flex: none; padding: 12px 4px; }
+@media (max-width: 700px) {
+  .sky-globe { margin: 0 -10px; }
+  .sky-globe .dot { r: 30px; stroke-width: 5; }
+  .sky-globe text { font-size: 36px; }
+}
+dialog.sky[open] { display: flex; flex-direction: column; height: 96vh; height: 96dvh; }
+dialog.sky .sky-stage { flex: 1; height: auto; min-height: 0; }
+@media (max-width: 700px) {
+  .sky-row { gap: 6px; margin-top: 8px; }
+  .sky-row button,
+  .sky-row a { padding: 0 11px; }
+  /* one swipeable line instead of a stack of buttons */
+  .sky-row-object,
+  .sky-row-zoom { flex: none; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
+  .sky-row-object button,
+  .sky-row-zoom button { flex: none; }
 }
