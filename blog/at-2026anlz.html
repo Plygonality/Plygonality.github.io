@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../css/styles.css?v=17">
+<link rel="stylesheet" href="../css/styles.css?v=18">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -46,7 +46,7 @@
 
 <main id="main">
   <div class="page-hero">
-    <div class="wrap">
+    <div class="wrap wide-wrap">
       <p class="kicker"><a href="../blog.html">Blog</a> / Astronomy</p>
       <h1>AT 2026anlz, a transient in the Roman commissioning data</h1>
       <p class="post-date">Emil van Dam · <time datetime="2026-12-15">15 December 2026</time></p>
@@ -54,7 +54,17 @@
   </div>
 
   <section>
-    <article class="wrap post">
+    <div class="wrap wide-wrap rail">
+      <nav class="rail-head toc" aria-label="On this page">
+        <p class="section-label">On this page</p>
+        <ul>
+            <li><a href="#the-data">The data</a></li>
+            <li><a href="#where-it-is">Where it is</a></li>
+            <li><a href="#is-it-real">Is it real?</a></li>
+            <li><a href="#what-is-it">What is it?</a></li>
+        </ul>
+      </nav>
+      <article class="rail-body post">
       <p>AT 2026anlz is a point source in the COSMOS field that faded by almost two magnitudes between late October and early December. I found it in the public commissioning data of the Nancy Grace Roman Space Telescope and reported it to the Transient Name Server on 15 December at 16:00:53 UT.</p>
       <p>Quinten Tomaro had reported it at 15:50:18. So he has the discovery, and mine is the second report, ten and a half minutes later.</p>
 
@@ -63,7 +73,7 @@
         <figcaption>My Blender render of Roman.</figcaption>
       </figure>
 
-      <h2>The data</h2>
+      <h2 id="the-data">The data</h2>
       <p>The position is covered by 24 exposures, taken on 24 October, 12 November and 8 December. I measured the brightness in each of them with forced PSF photometry.</p>
 
       <figure class="lab" data-fade>
@@ -106,7 +116,7 @@
       <p>In F062 it went from 23.23 to 25.05, which is a bit more than five times fainter. F158 dropped about three times. It got redder along the way.</p>
       <p>The flux calibration of the commissioning data is still preliminary, so allow for around 0.1 mag of systematic error.</p>
 
-      <h2>Where it is</h2>
+      <h2 id="where-it-is">Where it is</h2>
       <figure>
         <button class="sky-open" type="button" data-sky="at-2026anlz" disabled aria-label="Open the sky viewer at AT 2026anlz">
           <img src="../art/blog/at-2026anlz/webb-field.jpg" alt="Webb image of the field, with a crosshair on the position of AT 2026anlz, just beside a spiral galaxy" width="1464" height="823" loading="lazy">
@@ -116,11 +126,11 @@
         <figcaption>The position on a Webb image from before the source appeared, so there's nothing in the crosshair yet. Open it to zoom, switch telescope, or go out to the whole sky. Images: COSMOS-Web DR1 (NASA, ESA, CSA), Euclid, DESI Legacy Surveys and DSS, shown with <a href="https://aladin.cds.unistra.fr/">Aladin Lite</a>.</figcaption>
       </figure>
 
-      <h2>Is it real?</h2>
+      <h2 id="is-it-real">Is it real?</h2>
       <p>Probably. STScI's own source catalogue has it in 23 of the 24 exposures. There's nothing at that position in COSMOS2020, Gaia DR3, Pan-STARRS, SDSS, 2MASS or WISE. An independent expert had a brief look and also said probably real. And two people reporting the same position about ten minutes apart helps.</p>
       <p><strong>Update, 18 December:</strong> RAPID has now reported it as well.</p>
 
-      <h2>What is it?</h2>
+      <h2 id="what-is-it">What is it?</h2>
       <p>Unknown. There's a galaxy 3.0 arcseconds away (COSMOS2020 734445, photometric redshift 0.25). If the source belongs to it, the absolute magnitude is around −17.3, which would fit a supernova, and so would the fading and reddening. The association isn't proven though, and without a spectrum it stays AT and not SN.</p>
 
       <dl class="facts">
@@ -132,7 +142,8 @@
       </dl>
       <p class="muted">Code, analysis and text were done with AI assistance. Project design and direction are mine.</p>
       <p><a class="button" href="https://www.wis-tns.org/object/2026anlz">TNS entry</a></p>
-    </article>
+      </article>
+    </div>
   </section>
 </main>
 
@@ -151,7 +162,7 @@
   </div>
 </footer>
 
-<script src="../js/site.js?v=15"></script>
+<script src="../js/site.js?v=16"></script>
 <script src="../js/blog.js?v=14"></script>
 <script src="../js/sky.js?v=17"></script>
 </body>

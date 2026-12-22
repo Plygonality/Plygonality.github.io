@@ -32,10 +32,12 @@
       var shown = cards.filter(function (card) {
         var on = !tag || (" " + card.getAttribute("data-tags") + " ").indexOf(" " + tag + " ") > -1;
         card.hidden = !on;
-        card.classList.remove("wide", "first");
+        card.classList.remove("wide", "first", "big");
         return on;
       });
       if (shown.length) shown[0].classList.add("first");
+      // five or two cards: the first two are the large ones on wide screens
+      if (shown.length === 5 || shown.length === 2) shown.slice(0, 2).forEach(function (card) { card.classList.add("big"); });
       // an odd count gets one full-width card, so no slot stays empty
       if (shown.length % 2) shown[0].classList.add("wide");
       filter.querySelectorAll("button").forEach(function (b) {

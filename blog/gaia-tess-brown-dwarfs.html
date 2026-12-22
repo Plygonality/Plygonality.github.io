@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../css/styles.css?v=17">
+<link rel="stylesheet" href="../css/styles.css?v=18">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -46,7 +46,7 @@
 
 <main id="main">
   <div class="page-hero">
-    <div class="wrap">
+    <div class="wrap wide-wrap">
       <p class="kicker"><a href="../blog.html">Blog</a> / Astronomy</p>
       <h1>Brown dwarf candidates from Gaia DR4 and TESS</h1>
       <p class="post-date">Emil van Dam · <time datetime="2026-12-16">16 December 2026</time></p>
@@ -54,7 +54,16 @@
   </div>
 
   <section>
-    <article class="wrap post">
+    <div class="wrap wide-wrap rail">
+      <nav class="rail-head toc" aria-label="On this page">
+        <p class="section-label">On this page</p>
+        <ul>
+            <li><a href="#where-they-are">Where they are</a></li>
+            <li><a href="#earlier-work">Earlier work</a></li>
+            <li><a href="#status">Status</a></li>
+        </ul>
+      </nav>
+      <article class="rail-body post">
       <p>Gaia DR4 includes spectroscopic orbits, which give you the approximate mass of an unseen companion. If that companion also transits its star, TESS gives you the radius. I combined the two for 1,463 stars, looking for objects around the limit between brown dwarfs and stars, at roughly 75 to 80 Jupiter masses.</p>
       <p>You need the mass because the radius doesn't say much here. Jupiter, a brown dwarf and a small red dwarf can all be about the same size.</p>
       <p>I only searched at the period Gaia had measured, and the Gaia orbit also predicts when the transit should happen. That rules out a lot. Three signals that aren't on any TESS candidate list were left:</p>
@@ -79,7 +88,7 @@
         <figcaption>Approximate masses. Filled: new signals. Open: known candidates. Grey: the rough limit between brown dwarf and star.</figcaption>
       </figure>
 
-      <h2>Where they are</h2>
+      <h2 id="where-they-are">Where they are</h2>
       <p>TESS pixels are large, so light from neighbouring stars gets mixed in. That matters most for the first two, which are close to the plane of the Milky Way. TIC 33593420 is far away from it and has almost nothing around it.</p>
 
       <figure>
@@ -112,11 +121,11 @@
         <figcaption>Tap a star to open it and zoom. Each square is the size of one TESS pixel, 21 arcseconds. Images: DECaPS and DESI Legacy Surveys, shown with <a href="https://aladin.cds.unistra.fr/">Aladin Lite</a>.</figcaption>
       </figure>
 
-      <h2>Earlier work</h2>
+      <h2 id="earlier-work">Earlier work</h2>
       <p>TOI-299.01 and TOI-2817.01 were already known candidates, and MV2 / Munim Technologies had published masses for both shortly before I did. My values agree with theirs. Version 1.0 of the dataset didn't credit that, 1.1 does. It also has a false-alarm estimate and a check for contamination by nearby stars.</p>
       <p>TIC 53689408 has been downgraded. The README in the dataset explains why.</p>
 
-      <h2>Status</h2>
+      <h2 id="status">Status</h2>
       <p>None of these are confirmed. I put the chance of a false alarm at 10 to 15 percent for any one of them, and no professional astronomer has checked the analysis yet. Confirming them takes radial velocities from the ground. If you have access to a spectrograph, or see a mistake, <a href="mailto:er.vandam.3d@gmail.com">email me</a>.</p>
 
       <dl class="facts">
@@ -127,7 +136,8 @@
       </dl>
       <p class="muted">Code, analysis and text were done with AI assistance. Project design and direction are mine.</p>
       <p><a class="button" href="https://zenodo.org/records/25304384">Dataset on Zenodo</a></p>
-    </article>
+      </article>
+    </div>
   </section>
 </main>
 
@@ -146,7 +156,7 @@
   </div>
 </footer>
 
-<script src="../js/site.js?v=15"></script>
+<script src="../js/site.js?v=16"></script>
 <script src="../js/sky.js?v=17"></script>
 </body>
 </html>
