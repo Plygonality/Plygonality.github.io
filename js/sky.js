@@ -88,14 +88,15 @@
 
   function fail() {
     status.hidden = false;
-    status.textContent = "The sky viewer couldn't load. Close it and try again, or use the TNS link at the end of the post.";
+    var gl = document.createElement("canvas").getContext("webgl2");
+    status.textContent = !gl ? "The sky viewer needs WebGL2, which this browser doesn't have or has turned off." : "The sky viewer couldn't load. Close it and try again, or use the TNS link at the end of the post.";
   }
 
   function start(module) {
     var A = module.default || window.A;
     return A.init.then(function () {
       sky = A.aladin("#sky-view", {
-        survey: "CDS/P/DSS2/color", target: RA + " " + DEC, fov: 0.022, cooFrame: "ICRS", projection: "SIN",
+        survey: "https://alasky.cds.unistra.fr/DSS/DSSColor", target: RA + " " + DEC, fov: 0.022, cooFrame: "ICRS", projection: "SIN",
         showReticle: false, showLayersControl: false, showFullscreenControl: false, showFrame: false,
         showCooLocation: false, showProjectionControl: false, showSettingsControl: false,
         showZoomControl: true, showFov: true, showStatusBar: false, showContextMenu: false, log: false
