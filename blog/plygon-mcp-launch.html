@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plygon-mcp: giving an AI agent hands in Blender | Emil van Dam</title>
+<meta name="description" content="The first day of Plygon-mcp: two small bridges that let an AI agent see and edit scenes in Blender and Houdini.">
+<meta name="author" content="Emil Ramon van Dam">
+<link rel="canonical" href="https://plygonality.github.io/blog/plygon-mcp-launch.html">
+<link rel="icon" href="../favicon.png" type="image/png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Plygon-mcp: giving an AI agent hands in Blender | Emil van Dam">
+<meta property="og:description" content="The first day of Plygon-mcp: two small bridges that let an AI agent see and edit scenes in Blender and Houdini.">
+<meta property="og:url" content="https://plygonality.github.io/blog/plygon-mcp-launch.html">
+<meta property="og:image" content="https://plygonality.github.io/art/blog/plygon-mcp-chess-1600.jpg">
+<meta name="color-scheme" content="dark">
+<link rel="preload" href="../fonts/Achtkant-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../css/styles.css?v=11">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="../index.html">
+      <img src="../pfp.jpg" alt="" width="32" height="32">
+      Emil van Dam
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Site">
+      <a href="../index.html">Home</a>
+      <a href="../work.html">Work</a>
+      <a href="../tools.html">Tools</a>
+      <a href="../astronomy.html">Astronomy</a>
+      <a href="../blog.html" aria-current="true">Blog</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-hero">
+    <div class="wrap">
+      <p class="kicker"><a href="../blog.html">Blog</a> / Tools</p>
+      <h1>Plygon-mcp: giving an AI agent hands in Blender</h1>
+      <p class="post-date">Emil van Dam · <time datetime="2026-08-27">27 August 2026</time></p>
+    </div>
+  </div>
+
+  <section>
+    <article class="wrap post">
+      <p>AI agents are good at writing code, but they can't see your 3D scene. You can ask one for a Blender script, but you have to run it, look at the result and explain what went wrong.</p>
+      <p>Plygon-mcp closes that gap. It's a small bridge that lets an agent look at the scene, change it, and take a screenshot to check its own work. Today I published it with support for two programs: Blender and Houdini.</p>
+
+      <h2>How it works</h2>
+      <p>MCP stands for Model Context Protocol, a standard way for AI apps to use outside tools. The agent runs in the code editor Cursor. It sends a request to a server on your computer, which passes it to a listener inside Blender or Houdini.</p>
+
+      <figure>
+        <svg class="orbit" viewBox="0 0 480 110" font-size="14" role="img" aria-labelledby="flow-title">
+          <title id="flow-title">The AI agent talks to the MCP server, which talks to a listener inside Blender. Messages go both ways.</title>
+          <rect x="4" y="20" width="132" height="70" rx="10" fill="#111" stroke="#555"/><text x="70" y="51" text-anchor="middle" fill="#f2f2f2">AI agent</text><text x="70" y="72" text-anchor="middle" fill="#9b9b9b" font-size="12">in Cursor</text><path d="M140 55 h30 m-7 -5 l7 5 l-7 5 M140 55 m7 -5 l-7 5 l7 5" fill="none" stroke="#7d95ff" stroke-width="1.8"/><rect x="174" y="20" width="132" height="70" rx="10" fill="#111" stroke="#555"/><text x="240" y="51" text-anchor="middle" fill="#f2f2f2">MCP server</text><text x="240" y="72" text-anchor="middle" fill="#9b9b9b" font-size="12">on your PC</text><path d="M310 55 h30 m-7 -5 l7 5 l-7 5 M310 55 m7 -5 l-7 5 l7 5" fill="none" stroke="#7d95ff" stroke-width="1.8"/><rect x="344" y="20" width="132" height="70" rx="10" fill="#111" stroke="#555"/><text x="410" y="51" text-anchor="middle" fill="#f2f2f2">Listener</text><text x="410" y="72" text-anchor="middle" fill="#9b9b9b" font-size="12">inside Blender</text>
+        </svg>
+        <figcaption>Requests go one way, results and screenshots come back.</figcaption>
+      </figure>
+
+      <h2>What the agent can do</h2>
+      <p>The Blender bridge has 13 tools and the Houdini bridge has 16. The Blender ones cover the basics of working in a scene:</p>
+      <ul>
+        <li>list objects and read their details</li>
+        <li>add, move, select and delete objects</li>
+        <li>set materials</li>
+        <li>take a screenshot of the viewport</li>
+        <li>export the scene</li>
+        <li>run Python code for everything else</li>
+      </ul>
+      <p>The screenshot matters most. Without it the agent is guessing. With it, it can spot that a chair is floating, for example, and fix it.</p>
+
+      <h2>Local, with one exception</h2>
+      <p>The bridge runs on your own computer and collects no data. The AI model may not be local, though. What the agent reads from your scene, screenshots included, can be sent to the model you use in Cursor. Keep that in mind with confidential work.</p>
+
+      <h2>Built on someone else's idea</h2>
+      <p>The Blender bridge is a fork of <a href="https://github.com/ahujasid/blender-mcp">blender-mcp</a> by Siddharth Ahuja, shared under the MIT licence. The Houdini bridge is new, but follows the same design.</p>
+
+      <p class="muted">I direct this project. The code is written with Cursor's AI agents, and I use AI assistance for the writing.</p>
+      <p><a class="button" href="https://github.com/Plygonality/Plygon-mcp">View on GitHub</a></p>
+    </article>
+  </section>
+
+  <nav class="project-nav" aria-label="Plygon-mcp versions">
+    <div class="wrap">
+      <a class="next" href="plygon-mcp-0-2-0.html"><span>Next version</span>0.2.0</a>
+    </div>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <ul class="footer-nav">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../work.html">Work</a></li>
+      <li><a href="../tools.html">Tools</a></li>
+      <li><a href="../astronomy.html">Astronomy</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+    <p>© 2026 Emil van Dam. All artwork rights reserved.</p>
+  </div>
+</footer>
+
+<script src="../js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plygon-mcp 0.2.4: ZBrush and Substance, as experiments | Emil van Dam</title>
+<meta name="description" content="Three new bridges in one day bring the total to seven programs. All three are experimental, and this is why.">
+<meta name="author" content="Emil Ramon van Dam">
+<link rel="canonical" href="https://plygonality.github.io/blog/plygon-mcp-0-2-4.html">
+<link rel="icon" href="../favicon.png" type="image/png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Plygon-mcp 0.2.4: ZBrush and Substance, as experiments | Emil van Dam">
+<meta property="og:description" content="Three new bridges in one day bring the total to seven programs. All three are experimental, and this is why.">
+<meta property="og:url" content="https://plygonality.github.io/blog/plygon-mcp-0-2-4.html">
+<meta property="og:image" content="https://plygonality.github.io/art/blog/plygon-mcp-chess-1600.jpg">
+<meta name="color-scheme" content="dark">
+<link rel="preload" href="../fonts/Achtkant-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../css/styles.css?v=11">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="../index.html">
+      <img src="../pfp.jpg" alt="" width="32" height="32">
+      Emil van Dam
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Site">
+      <a href="../index.html">Home</a>
+      <a href="../work.html">Work</a>
+      <a href="../tools.html">Tools</a>
+      <a href="../astronomy.html">Astronomy</a>
+      <a href="../blog.html" aria-current="true">Blog</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-hero">
+    <div class="wrap">
+      <p class="kicker"><a href="../blog.html">Blog</a> / Tools</p>
+      <h1>Plygon-mcp 0.2.4: ZBrush and Substance, as experiments</h1>
+      <p class="post-date">Emil van Dam · <time datetime="2026-12-03">3 December 2026</time></p>
+    </div>
+  </div>
+
+  <section>
+    <article class="wrap post">
+      <p>Two versions landed today. 0.2.3 adds ZBrush, and 0.2.4 adds Substance 3D Painter and Substance 3D Designer. That makes seven programs, from sculpting to texturing to the game engine.</p>
+
+      <table class="post-table">
+        <thead><tr><th scope="col">Program</th><th scope="col">Since</th><th scope="col">Tools</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Blender</th><td>First release</td><td>13</td></tr>
+          <tr><th scope="row">Houdini</th><td>First release</td><td>16</td></tr>
+          <tr><th scope="row">SOLIDWORKS</th><td>0.2.1</td><td>14</td></tr>
+          <tr><th scope="row">Unreal Engine</th><td>0.2.2</td><td>16</td></tr>
+          <tr><th scope="row">ZBrush</th><td>0.2.3, experimental</td><td>17</td></tr>
+          <tr><th scope="row">Substance Painter</th><td>0.2.4, experimental</td><td>18</td></tr>
+          <tr><th scope="row">Substance Designer</th><td>0.2.4, experimental</td><td>15</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Why ZBrush is an experiment</h2>
+      <p>A bridge needs a regular moment to ask "is there a new request?" without freezing the program. Most 3D programs offer one. ZBrush doesn't.</p>
+      <p>On Windows I use a timer that Maxon, the maker of ZBrush, doesn't document. It could stop working after an update. If it fails, there's a button in ZBrush that keeps the bridge running by hand.</p>
+
+      <h2>Why Substance is an experiment</h2>
+      <p>Painter and Designer do have official ways to run scripts, but with gaps. I found no documented way to undo a step from a script. Painter also has no documented function for a viewport screenshot, so the bridge captures the program's main window in both.</p>
+
+      <h2>What "experimental" means here</h2>
+      <p>These bridges can break, and they can change without warning. Work on a copy of your file, and start with something small. If something fails, <a href="https://github.com/Plygonality/Plygon-mcp/issues">open an issue</a> and tell me which version of the program you use.</p>
+
+      <p class="muted">I direct this project. The code is written with Cursor's AI agents, and I use AI assistance for the writing.</p>
+      <p><a class="button" href="https://github.com/Plygonality/Plygon-mcp/releases/tag/v0.2.4">View this version on GitHub</a></p>
+    </article>
+  </section>
+
+  <nav class="project-nav" aria-label="Plygon-mcp versions">
+    <div class="wrap">
+      <a href="plygon-mcp-0-2-2.html"><span>Previous version</span>0.2.2</a>
+      <a class="next" href="plygon-mcp-0-2-5.html"><span>Next version</span>0.2.5</a>
+    </div>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <ul class="footer-nav">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../work.html">Work</a></li>
+      <li><a href="../tools.html">Tools</a></li>
+      <li><a href="../astronomy.html">Astronomy</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+    <p>© 2026 Emil van Dam. All artwork rights reserved.</p>
+  </div>
+</footer>
+
+<script src="../js/site.js"></script>
+</body>
+</html>
