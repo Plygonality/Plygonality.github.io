@@ -8,7 +8,7 @@ from content import *
 SITE = "https://plygonality.github.io/"
 V = "49"
 EMAIL = os.environ.get("CONTACT_EMAIL", "").strip()
-MAIL_TEXT = EMAIL or "[address added at build]"
+MAIL_ROW = f'<li><a href="{{{{EMAIL_LINK}}}}"><b>Email</b><span>{EMAIL}</span></a></li>' if EMAIL else ""
 NAV = [("work.html", "Work"), ("tools.html", "Tools"), ("astronomy.html", "Astronomy"), ("blog.html", "Blog"), ("about.html", "About"), ("contact.html", "Contact")]
 SIZES = json.load(open("_src/sizes.json"))
 esc = html.escape
@@ -325,7 +325,7 @@ body = f'''<section class="g-black sec"><div class="wrap split" style="align-ite
 <div class="web" data-edges="{esc(json.dumps(EDGES))}"><svg aria-hidden="true" preserveAspectRatio="none"></svg>{webcol("Renders", WEB[0])}{webcol("Tools", WEB[1])}{webcol("Research", WEB[2])}</div>
 <div class="web-say" aria-live="polite"><p class="lede measure">I modelled the Roman Space Telescope in Blender, wrote software that reads its images, and then found a fading source in its first public data.</p></div></div></section>'''
 page("about.html", "About | Emil van Dam", "Emil Ramon van Dam: 3D environment artist focused on procedural content generation, Game Graphics Production student at Howest DAE, and amateur astronomer.", body, "black", ("home",), og="pfp.jpg", kind="profile", ld=person)
-body = f'''<section class="g-black sec"><div class="wrap">{tag("<b>Plygon</b> <i>/</i> Contact")}<h1>Get in touch</h1><p class="lede" style="margin:1.5rem 0 3rem">I'm open to internships, junior roles and freelance work, and to corrections on the astronomy.</p><ul class="big-links"><li><a href="{{{{EMAIL_LINK}}}}"><b>Email</b><span>{MAIL_TEXT}</span></a></li>{"".join(f'<li><a href="{u}"><b>{t}</b><span>{n}</span></a></li>' for t, u, n in PROFILES)}</ul></div></section>'''
+body = f'''<section class="g-black sec"><div class="wrap">{tag("<b>Plygon</b> <i>/</i> Contact")}<h1>Get in touch</h1><p class="lede" style="margin:1.5rem 0 3rem">I'm open to internships, junior roles and freelance work, and to corrections on the astronomy.</p><ul class="big-links">{MAIL_ROW}{"".join(f'<li><a href="{u}"><b>{t}</b><span>{n}</span></a></li>' for t, u, n in PROFILES)}</ul></div></section>'''
 page("contact.html", "Contact | Emil van Dam", "Email and profiles for Emil van Dam.", body, "black", og="pfp.jpg")
 body = '<section class="g-black sec"><div class="wrap"><h1>Page not found</h1><p class="lede" style="margin:1.5rem 0 2rem">It may have moved, or the address has a typo. These still work:</p><div class="btns"><a class="btn" href="/index.html">Home</a><a class="btn" href="/work.html">Work</a><a class="btn" href="/blog.html">Blog</a></div></div></section>'
 page("404.html", "Page not found | Emil van Dam", "Page not found.", body, "black", index=False)
