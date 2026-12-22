@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../css/styles.css?v=17">
+<link rel="stylesheet" href="../css/styles.css?v=18">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -46,7 +46,7 @@
 
 <main id="main">
   <div class="page-hero">
-    <div class="wrap">
+    <div class="wrap wide-wrap">
       <p class="kicker"><a href="../blog.html">Blog</a> / Astronomy</p>
       <h1>TIC 259784884, an eclipsing binary in Indus</h1>
       <p class="post-date">Emil van Dam · <time datetime="2026-12-19">19 December 2026</time></p>
@@ -54,7 +54,16 @@
   </div>
 
   <section>
-    <article class="wrap post">
+    <div class="wrap wide-wrap rail">
+      <nav class="rail-head toc" aria-label="On this page">
+        <p class="section-label">On this page</p>
+        <ul>
+            <li><a href="#the-orbit">The orbit</a></li>
+            <li><a href="#where-it-is">Where it is</a></li>
+            <li><a href="#status">Status</a></li>
+        </ul>
+      </nav>
+      <article class="rail-body post">
       <p>TIC 259784884 is a binary star in Indus with a period of 28.63 days. Gaia DR3 already had it as a spectroscopic binary. What I found in the TESS data is that it also eclipses, and as far as I can tell nobody had reported that.</p>
       <p>It came out of a larger search this month through public data from Hubble, Chandra, TESS, Gaia, WISE and the gravitational-wave detectors. Most of what that flagged was already known or a false alarm. This was the strongest result, out of 888 TESS light curves.</p>
 
@@ -65,7 +74,7 @@
 
       <p>The primary eclipse is 2.4 percent deep, the secondary only 0.3 percent. TESS caught four of the first and seven of the second between 2018 and 2026.</p>
 
-      <h2>The orbit</h2>
+      <h2 id="the-orbit">The orbit</h2>
       <p>On a circular orbit the secondary would be at phase 0.5. It's at 0.670, so the orbit is clearly eccentric. The secondary also lasts about twice as long as the primary, because the stars are further apart and moving slower at that point.</p>
 
       <figure class="lab" data-orbit>
@@ -129,7 +138,7 @@
 
       <p>The periods differ by about 1.3 times Gaia's error, which is fine.</p>
 
-      <h2>Where it is</h2>
+      <h2 id="where-it-is">Where it is</h2>
       <figure class="sky-wide">
         <button class="sky-open" type="button" data-sky="tic-259784884" disabled aria-label="Open the sky viewer at TIC 259784884">
           <img src="../art/sky/tic-259784884.jpg" alt="Colour image of the star, with a square around it showing the size of one TESS pixel. No other bright star falls inside the square." width="1200" height="675" loading="lazy">
@@ -140,7 +149,7 @@
         <figcaption>TIC 259784884 in Indus. The square is the size of one TESS pixel, 21 arcseconds, and there is no other bright star inside it. The stripe across the star is the camera saturating. Image: DESI Legacy Surveys, shown with <a href="https://aladin.cds.unistra.fr/">Aladin Lite</a>.</figcaption>
       </figure>
 
-      <h2>Status</h2>
+      <h2 id="status">Status</h2>
       <p>I checked VSX, GCVS, ASAS-SN, Gaia DR3 variability, SIMBAD and ADS on 19 December, and it isn't listed as variable in any of them. VSX is closed to new submissions until VSX 2.0, expected mid-2027, so I'll submit it then. I'm also planning a short Research Note (RNAAS).</p>
       <p>I haven't worked out masses or radii yet, so I can't say what kind of stars these are. Nobody else has confirmed it yet. If you find a mistake, <a href="mailto:er.vandam.3d@gmail.com">email me</a>.</p>
 
@@ -152,7 +161,8 @@
       </dl>
       <p class="muted">Code, analysis and text were done with AI assistance. Project design and direction are mine.</p>
       <p><a class="button" href="https://github.com/Plygonality/TIC259784884-eclipsing-binary">Repository</a></p>
-    </article>
+      </article>
+    </div>
   </section>
 </main>
 
@@ -171,7 +181,7 @@
   </div>
 </footer>
 
-<script src="../js/site.js?v=15"></script>
+<script src="../js/site.js?v=16"></script>
 <script src="../js/blog.js?v=14"></script>
 <script src="../js/sky.js?v=17"></script>
 </body>

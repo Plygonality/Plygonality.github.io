@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=17">
+<link rel="stylesheet" href="css/styles.css?v=18">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -46,7 +46,7 @@
 
 <main id="main">
   <div class="page-hero">
-    <div class="wrap">
+    <div class="wrap wide-wrap">
       <p class="kicker"><span>04</span> / Astronomy</p>
       <h1>Public archive work</h1>
       <p class="lede">Amateur astronomy with public telescope archives. Candidates stay candidates until someone has confirmed them. The full stories are on the <a href="blog.html">blog</a>.</p>
@@ -54,7 +54,7 @@
   </div>
 
   <section>
-    <div class="wrap">
+    <div class="wrap wide-wrap">
       <p class="section-label"><span>01</span> / Sky map</p>
       <h2>Where to find them</h2>
       <p>The whole sky, with the objects from this page. Tap one to fly there and zoom in.</p>
@@ -97,20 +97,26 @@
   </section>
 
   <section>
-    <div class="wrap">
+    <div class="wrap wide-wrap rail">
+      <div class="rail-head">
       <p class="section-label"><span>02</span> / TIC 259784884</p>
       <h2>Eclipses in a known binary star</h2>
-      <article class="card">
+      </div>
+      <div class="rail-body">
+      <article class="card with-figure">
+        <div class="part">
         <p class="meta">Published <time datetime="2026-12-19">19 December 2026</time></p>
         <p>TIC 259784884 was already listed by Gaia as a binary: two stars circling each other. In public TESS data I found that they also eclipse each other every 28.6 days, and I found no earlier report of that.</p>
         <p>The second eclipse comes well past the halfway point, so the orbit is stretched. Gaia's own orbit, measured in a completely different way, predicts almost the same timing.</p>
 
+        </div>
         <figure>
           <img src="phase_plot_dark.png"
                alt="Phase-folded TESS light curve of TIC 259784884, showing a 2.4 percent deep primary eclipse at phase 0 and a 0.3 percent deep secondary eclipse at phase 0.67"
                loading="lazy" width="1350" height="1125">
           <figcaption>TESS light curve folded on the 28.63-day period. The secondary eclipse at phase 0.67 shows that the orbit is eccentric.</figcaption>
         </figure>
+        <div class="part">
 
         <dl class="facts">
           <dt>Period</dt><dd>28.63463 days</dd>
@@ -126,14 +132,19 @@
           <a class="button" href="blog/tic-259784884.html">Read the blog post</a>
           <a class="button button-quiet" href="https://github.com/Plygonality/TIC259784884-eclipsing-binary">View the repository</a>
         </div>
+        </div>
       </article>
+      </div>
     </div>
   </section>
 
   <section>
-    <div class="wrap">
+    <div class="wrap wide-wrap rail">
+      <div class="rail-head">
       <p class="section-label"><span>03</span> / Gaia and TESS</p>
       <h2>Between brown dwarf and star</h2>
+      </div>
+      <div class="rail-body">
       <article class="card">
         <p class="meta">Published <time datetime="2026-12-16">16 December 2026</time></p>
         <p>I checked 1,463 stars with Gaia DR4 orbits against TESS data, looking for brown dwarfs and very small stars that pass in front of their star. Three signals are new. Each shows a dip at the time Gaia's orbit predicts.</p>
@@ -152,13 +163,17 @@
           <a class="button button-quiet" href="https://zenodo.org/records/25304384">View the dataset</a>
         </div>
       </article>
+      </div>
     </div>
   </section>
 
   <section>
-    <div class="wrap">
+    <div class="wrap wide-wrap rail">
+      <div class="rail-head">
       <p class="section-label"><span>04</span> / AT 2026anlz</p>
       <h2>A fading light in Roman data</h2>
+      </div>
+      <div class="rail-body">
       <article class="card">
         <p class="meta">Published <time datetime="2026-12-15">15 December 2026</time></p>
         <p>In the first public images from the Nancy Grace Roman Space Telescope I found a point of light that faded over 45 days. I reported it to the Transient Name Server 10 minutes and 35 seconds after Quinten Tomaro, who is credited with the first report. Mine was the second, independent one.</p>
@@ -176,15 +191,19 @@
           <a class="button button-quiet" href="https://www.wis-tns.org/object/2026anlz">View the TNS entry</a>
         </div>
       </article>
+      </div>
     </div>
   </section>
 
   <section>
-    <div class="wrap">
+    <div class="wrap wide-wrap rail">
+      <div class="rail-head">
       <p class="section-label"><span>05</span> / Software</p>
       <h2>Repositories</h2>
+      </div>
+      <div class="rail-body">
       <p>My main astronomy project is ASTRON, built on earlier tools for the Nancy Grace Roman Space Telescope.</p>
-      <ul class="links">
+      <ul class="links split">
         <li><a href="https://github.com/Plygonality/ASTRON_Observatory_tools">ASTRON <span>GitHub</span></a></li>
         <li><a href="https://github.com/Plygonality/RomanArtifactLens">RomanArtifactLens <span>GitHub</span></a></li>
         <li><a href="https://github.com/Plygonality/RomanRecover">RomanRecover <span>GitHub</span></a></li>
@@ -193,6 +212,7 @@
         <li><a href="tools.html">All tools <span>This site</span></a></li>
       </ul>
       <p class="muted" style="margin-top:16px">I design and direct the astronomy projects, and use AI assistance for the code and data analysis. Candidates stay candidates until someone has confirmed them.</p>
+      </div>
     </div>
   </section>
 </main>
@@ -212,7 +232,7 @@
   </div>
 </footer>
 
-<script src="js/site.js?v=15"></script>
+<script src="js/site.js?v=16"></script>
 <script src="js/sky.js?v=17"></script>
 </body>
 </html>

@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../css/styles.css?v=17">
+<link rel="stylesheet" href="../css/styles.css?v=18">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -46,7 +46,7 @@
 
 <main id="main">
   <div class="page-hero">
-    <div class="wrap">
+    <div class="wrap wide-wrap">
       <p class="kicker"><a href="../blog.html">Blog</a> / Tools</p>
       <h1>Plygon-mcp 0.2.5: read-only mode and undo</h1>
       <p class="post-date">Emil van Dam · <time datetime="2026-12-07">7 December 2026</time></p>
@@ -54,7 +54,19 @@
   </div>
 
   <section>
-    <article class="wrap post">
+    <div class="wrap wide-wrap rail">
+      <nav class="rail-head toc" aria-label="Releases">
+        <p class="section-label">Releases</p>
+        <ul>
+            <li><a href="plygon-mcp-0-2-5.html" aria-current="page">0.2.5</a></li>
+            <li><a href="plygon-mcp-0-2-4.html">0.2.3 and 0.2.4</a></li>
+            <li><a href="plygon-mcp-0-2-2.html">0.2.2</a></li>
+            <li><a href="plygon-mcp-0-2-1.html">0.2.1</a></li>
+            <li><a href="plygon-mcp-0-2-0.html">0.2.0</a></li>
+            <li><a href="plygon-mcp-launch.html">First release</a></li>
+        </ul>
+      </nav>
+      <article class="rail-body post">
       <p>Set <code>PLYGON_READ_ONLY=1</code> in a server's environment, or start it with <code>--read-only</code>, and every tool that writes is blocked. Code execution counts as a write, and so does export. Scene info and screenshots keep working. This is in all seven bridges.</p>
       <p>Every tool is classified as read or write in the server code, and a test fails if a new one isn't.</p>
 
@@ -66,11 +78,12 @@
       <p>The design (read-only mode, one undo step per edit, a diff in the reply) comes from <a href="https://github.com/EL4CTEO/rust-blender-mcp">EL4CTEO/rust-blender-mcp</a>. None of its code is used.</p>
       <p class="muted">The code is written with Cursor's agents under my direction. This post was written with AI help too.</p>
       <p><a class="button" href="https://github.com/Plygonality/Plygon-mcp/releases/tag/v0.2.5">0.2.5 on GitHub</a></p>
-    </article>
+      </article>
+    </div>
   </section>
 
   <nav class="project-nav" aria-label="Plygon-mcp versions">
-    <div class="wrap">
+    <div class="wrap wide-wrap">
       <a href="plygon-mcp-0-2-4.html"><span>Previous version</span>0.2.3 and 0.2.4</a>
     </div>
   </nav>
@@ -91,6 +104,6 @@
   </div>
 </footer>
 
-<script src="../js/site.js?v=15"></script>
+<script src="../js/site.js?v=16"></script>
 </body>
 </html>

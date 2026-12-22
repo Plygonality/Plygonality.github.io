@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=17">
+<link rel="stylesheet" href="css/styles.css?v=18">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -94,12 +94,16 @@
 
 <main id="main">
   <section id="about">
-    <div class="wrap">
+    <div class="wrap wide-wrap rail">
+      <div class="rail-head">
       <p class="section-label"><span>01</span> / About</p>
       <h2>About</h2>
+      </div>
+      <div class="rail-body">
       <p>I'm Emil Ramon van Dam, a 3D environment artist focused on procedural content generation: Blender Geometry Nodes, Houdini and Unreal Engine 5, plus Python add-ons that automate the boring parts of the pipeline. I'm studying Game Graphics Production at Howest DAE in Kortrijk, and I'm open to internships, junior roles and freelance work.</p>
       <p>I'm also an amateur astronomer, working with public telescope archives. My main project is <a href="https://github.com/Plygonality/ASTRON_Observatory_tools">ASTRON</a>, open-source Python software that reads data from Roman, JWST, Hubble, TESS and other observatories into one common format. More of that work is on the <a href="astronomy.html">Astronomy</a> page.</p>
       <p><a href="about.html">Experience, education and skills</a></p>
+      </div>
     </div>
   </section>
 
@@ -108,23 +112,23 @@
       <p class="section-label"><span>02</span> / Work</p>
       <h2>Projects</h2>
       <div class="project-grid">
-        <a class="project-card" href="projects/penrose-array.html">
-          <img src="art/projects/penrose-array/0006-1600.jpg" alt="" width="1600" height="796">
+        <a class="project-card big" href="projects/penrose-array.html">
+          <img src="art/projects/penrose-array/0006-1600.jpg" srcset="art/projects/penrose-array/0006-1600.jpg 1600w, art/projects/penrose-array/0006.jpg 2576w" sizes="(min-width: 700px) 45vw, 95vw" alt="" width="1600" height="796">
           <div class="project-card-text">
             <p class="meta">Epektasis Cosmica</p>
             <h3>Penrose Array Megastructures</h3>
             <p>Vast structures built around a black hole. Fully procedural in Blender.</p>
           </div>
         </a>
-        <a class="project-card" href="projects/europa-clipper.html">
-          <img src="art/projects/europa-clipper/0002-1600.jpg" alt="" width="1600" height="796" loading="lazy">
+        <a class="project-card big" href="projects/europa-clipper.html">
+          <img src="art/projects/europa-clipper/0002-1600.jpg" srcset="art/projects/europa-clipper/0002-1600.jpg 1600w, art/projects/europa-clipper/0002.jpg 2576w" sizes="(min-width: 700px) 45vw, 95vw" alt="" width="1600" height="796" loading="lazy">
           <div class="project-card-text">
             <h3>Europa Clipper and Europa</h3>
             <p>NASA's Europa Clipper above Jupiter's icy moon, and a landscape on its surface.</p>
           </div>
         </a>
         <a class="project-card" href="projects/kepler-62-swarm.html">
-          <img src="art/projects/kepler-62-swarm/0181-1600.jpg" alt="" width="1600" height="796" loading="lazy">
+          <img src="art/projects/kepler-62-swarm/0181-1600.jpg" srcset="art/projects/kepler-62-swarm/0181-1600.jpg 1600w, art/projects/kepler-62-swarm/0181.jpg 2576w" sizes="(min-width: 700px) 45vw, 95vw" alt="" width="1600" height="796" loading="lazy">
           <div class="project-card-text">
             <p class="meta">Epektasis Cosmica</p>
             <h3>Kepler-62 Stapledon Swarm</h3>
@@ -132,14 +136,14 @@
           </div>
         </a>
         <a class="project-card" href="projects/titan-dragonfly.html">
-          <img src="art/projects/titan-dragonfly/0408-1600.jpg" alt="" width="1600" height="796" loading="lazy">
+          <img src="art/projects/titan-dragonfly/0408-1600.jpg" srcset="art/projects/titan-dragonfly/0408-1600.jpg 1600w, art/projects/titan-dragonfly/0408.jpg 2576w" sizes="(min-width: 700px) 45vw, 95vw" alt="" width="1600" height="796" loading="lazy">
           <div class="project-card-text">
             <h3>Titan and Dragonfly</h3>
             <p>Saturn's moon Titan, from orbit to the surface, with NASA's Dragonfly octocopter.</p>
           </div>
         </a>
         <a class="project-card" href="projects/earth-2250.html">
-          <img src="art/projects/earth-2250/0171-1600.jpg" alt="" width="1600" height="796" loading="lazy">
+          <img src="art/projects/earth-2250/0171-1600.jpg" srcset="art/projects/earth-2250/0171-1600.jpg 1600w, art/projects/earth-2250/0171.jpg 2576w" sizes="(min-width: 700px) 45vw, 95vw" alt="" width="1600" height="796" loading="lazy">
           <div class="project-card-text">
             <p class="meta">Epektasis Cosmica</p>
             <h3>Earth 2250 A.D.</h3>
@@ -160,9 +164,12 @@
   </section>
 
   <section id="tools">
-    <div class="wrap wide-wrap">
+    <div class="wrap wide-wrap rail">
+      <div class="rail-head">
       <p class="section-label"><span>03</span> / Tools</p>
       <h2>Tools</h2>
+      </div>
+      <div class="rail-body">
       <div class="card-grid two">
         <article class="card">
           <h3>Plygon-mcp</h3>
@@ -186,13 +193,18 @@
         </article>
       </div>
       <p class="more"><a href="tools.html">All tools</a></p>
+      </div>
     </div>
   </section>
 
   <section id="research">
-    <div class="wrap">
+    <div class="wrap wide-wrap rail">
+      <div class="rail-head">
       <p class="section-label"><span>04</span> / Astronomy</p>
       <h2>Astronomy</h2>
+      </div>
+      <div class="rail-body">
+      <div class="card-grid trio">
       <article class="card post-card">
         <p class="meta">19 December 2026</p>
         <h3><a href="blog/tic-259784884.html">TIC 259784884</a></h3>
@@ -210,16 +222,21 @@
         <h3><a href="blog/at-2026anlz.html">AT 2026anlz</a></h3>
         <p>A fading point source in the Roman commissioning data. Mine was the second report, after Quinten Tomaro. Type unknown.</p>
       </article>
+      </div>
 
       <p class="muted more">I design and direct the astronomy projects, and use AI assistance for the code and data analysis.</p>
       <p><a href="astronomy.html">Data, status and repositories</a></p>
+      </div>
     </div>
   </section>
 
   <section id="blog">
-    <div class="wrap">
+    <div class="wrap wide-wrap rail">
+      <div class="rail-head">
       <p class="section-label"><span>05</span> / Blog</p>
       <h2>Latest posts</h2>
+      </div>
+      <div class="rail-body">
       <ul class="links">
         <li><a href="blog/tic-259784884.html">TIC 259784884, an eclipsing binary in Indus <span>19 December</span></a></li>
         <li><a href="blog/gaia-tess-brown-dwarfs.html">Brown dwarf candidates from Gaia DR4 and TESS <span>16 December</span></a></li>
@@ -228,14 +245,18 @@
         <li><a href="blog/plygon-mcp-0-2-4.html">Plygon-mcp 0.2.3 and 0.2.4: ZBrush, Painter and Designer <span>3 December</span></a></li>
       </ul>
       <p class="more"><a href="blog.html">All posts</a></p>
+      </div>
     </div>
   </section>
 
   <section id="links">
-    <div class="wrap">
+    <div class="wrap wide-wrap rail">
+      <div class="rail-head">
       <p class="section-label"><span>06</span> / Links</p>
       <h2>Links</h2>
-      <ul class="links">
+      </div>
+      <div class="rail-body">
+      <ul class="links split">
         <li><a href="https://www.artstation.com/emil_van_dam">ArtStation <span>Portfolio</span></a></li>
         <li><a href="https://www.linkedin.com/in/emil-van-dam-220731198">LinkedIn <span>Emil van Dam</span></a></li>
         <li><a href="https://github.com/Plygonality">GitHub <span>Plygonality</span></a></li>
@@ -243,6 +264,7 @@
         <li><a href="https://www.instagram.com/er_vandam">Instagram <span>@er_vandam</span></a></li>
         <li><a href="mailto:er.vandam.3d@gmail.com">Email <span>er.vandam.3d@gmail.com</span></a></li>
       </ul>
+      </div>
     </div>
   </section>
 </main>
@@ -272,6 +294,6 @@
   </div>
 </dialog>
 
-<script src="js/site.js?v=15"></script>
+<script src="js/site.js?v=16"></script>
 </body>
 </html>

@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../css/styles.css?v=17">
+<link rel="stylesheet" href="../css/styles.css?v=18">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -46,7 +46,7 @@
 
 <main id="main">
   <div class="page-hero">
-    <div class="wrap">
+    <div class="wrap wide-wrap">
       <p class="kicker"><a href="../blog.html">Blog</a> / Tools</p>
       <h1>Plygon-mcp 0.2.2: Unreal Engine</h1>
       <p class="post-date">Emil van Dam · <time datetime="2026-11-10">10 November 2026</time></p>
@@ -54,7 +54,19 @@
   </div>
 
   <section>
-    <article class="wrap post">
+    <div class="wrap wide-wrap rail">
+      <nav class="rail-head toc" aria-label="Releases">
+        <p class="section-label">Releases</p>
+        <ul>
+            <li><a href="plygon-mcp-0-2-5.html">0.2.5</a></li>
+            <li><a href="plygon-mcp-0-2-4.html">0.2.3 and 0.2.4</a></li>
+            <li><a href="plygon-mcp-0-2-2.html" aria-current="page">0.2.2</a></li>
+            <li><a href="plygon-mcp-0-2-1.html">0.2.1</a></li>
+            <li><a href="plygon-mcp-0-2-0.html">0.2.0</a></li>
+            <li><a href="plygon-mcp-launch.html">First release</a></li>
+        </ul>
+      </nav>
+      <article class="rail-body post">
       <p>0.2.2 adds the Unreal Editor, 5.4 and up. The listener is Python running inside the editor, on the game thread.</p>
       <p>16 tools: level and actor info, spawning (rect lights included), transforms, selecting, deleting, listing and importing assets, viewport screenshots and <code>execute_python</code>.</p>
       <p>Three of those are for PCG. The agent can list the PCG components in a level, set graph parameters, and regenerate. It can't build a PCG graph from scratch with these, but it can tune one you already have and check each result with a screenshot.</p>
@@ -62,11 +74,12 @@
       <p>Epic has its own MCP plugin for Unreal. This is a separate thing and doesn't depend on it.</p>
       <p class="muted">The code is written with Cursor's agents under my direction. This post was written with AI help too.</p>
       <p><a class="button" href="https://github.com/Plygonality/Plygon-mcp/releases/tag/v0.2.2">0.2.2 on GitHub</a></p>
-    </article>
+      </article>
+    </div>
   </section>
 
   <nav class="project-nav" aria-label="Plygon-mcp versions">
-    <div class="wrap">
+    <div class="wrap wide-wrap">
       <a href="plygon-mcp-0-2-1.html"><span>Previous version</span>0.2.1</a>
       <a class="next" href="plygon-mcp-0-2-4.html"><span>Next version</span>0.2.3 and 0.2.4</a>
     </div>
@@ -88,6 +101,6 @@
   </div>
 </footer>
 
-<script src="../js/site.js?v=15"></script>
+<script src="../js/site.js?v=16"></script>
 </body>
 </html>
