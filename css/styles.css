@@ -362,6 +362,8 @@ dl.facts dd { margin: 0; font-variant-numeric: tabular-nums; }
 }
 .card .button { display: flex; }
 .button:hover { background: var(--blue-hover); color: #fff; }
+.button-quiet { background: transparent; box-shadow: inset 0 0 0 1px var(--line-strong); }
+.button-quiet:hover { background: var(--bg-3); }
 .button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .button-row {
   display: flex;
