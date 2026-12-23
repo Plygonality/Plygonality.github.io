@@ -72,7 +72,7 @@ document.documentElement.classList.add("js");
         it.hidden = !ok; n += ok;
       });
       buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-tag") === tag)); });
-      if (count) count.textContent = n === items.length ? "" : n ? n + " of " + items.length + " " + noun : "Nothing matches. Clear the search or choose All.";
+      if (count) count.textContent = n ? n + " of " + items.length + " " + noun : "Nothing matches. Clear the search or choose All.";
     }
     function fromHash() { var h = location.hash.slice(1); if (buttons.some(function (b) { return b.getAttribute("data-tag") === h; })) { tag = h; apply(); } }
     buttons.forEach(function (b) { b.addEventListener("click", function () { tag = b.getAttribute("data-tag"); rearrange(items, apply); try { history.replaceState(null, "", tag ? "#" + tag : location.pathname + location.search); } catch (e) {} }); });

@@ -6,7 +6,7 @@ import math, html, json, os, re, datetime
 from content import *
 
 SITE = "https://plygonality.github.io/"
-V = "50"
+V = "51"
 EMAIL = os.environ.get("CONTACT_EMAIL", "").strip()
 MAIL_ROW = f'<li><a href="{{{{EMAIL_LINK}}}}"><b>Email</b><span>{EMAIL}</span></a></li>' if EMAIL else ""
 NAV = [("work.html", "Work"), ("tools.html", "Tools"), ("astronomy.html", "Astronomy"), ("blog.html", "Blog"), ("about.html", "About"), ("contact.html", "Contact")]
@@ -14,7 +14,7 @@ SIZES = json.load(open("_src/sizes.json"))
 esc = html.escape
 PAGES = []
 
-LABELS = {"What the status means": "Status", "Working knowledge": "Software", "Epektasis Cosmica": "Setting", "What I do": "Profile", "Skills by project": "Skills", "Experience": "2021 to 2025", "Education": "2021 to 2028", "Links between the projects": "Connections", "How certain the results are": "Certainty", "Research records": "Records", "Gaia and TESS companions compared": "Comparison", "Software and data": "Sources", "Inside the scene file": "Scene file", "Real and fictional parts": "Accuracy", "How it works": "Method", "Limits": "Known issues", "Get started": "Install", "More posts": "Related"}
+LABELS = {"Working knowledge": "Software", "Epektasis Cosmica": "Setting", "What I do": "Profile", "Skills by project": "Skills", "Experience": "2021 to 2025", "Education": "2021 to 2028", "Links between the projects": "Connections", "How certain the results are": "Certainty", "Research records": "Records", "Gaia and TESS companions compared": "Comparison", "Software and data": "Sources", "Inside the scene file": "Scene file", "Real and fictional parts": "Accuracy", "How it works": "Method", "Limits": "Known issues", "Get started": "Install", "More posts": "Related"}
 LABELS.update({p["sci_h"]: "Calculator" for p in PROJECTS}); LABELS.update({t["demo_h"]: "Demo" for t in TOOLS}); LABELS.update({k: "Output" for k in ("In use", "In Blender", "The test field", "Output of the demo")})
 def number(body):
     """Numbers the sections of a page (01 / Label) and the images in it (1/12). Headings inside articles are left alone."""
@@ -197,6 +197,9 @@ person = {"@context": "https://schema.org", "@type": "Person", "name": "Emil Ram
 P = {p["slug"]: p for p in PROJECTS}
 def webcol(title, items): return f"<div><h3>{title}</h3><ul>" + "".join(f'<li><button type="button" data-n="{a}" data-href="{{{{{h}}}}}" aria-pressed="false">{b}</button></li>' for a, b, h in items) + "</ul></div>"
 pen = P["penrose-array"]
+# Renders and tools are counted from the content, so these numbers follow new work
+RENDERS = sum(1 + sum(not x[1].startswith("Detail") and "/img-" not in x[0] for x in p["images"]) for p in PROJECTS) + len(PIECES)
+STATS = [(RENDERS, "renders", "Blender"), (len(TOOLS), "open-source tools", "Python"), ("1,463", "stars searched for transits", "Gaia and TESS")]
 # The opening of the live site, markup unchanged. Its styles are under "Home: opening" in site.css
 HERO = '''<div class="hero">
   <div class="wrap">
@@ -217,7 +220,8 @@ HERO = '''<div class="hero">
 </div>'''
 body = f'''{HERO}
 <section class="sec about" id="about"><div class="wrap"><p class="tag">About</p><h2 class="visually-hidden">About</h2><div class="about-in"><div><p class="say">I make procedural space environments in Blender and write tools for 3D software. I also search public telescope data for eclipses and fading sources.</p>
-<p class="measure soft">I'm Emil Ramon van Dam, also known as Plygon. I study Game Graphics Production at Howest DAE in Kortrijk, and I'm open to internships, junior roles and freelance work.</p><div class="btns"><a class="mono" href="{{{{about.html}}}}">Experience and skills</a></div></div></div></div></section>
+<p class="measure soft">I'm Emil Ramon van Dam, also known as Plygon. I study Game Graphics Production at Howest DAE in Kortrijk, and I'm open to internships, junior roles and freelance work.</p><div class="btns"><a class="mono" href="{{{{about.html}}}}">Experience and skills</a></div></div></div>
+<ul class="stats">{"".join(f'<li><p class="tag"><span>{i:02d}</span><span>{c}</span></p><strong>{a}</strong><span>{b}</span></li>' for i, (a, b, c) in enumerate(STATS, 1))}</ul></div></section>
 <section class="sec" id="projects-top"><div class="wrap">{tag("Projects")}<h2>Space scenes and spacecraft</h2><div data-filter="projects" data-noun="projects" hidden><div class="chips" role="group" aria-label="Filter projects">{chips(FILTERS[:4], PROJECTS)}</div><p class="visually-hidden" data-count aria-live="polite"></p></div><div class="works" id="projects">{"".join(workcard(p, i == 0) for i, p in enumerate(PROJECTS))}</div></div></section>
 <section class="sec"><div class="wrap">{tag("Gallery")}<h2>Other work</h2><div class="btns"><a class="btn" href="{{{{work.html}}}}#gallery">Open full gallery</a><a class="mono out" href="{PROFILES[0][1]}">ArtStation</a></div><div class="gal trio">{"".join(tile(*x, wide=i == 3) for i, x in enumerate(PIECES))}</div></div></section>
 <section class="sec"><div class="wrap">{head("Open-source tools", "Written in Python, for 3D software and telescope data. Each tool has its own page with a demo.", label="Tools")}{toolsets}</div></section>
@@ -254,8 +258,7 @@ for i, p in enumerate(PROJECTS):
     page(f"projects/{p['slug']}.html", f"{p['title']} | Emil van Dam", p["line"] + " By Emil van Dam.", body, "black", ("labs-art",), "work.html", og=p["cover"].replace(".jpg", "-1600.jpg"), kind="article")
 
 # ---------- tools ----------
-body = f'''<section class="g-graphite sec"><div class="wrap">{head("Open-source tools", "Python tools for 3D software and telescope data. Each tool has its own page with a demo, an explanation and its limits.", "h1", "<b>Plygon</b> <i>/</i> Tools")}{toolsets}</div></section>
-<section class="g-slate sec"><div class="wrap">{head("What the status means", "Taken from each repository, checked on 22 December 2026.")}<ul class="key"><li>{mark(3, "Released")}<span>Has a tagged version you can install.</span></li><li>{mark(2, "Usable, partly untested")}<span>Works and is documented. The page says what has not been tested yet.</span></li><li>{mark(1, "Experimental")}<span>Runs, but depends on undocumented or fragile parts.</span></li></ul></div></section>
+body = f'''<section class="g-graphite sec"><div class="wrap">{head("Open-source tools", "Python tools for 3D software and telescope data. Each tool has its own page with a demo, an explanation and its limits.", "h1", "<b>Plygon</b> <i>/</i> Tools")}{toolsets}<ul class="marks" aria-label="Status symbols"><li>{mark(3, "Released")}</li><li>{mark(2, "Usable, partly untested")}</li><li>{mark(1, "Experimental")}</li></ul></div></section>
 <section class="g-slate sec same"><div class="wrap">{head("Working knowledge", "Software and methods I use, by area.")}<div class="split even">{facts(SKILLS[0])}{facts(SKILLS[1])}</div></div></section>'''
 page("tools.html", "Tools | Emil van Dam", "Open-source Python tools for 3D software and telescope data, by Emil van Dam.", body, "graphite")
 for i, t in enumerate(TOOLS):
