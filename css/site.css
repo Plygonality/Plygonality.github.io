@@ -400,10 +400,8 @@ dialog { color: #fff; background: #000; border: 0; padding: .8rem; width: 100vw;
 @media (prefers-reduced-motion: reduce) { .hero .arrow { transition: none; } .hero a:hover .arrow { transform: none; } }
 .links a { color: var(--fg); text-decoration: none; } .links .out { display: inline-flex; } .foot .links a { color: var(--fg2); }
 
-/* Home: about and numbers */
+/* Home: about */
 .about-in { margin-top: 2rem; } .say { max-width: 24em; } .say { font: 600 clamp(1.7rem, 3.5vw, 3.1rem)/1.14 var(--head); letter-spacing: -.035em; text-wrap: pretty; margin-bottom: 1.6rem; } .say span { transition: opacity .2s linear; }
-.stats { display: grid; margin: clamp(2.5rem, 5vw, 4.5rem) 0 0; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: var(--r2); } .stats li { padding: 1.2rem 1.4rem 1.4rem; border-top: 1px solid var(--line); } .stats li:first-child { border-top: 0; } .stats .tag { display: flex; justify-content: space-between; } .stats strong { display: block; margin: clamp(1.4rem, 4vw, 3.5rem) 0 .5rem; font: 700 clamp(3.2rem, 6.4vw, 6rem)/.95 var(--head); letter-spacing: -.055em; font-variant-numeric: tabular-nums; } .stats li > span { color: var(--fg2); }
-@media (min-width: 52rem) { .stats { grid-template-columns: repeat(3, 1fr); } .stats li { border-top: 0; } .stats li + li { border-left: 1px solid var(--line); } }
 
 /* Tool index: open a line for the details, or go straight to the repository */
 .item { position: relative; border-top: 1px solid var(--line); } .item:last-child { border-bottom: 1px solid var(--line); } .item .go { position: absolute; right: 0; top: 1rem; } .toolsets ul { margin-top: 1rem; }
