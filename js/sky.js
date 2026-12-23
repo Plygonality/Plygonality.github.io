@@ -173,7 +173,7 @@
   function stored() {
     return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = HERE + "sky-local.js"; s.onload = ok; s.onerror = no; document.head.appendChild(s); }).then(function () {
       begin(LocalSky(stage, { base: HERE, objects: OBJECTS, ra: current.ra, dec: current.dec, fov: first() }));
-      el("p", "sky-note", stage.parentNode, "Stored images: only the five objects are sharp here. Zooming in anywhere needs the live telescope map, which this page can't reach.");
+      el("p", "sky-note", stage.parentNode, "Stored images: only the listed objects are sharp here. Zooming in anywhere needs the live telescope map, which this page can't reach.");
     });
   }
   function fromMap() { return !!document.querySelector(".sky-map"); }
