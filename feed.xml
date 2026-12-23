@@ -4,8 +4,9 @@
 <link href="https://plygonality.github.io/"/>
 <link rel="self" href="https://plygonality.github.io/feed.xml"/>
 <id>https://plygonality.github.io/</id>
-<updated>2026-12-19T12:00:00Z</updated>
+<updated>2026-12-23T12:00:00Z</updated>
 <author><name>Emil van Dam</name></author>
+<entry><title>ASTRON 0.2.0: Transient Hunter</title><link href="https://plygonality.github.io/blog/transient-hunter.html"/><id>https://plygonality.github.io/blog/transient-hunter.html</id><updated>2026-12-23T12:00:00Z</updated><summary>An optional part of ASTRON that watches Roman&#x27;s public catalogues for sources that appear, vanish or change.</summary></entry>
 <entry><title>TIC 259784884, an eclipsing binary in Indus</title><link href="https://plygonality.github.io/blog/tic-259784884.html"/><id>https://plygonality.github.io/blog/tic-259784884.html</id><updated>2026-12-19T12:00:00Z</updated><summary>Eclipses in TESS data for a star that Gaia already listed as a binary, on an eccentric 28.6-day orbit.</summary></entry>
 <entry><title>Brown dwarf candidates from Gaia DR4 and TESS</title><link href="https://plygonality.github.io/blog/gaia-tess-brown-dwarfs.html"/><id>https://plygonality.github.io/blog/gaia-tess-brown-dwarfs.html</id><updated>2026-12-16T12:00:00Z</updated><summary>A transit search in TESS data for stars with a Gaia orbit, with new signals that are not confirmed yet.</summary></entry>
 <entry><title>AT 2026anlz, a transient in the Roman commissioning data</title><link href="https://plygonality.github.io/blog/at-2026anlz.html"/><id>https://plygonality.github.io/blog/at-2026anlz.html</id><updated>2026-12-15T12:00:00Z</updated><summary>A fading point source in the COSMOS field, in Roman&#x27;s first public images.</summary></entry>

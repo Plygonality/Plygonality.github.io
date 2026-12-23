@@ -305,7 +305,7 @@ page("blog.html", "Blog | Emil van Dam", "Release notes and write-ups by Emil va
 for p in POSTS:
     tools = p["tags"] == "tools"
     toc = ("<p>On this page</p><ol>" + "".join(f'<li><a href="#{a}">{b}</a></li>' for a, b in p["toc"]) + "</ol>") if p["toc"] else ""
-    if tools: toc += '<p style="margin-top:1.5rem">Releases</p><ol>' + "".join(f'<li><a href="{q["slug"]}.html"{" aria-current=page" if q is p else ""}>{q["short"]}</a></li>' for q in POSTS if q["tags"] == "tools") + "</ol>"
+    if p.get("short"): toc += '<p style="margin-top:1.5rem">Releases</p><ol>' + "".join(f'<li><a href="{q["slug"]}.html"{" aria-current=page" if q is p else ""}>{q["short"]}</a></li>' for q in POSTS if q.get("short")) + "</ol>"
     rel = [q for q in POSTS if q["slug"] in p["related"]]
     body = f'''<div class="g-{"graphite" if tools else "slate"}"><div class="wrap post-head"><div>{tag("<b>Blog</b> <i>/</i> " + p["tags"])}<h1>{p["title"]}</h1></div><p class="meta"><span>Emil van Dam</span><time datetime="{p["date"]}">{nice(p["date"])}</time><span>{p["mins"]} min read</span>{mark(*p["mark"]) if p.get("mark") else ""}</p></div></div>
 <div class="g-slate" style="padding-block:{"var(--s5)" if tools else "0"} var(--s6)"><div class="wrap post-grid"><nav class="toc" aria-label="Contents">{toc}</nav><article class="post">{p["body"]}</article></div></div>
