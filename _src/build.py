@@ -6,7 +6,7 @@ import math, html, json, os, re, datetime
 from content import *
 
 SITE = "https://plygonality.github.io/"
-V = "56"
+V = "57"
 EMAIL = os.environ.get("CONTACT_EMAIL", "").strip()
 MAIL_ROW = f'<li><a href="{{{{EMAIL_LINK}}}}"><b>Email</b><span>{EMAIL}</span></a></li>' if EMAIL else ""
 NAV = [("work.html", "Work"), ("tools.html", "Tools"), ("astronomy.html", "Astronomy"), ("blog.html", "Blog"), ("about.html", "About"), ("contact.html", "Contact")]
@@ -30,7 +30,7 @@ def number(body):
         nonlocal k
         k += 1; return m[0] + f'<span class="count" aria-hidden="true">{k}/{total}</span>'
     return re.sub(r'<button class="piece"[^>]*>', count, body) if total > 1 else body, n
-def CONTACT(n, mail, up): return f'''<section class="sec contact"><div class="wrap"><p class="tag no"><b>{n:02d}</b> <i>/</i> Contact</p><h2>Available for work</h2><p class="lede">I'm open to internships, junior roles and freelance work.</p><div class="btns"><a class="btn" href="{mail}">{"Send an email" if EMAIL else "Get in touch"}</a>{f'<a class="mono" href="{mail}">{EMAIL}</a>' if EMAIL else ""}</div></div></section>'''
+def CONTACT(n, mail, up): return f'''<section class="sec contact"><div class="wrap"><p class="tag no"><b>{n:02d}</b> <i>/</i> Contact</p><h2>Open to internships, junior roles and freelance work</h2><div class="btns"><a class="btn" href="{mail}">{"Send an email" if EMAIL else "Get in touch"}</a>{f'<a class="mono" href="{mail}">{EMAIL}</a>' if EMAIL else ""}</div></div></section>'''
 
 def page(path, title, desc, body, ground="black", scripts=(), section=None, og="art/projects/penrose-array/0006-1600.jpg", kind="website", ld=None, post=False, index=True):
     up = "/" if path == "404.html" else "../" * path.count("/")
