@@ -6,7 +6,7 @@ import math, html, json, os, re, datetime
 from content import *
 
 SITE = "https://plygonality.github.io/"
-V = "51"
+V = "54"
 EMAIL = os.environ.get("CONTACT_EMAIL", "").strip()
 MAIL_ROW = f'<li><a href="{{{{EMAIL_LINK}}}}"><b>Email</b><span>{EMAIL}</span></a></li>' if EMAIL else ""
 NAV = [("work.html", "Work"), ("tools.html", "Tools"), ("astronomy.html", "Astronomy"), ("blog.html", "Blog"), ("about.html", "About"), ("contact.html", "Contact")]
@@ -36,6 +36,9 @@ def page(path, title, desc, body, ground="black", scripts=(), section=None, og="
     up = "/" if path == "404.html" else "../" * path.count("/")
     mail = "mailto:" + EMAIL if EMAIL else up + "contact.html"
     body, n = number(body)
+    if path == "index.html": body = body.replace('class="sec about"', 'class="sec about plus"', 1)
+    elif post: body = body.replace('"><div class="wrap post-head">', ' plus"><div class="wrap post-head">', 1)
+    else: body = re.sub(r'<section class="(g-\w+ sec)"', r'<section class="\1 plus"', body, count=1)
     r = lambda s: s.replace("{{EMAIL_LINK}}", mail).replace("{{", up).replace("}}", "")
     cur = section or path
     nav = "".join(f'<a href="{up}{h}"{" aria-current=page" if h == cur else ""}>{t}</a>' for h, t in NAV)
@@ -282,7 +285,7 @@ def hammer(ra, dec):
 dots = objs = ""
 for i, o in enumerate([o for o in OBJECTS if o.get("sky")], 1):
     x, y = hammer(o["ra"], o["dec"]); link = f'href="{{{{{o["href"]}}}}}" data-sky="{o["sky"]}"'
-    dots += f'<a {link} aria-label="{o["name"]} in {o["con"]}"><circle class="hit" cx="{x:.1f}" cy="{y:.1f}" r="44"/><circle class="dot" cx="{x:.1f}" cy="{y:.1f}" r="17"/><text x="{x:.1f}" y="{y:.1f}" text-anchor="middle" dominant-baseline="central">{i}</text></a>'
+    dots += f'<a {link} aria-label="{o["name"]} in {o["con"]}"><circle class="hit" cx="{x:.1f}" cy="{y:.1f}" r="44"/><rect class="dot" x="{x-17:.1f}" y="{y-17:.1f}" width="34" height="34"/><text x="{x:.1f}" y="{y:.1f}" text-anchor="middle" dominant-baseline="central">{i}</text></a>'
     objs += f'<li><a class="sky-item" {link}><span class="num">{i}</span><span><strong>{o["name"]}</strong><br>{o["what"]}, in {o["con"]}</span></a><a class="sky-post" href="{{{{{o["href"]}}}}}" aria-label="Post about {o["name"]}">Post</a></li>'
 recs = "".join(f'<article class="rec" id="{r["id"]}"><div class="rec-top"><h3 style="font-size:clamp(1.6rem,3vw,2.6rem)">{r["title"]}</h3><span class="soft">Published <time datetime="{r["date"]}">{nice(r["date"])}</time></span></div><div class="split"><div>{facts(r["facts"])}<div class="btns">{r["links"]}</div></div><div>{r["fig"]}{claims(r["claims"])}</div></div></article>' for r in RECORDS)
 cands = "".join(f'<tr><th scope="row" data-v="{i}">{n}</th><td data-v="{p or ""}">{ps}</td><td data-v="{m or ""}">{ms}</td><td data-v="{v}">{mark(v, s)}</td><td>{note}</td></tr>' for i, (n, p, ps, m, ms, v, s, note) in enumerate(CANDS))
