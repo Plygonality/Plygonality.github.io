@@ -6,7 +6,7 @@ import math, html, json, os, re, datetime
 from content import *
 
 SITE = "https://plygonality.github.io/"
-V = "55"
+V = "56"
 EMAIL = os.environ.get("CONTACT_EMAIL", "").strip()
 MAIL_ROW = f'<li><a href="{{{{EMAIL_LINK}}}}"><b>Email</b><span>{EMAIL}</span></a></li>' if EMAIL else ""
 NAV = [("work.html", "Work"), ("tools.html", "Tools"), ("astronomy.html", "Astronomy"), ("blog.html", "Blog"), ("about.html", "About"), ("contact.html", "Contact")]
@@ -14,8 +14,8 @@ SIZES = json.load(open("_src/sizes.json"))
 esc = html.escape
 PAGES = []
 
-LABELS = {"Software and methods": "Skills", "Epektasis Cosmica": "Setting", "What I do": "Profile", "Skills by project": "Skills", "Experience": "2021 to 2025", "Education": "2021 to 2028", "Links between the projects": "Connections", "How certain the results are": "Certainty", "Research records": "Records", "Gaia and TESS companions compared": "Comparison", "Software and data": "Sources", "Inside the scene file": "Scene file", "Real and fictional parts": "Accuracy", "How it works": "Method", "Limits": "Known issues", "Get started": "Install", "More posts": "Related"}
-LABELS.update({p["sci_h"]: "Calculator" for p in PROJECTS}); LABELS.update({t["demo_h"]: "Demo" for t in TOOLS}); LABELS.update({k: "Output" for k in ("In use", "In Blender", "The test field", "Output of the demo")})
+LABELS = {"Software and methods": "Skills", "Epektasis Cosmica": "Setting", "What I do": "Profile", "Skills by project": "Skills", "Experience": "2021 to 2025", "Education": "2021 to 2028", "Links between the projects": "Connections", "Certainty symbols": "Key", "Results in detail": "Records", "Gaia and TESS companions compared": "Comparison", "Software and data": "Sources", "Landscape and material nodes": "Scene file", "Real and fictional parts": "Accuracy", **{t["how_h"]: "Method" for t in TOOLS}, "Limits": "Known issues", "Installation": "Setup", "More posts": "Related"}
+LABELS.update({p["sci_h"]: "Calculator" for p in PROJECTS}); LABELS.update({t["demo_h"]: "Demo" for t in TOOLS}); LABELS.update({k: "Output" for k in ("Example and releases", "In Blender", "The test field", "Output of the demo")})
 def number(body):
     """Numbers the sections of a page (01 / Label) and the images in it (1/12). Headings inside articles are left alone."""
     n = 0; parts = re.split(r'(<article class="post">.*?</article>)', body, flags=re.S)
@@ -30,7 +30,7 @@ def number(body):
         nonlocal k
         k += 1; return m[0] + f'<span class="count" aria-hidden="true">{k}/{total}</span>'
     return re.sub(r'<button class="piece"[^>]*>', count, body) if total > 1 else body, n
-def CONTACT(n, mail, up): return f'''<section class="sec contact"><div class="wrap"><p class="tag no"><b>{n:02d}</b> <i>/</i> Contact</p><h2>Open to internships, junior roles and freelance work</h2><div class="btns"><a class="btn" href="{mail}">{"Send an email" if EMAIL else "Get in touch"}</a>{f'<a class="mono" href="{mail}">{EMAIL}</a>' if EMAIL else ""}</div></div></section>'''
+def CONTACT(n, mail, up): return f'''<section class="sec contact"><div class="wrap"><p class="tag no"><b>{n:02d}</b> <i>/</i> Contact</p><h2>Available for work</h2><p class="lede">I'm open to internships, junior roles and freelance work.</p><div class="btns"><a class="btn" href="{mail}">{"Send an email" if EMAIL else "Get in touch"}</a>{f'<a class="mono" href="{mail}">{EMAIL}</a>' if EMAIL else ""}</div></div></section>'''
 
 def page(path, title, desc, body, ground="black", scripts=(), section=None, og="art/projects/penrose-array/0006-1600.jpg", kind="website", ld=None, post=False, index=True):
     up = "/" if path == "404.html" else "../" * path.count("/")
@@ -234,8 +234,8 @@ body = f'''{HERO}
 <article class="find"><h3><a href="{{{{blog/gaia-tess-brown-dwarfs.html}}}}">Companions near the brown dwarf limit</a></h3>{mass_svg()}<p>Stars with a Gaia DR4 orbit where TESS shows a dip in brightness at the predicted time. They are on no TESS candidate list. I put the chance of a false alarm at 10 to 15 percent for each.</p>{mark(1, "Candidates")}</article>
 <article class="find"><h3><a href="{{{{blog/at-2026anlz.html}}}}">AT 2026anlz, a fading source</a></h3>{fade_svg()}<p>A point source that became fainter and redder in Roman's commissioning images. Quinten Tomaro reported it first, and I reported it independently on the same day.</p>{mark(4, "Independently reported, type unknown")}</article>
 </div><div class="btns"><a class="btn" href="{{{{astronomy.html}}}}">Sky map and records</a></div></div></section>
-<section class="sec"><div class="wrap">{tag("Blog")}<h2>Latest writing</h2><ul class="lines">{"".join(postline(p) for p in POSTS[:5])}</ul><div class="btns"><a class="mono" href="{{{{blog.html}}}}">All posts</a></div></div></section>{LIGHTBOX}'''
-page("index.html", "Emil van Dam: procedural 3D art, tools and astronomy", "Emil van Dam (Plygon) builds procedural space environments in Blender, writes open-source tools for 3D software, and studies stars in public telescope data.", body, "black", ld=person, kind="profile")
+<section class="sec"><div class="wrap">{tag("Blog")}<h2>Recent posts</h2><ul class="lines">{"".join(postline(p) for p in POSTS[:5])}</ul><div class="btns"><a class="mono" href="{{{{blog.html}}}}">All posts</a></div></div></section>{LIGHTBOX}'''
+page("index.html", "Emil van Dam, 3D environment artist", "Emil van Dam (Plygon) builds procedural space environments in Blender, writes open-source tools for 3D software, and studies stars in public telescope data.", body, "black", ld=person, kind="profile")
 
 # ---------- work ----------
 
@@ -269,10 +269,10 @@ for i, t in enumerate(TOOLS):
     lim = "".join(f'<li><p style="padding:1rem 0;margin:0" class="measure">{x}</p></li>' for x in t["limits"])
     body = f'''<section class="g-graphite sec"><div class="wrap split"><div>{tag("<b>Tools</b> <i>/</i> " + ("3D software" if i < 3 else "Astronomy"))}<h1 class="long">{t["name"]}</h1><p style="margin-top:1.5rem">{mark(*t["mark"])}</p></div><div><p class="lede">{t["intro"]}</p>{facts(t["facts"])}<div class="btns"><a class="btn" href="{t["repo"]}">Repository</a>{t.get("btn", "")}</div></div></div></section>
 <section class="g-graphite sec same"><div class="wrap">{head(t["demo_h"], t["demo_p"])}{t["lab"]}</div></section>
-<section class="g-slate sec"><div class="wrap split"><h2>How it works</h2><div class="post">{t["how"]}</div></div></section>
+<section class="g-slate sec"><div class="wrap split"><h2>{t["how_h"]}</h2><div class="post">{t["how"]}</div></div></section>
 {t.get("media", "")}
 <section class="g-slate sec same"><div class="wrap split"><h2>Limits</h2><div><ul class="rows">{lim}</ul></div></div></section>
-<section class="g-slate sec same"><div class="wrap split"><h2>Get started</h2><div><pre tabindex="0"><code>{esc(t["install"])}</code></pre><p class="small soft" style="margin-top:1rem">{t["install_note"]}</p></div></div></section>
+<section class="g-slate sec same"><div class="wrap split"><h2>Installation</h2><div><pre tabindex="0"><code>{esc(t["install"])}</code></pre><p class="small soft" style="margin-top:1rem">{t["install_note"]}</p></div></div></section>
 <nav class="pager g-graphite" aria-label="Tools"><a href="{prev["slug"]}.html"><span>Previous tool</span>{prev["name"]}</a><a href="{nxt["slug"]}.html"><span>Next tool</span>{nxt["name"]}</a></nav>'''
     ld = {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": t["name"], "description": t["line"], "codeRepository": t["repo"], "programmingLanguage": "Python", "license": "https://opensource.org/license/mit", "author": {"@type": "Person", "name": "Emil Ramon van Dam"}}
     page(f"tools/{t['slug']}.html", f"{t['name']} | Emil van Dam", t["line"], body, "graphite", ("data/tools", "labs-tools"), "tools.html", kind="article", ld=ld)
@@ -290,15 +290,15 @@ for i, o in enumerate([o for o in OBJECTS if o.get("sky")], 1):
 recs = "".join(f'<article class="rec" id="{r["id"]}"><div class="rec-top"><h3 style="font-size:clamp(1.6rem,3vw,2.6rem)">{r["title"]}</h3><span class="soft">Published <time datetime="{r["date"]}">{nice(r["date"])}</time></span></div><div class="split"><div>{facts(r["facts"])}<div class="btns">{r["links"]}</div></div><div>{r["fig"]}{claims(r["claims"])}</div></div></article>' for r in RECORDS)
 cands = "".join(f'<tr><th scope="row" data-v="{i}">{n}</th><td data-v="{p or ""}">{ps}</td><td data-v="{m or ""}">{ms}</td><td data-v="{v}">{mark(v, s)}</td><td>{note}</td></tr>' for i, (n, p, ps, m, ms, v, s, note) in enumerate(CANDS))
 links = "".join(f'<li><a class="row" style="grid-template-columns:minmax(0,1fr)" href="{u}"><h3>{a}</h3><p class="soft">{b}</p></a></li>' for a, b, u in ASTRO_LINKS)
-body = f'''<section class="g-slate sec"><div class="wrap">{head("Public archive work", "I search public telescope data for things that change, such as eclipses and fading sources. None of my results is a confirmed discovery.", "h1", "<b>Plygon</b> <i>/</i> Astronomy")}
+body = f'''<section class="g-slate sec"><div class="wrap">{head("Searching public telescope data", "I look for things that change, such as eclipses and fading sources. None of my results is a confirmed discovery.", "h1", "<b>Plygon</b> <i>/</i> Astronomy")}
 <figure class="sky-map"><div class="sky-globe"><img src="{{{{art/sky/gaia-sky.webp}}}}" alt="Map of the whole sky from the Gaia space telescope, with the Milky Way running across it" width="2000" height="1000"><svg viewBox="0 0 1000 500" role="group" aria-label="Objects on the map">{dots}</svg></div><ol class="sky-list">{objs}</ol></figure>
 <div class="btns"><button class="btn" type="button" data-sky="at-2026anlz" data-level="180" data-tel="Ground" disabled>Explore the whole sky</button></div>
 <p class="small soft measure" style="margin-top:1.4rem">Tap an object to fly there, or explore the whole sky and zoom in anywhere. Map: ESA/Gaia/DPAC, Gaia DR3. The viewer uses DSS2, DESI Legacy Surveys, DECaPS, 2MASS, Euclid and COSMOS-Web (Webb and Hubble), with Aladin Lite, from the CDS in Strasbourg.</p></div></section>
-<section class="g-slate sec same"><div class="wrap">{head("How certain the results are", "A fuller mark means a firmer claim. The marks are the same on every page.")}<ul class="key"><li>{mark(0, "Hypothesis")}<span>An explanation that would fit. Not tested.</span></li><li>{mark(1, "Candidate")}<span>A signal that passed my checks and could still be a false alarm.</span></li><li>{mark(2, "Derived")}<span>Calculated from measurements through a model or an assumption.</span></li><li>{mark(3, "Measured")}<span>Read directly from the data.</span></li><li>{mark(4, "Independent")}<span>Someone else found or measured the same thing separately.</span></li></ul></div></section>
-<section class="g-slate sec same" id="records"><div class="wrap">{head("Research records", "The question, data, method and result of each project.")}{recs}</div></section>
+<section class="g-slate sec same"><div class="wrap">{head("Certainty symbols", "A fuller mark means a firmer claim. The marks are the same on every page.")}<ul class="key"><li>{mark(0, "Hypothesis")}<span>An explanation that would fit. Not tested.</span></li><li>{mark(1, "Candidate")}<span>A signal that passed my checks and could still be a false alarm.</span></li><li>{mark(2, "Derived")}<span>Calculated from measurements through a model or an assumption.</span></li><li>{mark(3, "Measured")}<span>Read directly from the data.</span></li><li>{mark(4, "Independent")}<span>Someone else found or measured the same thing separately.</span></li></ul></div></section>
+<section class="g-slate sec same" id="records"><div class="wrap">{head("Results in detail", "The question, data, method and result of each project.")}{recs}</div></section>
 <section class="g-slate sec same" id="candidates"><div class="wrap">{head("Gaia and TESS companions compared", "The masses are approximate and come from Gaia DR4 orbits. Select a column heading to sort.")}<div class="scroll"><table data-sort><thead><tr><th scope="col">Object</th><th scope="col">Period</th><th scope="col">Mass</th><th scope="col">Status</th><th scope="col">Note</th></tr></thead><tbody>{cands}</tbody></table></div></div></section>
 <section class="g-slate sec same"><div class="wrap split"><h2>Software and data</h2><div><p class="measure">I design and direct the astronomy projects, with AI assistance for the code and the data analysis. The dataset, the software and the write-ups are public, so you can check them.</p><ul class="rows" style="margin-top:1.5rem">{links}</ul></div></div></section>'''
-page("astronomy.html", "Astronomy | Emil van Dam", "Research records by Emil van Dam from public telescope data: the eclipses of TIC 259784884, a brown dwarf search with Gaia and TESS, and the transient AT 2026anlz.", body, "slate", ("sky",), og="phase_plot_mono.png")
+page("astronomy.html", "Astronomy | Emil van Dam", "Results by Emil van Dam from public telescope data: the eclipses of TIC 259784884, a brown dwarf search with Gaia and TESS, and the transient AT 2026anlz.", body, "slate", ("sky",), og="phase_plot_mono.png")
 
 # ---------- blog ----------
 body = f'''<section class="g-slate sec"><div class="wrap">{head("Release notes and write-ups", "What changed in my tools, and what I found in telescope data.", "h1", "<b>Plygon</b> <i>/</i> Blog")}
@@ -327,7 +327,7 @@ body = f'''<section class="g-black sec"><div class="wrap split" style="align-ite
 <div class="web" data-edges="{esc(json.dumps(EDGES))}"><svg aria-hidden="true" preserveAspectRatio="none"></svg>{webcol("Renders", WEB[0])}{webcol("Tools", WEB[1])}{webcol("Research", WEB[2])}</div>
 <div class="web-say" aria-live="polite"><p class="lede measure">Several projects share a subject or a data source. I rendered the Roman Space Telescope, for example, and some of my tools read its images.</p></div></div></section>'''
 page("about.html", "About | Emil van Dam", "Emil Ramon van Dam: 3D environment artist focused on procedural content generation, Game Graphics Production student at Howest DAE, and amateur astronomer.", body, "black", ("home",), og="pfp.jpg", kind="profile", ld=person)
-body = f'''<section class="g-black sec"><div class="wrap">{tag("<b>Plygon</b> <i>/</i> Contact")}<h1>Get in touch</h1><p class="lede" style="margin:1.5rem 0 3rem">I'm open to internships, junior roles and freelance work, and to corrections on the astronomy.</p><ul class="big-links">{MAIL_ROW}{"".join(f'<li><a href="{u}"><b>{t}</b><span>{n}</span></a></li>' for t, u, n in PROFILES)}</ul></div></section>'''
+body = f'''<section class="g-black sec"><div class="wrap">{tag("<b>Plygon</b> <i>/</i> Contact")}<h1>Contact and profiles</h1><p class="lede" style="margin:1.5rem 0 3rem">I'm open to internships, junior roles and freelance work, and to corrections on the astronomy.</p><ul class="big-links">{MAIL_ROW}{"".join(f'<li><a href="{u}"><b>{t}</b><span>{n}</span></a></li>' for t, u, n in PROFILES)}</ul></div></section>'''
 page("contact.html", "Contact | Emil van Dam", "Email and profiles for Emil van Dam.", body, "black", og="pfp.jpg")
 body = '<section class="g-black sec"><div class="wrap"><h1>Page not found</h1><p class="lede" style="margin:1.5rem 0 2rem">The page may have moved, or the address may contain a typo.</p><div class="btns"><a class="btn" href="/index.html">Home</a><a class="btn" href="/work.html">Work</a><a class="btn" href="/blog.html">Blog</a></div></div></section>'
 page("404.html", "Page not found | Emil van Dam", "Page not found.", body, "black", index=False)

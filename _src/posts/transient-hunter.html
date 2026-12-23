@@ -1,7 +1,7 @@
 <p>ASTRON 0.2.0 has a new optional part, Transient Hunter. It watches the public source catalogues of the Roman Space Telescope and looks for anything that appeared, vanished or changed in brightness.</p>
       <p>When I <a href="at-2026anlz.html">reported AT 2026anlz</a>, someone else had been ten and a half minutes faster. Transient Hunter can check for new data every half hour, without me having to be there.</p>
 
-      <h2>What it does</h2>
+      <h2>Each run</h2>
       <p>On each run it downloads the new catalogues and lines them up with older ones of the same field and filter. Position and brightness are matched on the sources they share, so a small calibration difference between exposures doesn't look like a change in the sky.</p>
       <p>What's left is compared with the Transient Name Server (TNS), SIMBAD and Gaia DR3. The remaining candidates are ranked and put on a local page with their light curves. It can also send an alert to my phone, without coordinates in it.</p>
 
@@ -10,8 +10,8 @@
         <figcaption>A candidate on the dashboard. This one is synthetic: I gave it the same fade as AT 2026anlz to see if the search would find it.</figcaption>
       </figure>
 
-      <h2>It never submits</h2>
-      <p>For every candidate it writes a draft of a TNS report. A report is public and has a name on it, so a person has to look at the images, check TNS again and send it. One of the tests fails if code that contacts any other TNS address is added.</p>
+      <h2>Draft reports</h2>
+      <p>For every candidate it writes a draft of a TNS report, but doesn't send it. A report is public and has a name on it, so a person has to look at the images, check TNS again and send it. One of the tests fails if code that contacts any other TNS address is added.</p>
 
       <h2>Tests</h2>
       <p>So far I've only tested it on synthetic data. In a test field with about 2,500 sources it finds both planted transients, one that fades and one that appears. It ignores a moving object and a cosmic ray in a single exposure. On eight fields where nothing changes, it reports nothing.</p>
@@ -22,7 +22,7 @@
         <li>The depth limits are estimates.</li>
       </ul>
 
-      <h2>Try it</h2>
+      <h2>Installation</h2>
       <p>It's a separate install option with its own command, <code>hunter</code>. The rest of ASTRON works the same without it. From a copy of the repository:</p>
       <pre tabindex="0" style="margin-bottom:1.6rem"><code>python -m pip install -e ".[transient-hunter]"
 hunter init

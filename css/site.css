@@ -515,7 +515,7 @@ h2 { font-size: clamp(2.4rem, 6.2vw, 6rem); line-height: .95; letter-spacing: -.
 .sky-globe .dot { transform-box: fill-box; transform-origin: center; transition: scale .25s var(--ease); } .sky-globe a:hover .dot, .sky-globe a:focus-visible .dot { scale: 1.25; }
 @media (max-width: 44rem) { .sky-globe .dot { scale: 1.9; } .sky-globe a:hover .dot { scale: 2.1; } }
 /* The plus grid stops where text begins */
-.plus .say, .plus .measure, .plus .lede, .plus .item, .plus .sky-list, .plus h1, .contact h2, .plus .tag, .contact .tag, .plus .facts { background: var(--bg, #050505); } .plus h1, .contact h2, .plus .wrap > .tag, .contact .tag { width: fit-content; }
+.plus .say, .plus .measure, .plus .lede, .plus .item, .plus .sky-list, .plus h1, .contact h2, .plus .tag, .contact .tag, .plus .facts { background: var(--bg, #050505); } .plus h1, .contact h2, .plus .wrap > .tag, .contact .tag { width: fit-content; } .contact .lede { margin-top: 1.5rem; width: fit-content; background: var(--bg, #050505); }
 .stats strong { letter-spacing: -.045em; }
 /* Portraits are round. Buttons and fields get a barely visible corner, everything else stays square */
 :root { --soft: 4px; }
