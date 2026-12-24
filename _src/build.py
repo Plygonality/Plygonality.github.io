@@ -6,7 +6,7 @@ import math, html, json, os, re, datetime
 from content import *
 
 SITE = "https://plygonality.github.io/"
-V = "57"
+V = "58"
 EMAIL = os.environ.get("CONTACT_EMAIL", "").strip()
 MAIL_ROW = f'<li><a href="{{{{EMAIL_LINK}}}}"><b>Email</b><span>{EMAIL}</span></a></li>' if EMAIL else ""
 NAV = [("work.html", "Work"), ("tools.html", "Tools"), ("astronomy.html", "Astronomy"), ("blog.html", "Blog"), ("about.html", "About"), ("contact.html", "Contact")]
