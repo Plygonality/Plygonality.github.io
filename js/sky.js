@@ -6,7 +6,7 @@
   var openers = document.querySelectorAll("[data-sky]");
   if (!openers.length || !window.HTMLDialogElement) return;
 
-  var LIB = "https://cdn.jsdelivr.net/npm/aladin-lite@3.9.5/dist/aladin.js";
+  var LIB = HERE + "vendor/aladin-lite-3.9.5/aladin.js";
   var CDS = "https://alasky.cds.unistra.fr/";
   var LEGACY = CDS + "DESI-legacy-surveys/DR10/CDS_P_DESI-Legacy-Surveys_DR10_color";
   var PLANE = CDS + "DECaPS/DR2/CDS_P_DECaPS_DR2_color";
