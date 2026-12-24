@@ -1,5 +1,4 @@
 /* Shared behaviour: menu, filters, article tools, image viewer. No dependencies. */
-document.documentElement.classList.add("js");
 (function () {
   var $ = function (q, r) { return (r || document).querySelector(q); };
   var $$ = function (q, r) { return Array.prototype.slice.call((r || document).querySelectorAll(q)); };
@@ -140,7 +139,7 @@ document.documentElement.classList.add("js");
 
   /* Image viewer with deep zoom */
   var pieces = Array.prototype.slice.call(document.querySelectorAll(".piece"));
-  var dialog = document.getElementById("lightbox") || document.getElementById("view");
+  var dialog = document.getElementById("lightbox");
   if (!pieces.length || !dialog) return;
 
   var image = dialog.querySelector("img");
