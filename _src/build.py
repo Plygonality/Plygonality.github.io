@@ -199,7 +199,6 @@ def tile(src, cap, alt, label="", detail=None, wide=False):
 person = {"@context": "https://schema.org", "@type": "Person", "name": "Emil Ramon van Dam", "alternateName": ["Emil van Dam", "Plygon", "Plygonality"], "url": SITE, "image": SITE + "pfp.jpg", "jobTitle": "3D Environment Artist", "knowsAbout": ["3D environment art", "Procedural content generation", "Blender Geometry Nodes", "Houdini", "Unreal Engine 5", "Variable stars"], "sameAs": [u for _, u, _ in PROFILES]}
 P = {p["slug"]: p for p in PROJECTS}
 def webcol(title, items): return f"<div><h3>{title}</h3><ul>" + "".join(f'<li><button type="button" data-n="{a}" data-href="{{{{{h}}}}}" aria-pressed="false">{b}</button></li>' for a, b, h in items) + "</ul></div>"
-pen = P["penrose-array"]
 # Renders and tools are counted from the content, so these numbers follow new work
 RENDERS = sum(1 + sum(not x[1].startswith("Detail") and "/img-" not in x[0] for x in p["images"]) for p in PROJECTS) + len(PIECES)
 STATS = [(RENDERS, "renders", "Blender"), (len(TOOLS), "open-source tools", "Python"), ("1,463", "stars searched for transits", "Gaia and TESS")]
