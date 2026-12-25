@@ -16,7 +16,7 @@ esc = html.escape
 PAGES = []
 
 LABELS = {"Software and methods": "Skills", "Epektasis Cosmica": "Setting", "What I do": "Profile", "Skills by project": "Skills", "Experience": "2021 to 2025", "Education": "2021 to 2028", "Links between the projects": "Connections", "Certainty symbols": "Key", "Results in detail": "Records", "Gaia and TESS companions compared": "Comparison", "Software and data": "Sources", "Landscape and material nodes": "Scene file", "Real and fictional parts": "Accuracy", **{t["how_h"]: "Method" for t in TOOLS}, "Limits": "Known issues", "Installation": "Setup", "More posts": "Related"}
-LABELS.update({p["sci_h"]: "Calculator" for p in PROJECTS}); LABELS.update({t["demo_h"]: "Demo" for t in TOOLS}); LABELS.update({k: "Output" for k in ("Example and releases", "In Blender", "The test field", "Output of the demo")})
+LABELS.update({p["sci_h"]: "Calculator" for p in PROJECTS}); LABELS.update({p["story"][0]: "Epektasis Cosmica" for p in PROJECTS if "story" in p}); LABELS.update({t["demo_h"]: "Demo" for t in TOOLS}); LABELS.update({k: "Output" for k in ("Example and releases", "In Blender", "The test field", "Output of the demo")})
 def number(body):
     """Numbers the sections of a page (01 / Label) and the images in it (1/12). Headings inside articles are left alone."""
     n = 0; parts = re.split(r'(<article class="post">.*?</article>)', body, flags=re.S)
@@ -248,15 +248,19 @@ one = 'style="grid-template-columns:minmax(0,1fr)"'
 body = f'''<section class="g-black sec"><div class="wrap">{head("Space scenes and spacecraft", "Rendered in Blender. Penrose Array, the Kepler-62 swarm and Earth 2250 belong to Epektasis Cosmica, my own hard science fiction setting.", "h1", "<b>Plygon</b> <i>/</i> Work")}
 <div data-filter="projects" data-noun="projects" hidden><div class="chips" role="group" aria-label="Filter projects">{chips(FILTERS, PROJECTS)}</div><p class="soft" data-count aria-live="polite" style="margin-top:1rem"></p></div>
 <div class="works" id="projects" style="margin-top:2.5rem">{"".join(workcard(p, i == 0) for i, p in enumerate(PROJECTS))}</div></div></section>
-<section class="g-black sec same" id="epektasis-cosmica"><div class="wrap split"><h2>Epektasis Cosmica</h2><div><p class="lede">The structures are invented. The places they are built around are real or physically possible.</p><p class="measure">Each project page says which parts are real, and has a calculator for the physics.</p><ul class="rows" style="margin-top:2rem">{"".join(f'<li><a class="row" {one} href="{{{{projects/{s}.html}}}}"><h3>{P[s]["title"]}</h3><p class="soft">{P[s]["idea"]}</p></a></li>' for s in ("penrose-array", "kepler-62-swarm", "earth-2250"))}</ul></div></div></section>
+<section class="g-black sec same" id="epektasis-cosmica"><div class="wrap split"><h2>Epektasis Cosmica</h2><div><p class="lede">A setting about how a civilisation spreads from Earth to other stars, and what it turns into along the way.</p><p class="measure">It starts between 2085 and 2095, when about one billion small probes are launched from the Solar System. The name comes from epektasis, a term linked to Gregory of Nyssa for progress that never reaches an end point.</p><p class="measure">The structures are invented. The places they are built around are real or physically possible. Each project page says which parts are real, and has a calculator for the physics.</p><ul class="rows" style="margin-top:2rem">{"".join(f'<li><a class="row" {one} href="{{{{projects/{s}.html}}}}"><h3>{P[s]["title"]}</h3><p class="soft">{P[s]["idea"]}</p></a></li>' for s in ("penrose-array", "kepler-62-swarm", "earth-2250"))}</ul></div></div></section>
 <section class="g-black sec same" id="gallery"><div class="wrap">{head("All renders", "Open one, then use the arrow keys for the next.", label="Gallery")}<div class="gal all">{"".join(tile(*x) for x in GALLERY)}</div></div></section>{LIGHTBOX}'''
 page("work.html", "Work | Emil van Dam", "Space environments and spacecraft by Emil van Dam, built and rendered in Blender.", body, "black")
 
+def story(p):
+    """Where the project sits in Epektasis Cosmica. Only the projects from that setting have one."""
+    if "story" not in p: return ""
+    h, ps = p["story"]; return f'<section class="g-black sec same"><div class="wrap split"><h2>{h}</h2><div class="post">{"".join(f"<p>{x}</p>" for x in ps)}</div></div></section>'
 for i, p in enumerate(PROJECTS):
     prev, nxt = PROJECTS[i - 1], PROJECTS[(i + 1) % len(PROJECTS)]
-    body = f'''<section class="g-black"><div class="bleed cover">{piece(p["cover"], p["cover_cap"], p["cover_alt"], True, p.get("cover_detail"), False)}</div><div class="wrap" style="padding-block:2.5rem var(--s5)"><div class="split"><div>{tag("<b>Work</b> <i>/</i> " + ("Epektasis Cosmica" if "epektasis" in p["tags"] else "NASA mission"))}<h1>{p["title"]}</h1></div><div><p class="lede">{p["intro"]}</p>{facts(p["facts"])}</div></div></div></section>
+    body = f'''<section class="g-black"><div class="bleed cover">{piece(p["cover"], p["cover_cap"], p["cover_alt"], True, p.get("cover_detail"), False)}</div><div class="wrap" style="padding-block:2.5rem var(--s5)"><div class="split"><div>{tag("<b>Work</b> <i>/</i> " + ("Epektasis Cosmica" if "epektasis" in p["tags"] else "NASA mission"))}<h1{" class=\"long\"" if max(map(len, p["title"].split())) > 12 else ""}>{p["title"]}</h1></div><div><p class="lede">{p["intro"]}</p>{facts(p["facts"])}</div></div></div></section>
 <section class="g-black sec same"><div class="wrap"><h2 class="visually-hidden">Images</h2><div class="gal">{"".join(piece(*x) for x in p["images"])}</div></div></section>
-{p.get("extra", "")}
+{p.get("extra", "")}{story(p)}
 <section class="g-slate sec"><div class="wrap">{head(p["sci_h"], p["sci_p"])}{p["lab"]}</div></section>
 <section class="g-slate sec same"><div class="wrap split"><h2>Real and fictional parts</h2><div>{claims(p["claims"], "Element")}<div style="margin-top:2.5rem">{sources(p["sources"])}</div></div></div></section>
 <nav class="pager g-black" aria-label="Projects"><a href="{prev["slug"]}.html"><span>Previous project</span>{prev["title"]}</a><a href="{nxt["slug"]}.html"><span>Next project</span>{nxt["title"]}</a></nav>{LIGHTBOX}'''
