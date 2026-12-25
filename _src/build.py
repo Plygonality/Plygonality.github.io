@@ -3,6 +3,7 @@ Run from the repository root:  python _src/build.py
 Page text is in _src/content.py, article text in _src/posts/. The output is plain HTML that GitHub Pages serves as is.
 The contact address is read from the environment variable CONTACT_EMAIL. Without it the email links go to the contact page."""
 import math, html, json, os, re, datetime
+import search
 from content import *
 
 SITE = "https://plygonality.github.io/"
@@ -67,6 +68,7 @@ def page(path, title, desc, body, ground="black", scripts=(), section=None, og="
 <link rel="preload" href="{up}fonts/JetBrainsMono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{up}fonts/FunnelSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}css/site.css?v={V}">
+<link rel="stylesheet" href="{up}css/search.css?v={V}">
 <script>document.documentElement.classList.add("js")</script>
 {'<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>' if ld else ''}
 </head>
@@ -74,6 +76,7 @@ def page(path, title, desc, body, ground="black", scripts=(), section=None, og="
 <a class="skip" href="#main">Skip to content</a>
 <header class="top g-{ground}"><div class="wrap top-in">
 <a class="brand" href="{up}index.html"{' aria-current="page"' if path == 'index.html' else ''}><img src="{up}pfp-144.webp" alt="" width="36" height="36"><span>Emil van Dam</span></a>
+<button class="search-open" type="button" aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K Meta+K"><span>Search</span><kbd>/</kbd></button>
 <button class="burger" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav class="nav" id="nav" aria-label="Site">{nav}</nav></div><div class="progress" aria-hidden="true"></div></header>
 <main id="main">
@@ -81,7 +84,7 @@ def page(path, title, desc, body, ground="black", scripts=(), section=None, og="
 </main>
 {"" if path in ("contact.html", "404.html") else CONTACT(n + 1, mail, up)}
 <footer class="foot"><div class="wrap"><p class="tag">© 2026 Emil van Dam. All artwork rights reserved</p><ul class="links tag">{"".join(f'<li><a class="out" href="{u}">{t}</a></li>' for t, u, _ in PROFILES)}<li><a href="{up}feed.xml">Feed</a></li></ul><a class="circle up" href="#top" aria-label="Back to top"></a></div></footer>
-{"".join(f'<script src="{up}js/{s}.js?v={V}"></script>' + chr(10) for s in ("site",) + tuple(scripts))}</body>
+{"".join(f'<script src="{up}js/{s}.js?v={V}"></script>' + chr(10) for s in ("site", "search") + tuple(scripts))}</body>
 </html>
 '''
     out = re.sub(r"\n\s*\n+", "\n", out)
@@ -199,7 +202,6 @@ def tile(src, cap, alt, label="", detail=None, wide=False):
 person = {"@context": "https://schema.org", "@type": "Person", "name": "Emil Ramon van Dam", "alternateName": ["Emil van Dam", "Plygon", "Plygonality"], "url": SITE, "image": SITE + "pfp.jpg", "jobTitle": "3D Environment Artist", "knowsAbout": ["3D environment art", "Procedural content generation", "Blender Geometry Nodes", "Houdini", "Unreal Engine 5", "Variable stars"], "sameAs": [u for _, u, _ in PROFILES]}
 P = {p["slug"]: p for p in PROJECTS}
 def webcol(title, items): return f"<div><h3>{title}</h3><ul>" + "".join(f'<li><button type="button" data-n="{a}" data-href="{{{{{h}}}}}" aria-pressed="false">{b}</button></li>' for a, b, h in items) + "</ul></div>"
-pen = P["penrose-array"]
 # Renders and tools are counted from the content, so these numbers follow new work
 RENDERS = sum(1 + sum(not x[1].startswith("Detail") and "/img-" not in x[0] for x in p["images"]) for p in PROJECTS) + len(PIECES)
 STATS = [(RENDERS, "renders", "Blender"), (len(TOOLS), "open-source tools", "Python"), ("1,463", "stars searched for transits", "Gaia and TESS")]
@@ -301,7 +303,7 @@ body = f'''<section class="g-slate sec"><div class="wrap">{head("Searching publi
 <section class="g-slate sec same"><div class="wrap">{head("Certainty symbols", "A fuller mark means a firmer claim. The marks are the same on every page.")}<ul class="key"><li>{mark(0, "Hypothesis")}<span>An explanation that would fit. Not tested.</span></li><li>{mark(1, "Candidate")}<span>A signal that passed my checks and could still be a false alarm.</span></li><li>{mark(2, "Derived")}<span>Calculated from measurements through a model or an assumption.</span></li><li>{mark(3, "Measured")}<span>Read directly from the data.</span></li><li>{mark(4, "Independent")}<span>Someone else found or measured the same thing separately.</span></li></ul></div></section>
 <section class="g-slate sec same" id="records"><div class="wrap">{head("Results in detail", "The question, data, method and result of each project.")}{recs}</div></section>
 <section class="g-slate sec same" id="candidates"><div class="wrap">{head("Gaia and TESS companions compared", "The masses are approximate and come from Gaia DR4 orbits. Select a column heading to sort.")}<div class="scroll"><table data-sort><thead><tr><th scope="col">Object</th><th scope="col">Period</th><th scope="col">Mass</th><th scope="col">Status</th><th scope="col">Note</th></tr></thead><tbody>{cands}</tbody></table></div></div></section>
-<section class="g-slate sec same"><div class="wrap split"><h2>Software and data</h2><div><p class="measure">I design and direct the astronomy projects, with AI assistance for the code and the data analysis. The dataset, the software and the write-ups are public, so you can check them.</p><ul class="rows" style="margin-top:1.5rem">{links}</ul></div></div></section>'''
+<section class="g-slate sec same"><div class="wrap split"><h2>Software and data</h2><div><p class="measure">I design and direct the astronomy projects, with AI assistance for the data analysis. The dataset, the software and the write-ups are public, so you can check them.</p><ul class="rows" style="margin-top:1.5rem">{links}</ul></div></div></section>'''
 page("astronomy.html", "Astronomy | Emil van Dam", "Results by Emil van Dam from public telescope data: the eclipses of TIC 259784884, a brown dwarf search with Gaia and TESS, and the transient AT 2026anlz.", body, "slate", ("sky",), og="phase_plot_mono.png")
 
 # ---------- blog ----------
@@ -310,11 +312,11 @@ body = f'''<section class="g-slate sec"><div class="wrap">{head("Release notes a
 <ul class="rows" id="posts">{"".join(postrow(p) for p in POSTS)}</ul></div></section>'''
 page("blog.html", "Blog | Emil van Dam", "Release notes and write-ups by Emil van Dam: Plygon-mcp versions, and astronomy with TESS, Gaia and Roman data.", body, "slate")
 for p in POSTS:
-    tools = p["tags"] == "tools"
+    tools = "tools" in p["tags"].split()
     toc = ("<p>On this page</p><ol>" + "".join(f'<li><a href="#{a}">{b}</a></li>' for a, b in p["toc"]) + "</ol>") if p["toc"] else ""
     if p.get("short"): toc += '<p style="margin-top:1.5rem">Releases</p><ol>' + "".join(f'<li><a href="{q["slug"]}.html"{" aria-current=page" if q is p else ""}>{q["short"]}</a></li>' for q in POSTS if q.get("short")) + "</ol>"
     rel = [q for q in POSTS if q["slug"] in p["related"]]
-    body = f'''<div class="g-{"graphite" if tools else "slate"}"><div class="wrap post-head"><div>{tag("<b>Blog</b> <i>/</i> " + p["tags"])}<h1>{p["title"]}</h1></div><p class="meta"><span>Emil van Dam</span><time datetime="{p["date"]}">{nice(p["date"])}</time><span>{p["mins"]} min read</span>{mark(*p["mark"]) if p.get("mark") else ""}</p></div></div>
+    body = f'''<div class="g-{"graphite" if tools else "slate"}"><div class="wrap post-head"><div>{tag("<b>Blog</b> <i>/</i> " + p["tags"].replace(" ", ", "))}<h1>{p["title"]}</h1></div><p class="meta"><span>Emil van Dam</span><time datetime="{p["date"]}">{nice(p["date"])}</time><span>{p["mins"]} min read</span>{mark(*p["mark"]) if p.get("mark") else ""}</p></div></div>
 <div class="g-slate" style="padding-block:{"var(--s5)" if tools else "0"} var(--s6)"><div class="wrap post-grid"><nav class="toc" aria-label="Contents">{toc}</nav><article class="post">{p["body"]}</article></div></div>
 <section class="g-slate sec same"><div class="wrap"><h2>More posts</h2><ul class="rows">{"".join(postrow(q) for q in rel)}</ul></div></section>'''
     ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "datePublished": p["date"], "author": {"@type": "Person", "name": "Emil Ramon van Dam", "url": SITE}, "description": p["desc"], "url": f"{SITE}blog/{p['slug']}.html"}
@@ -342,4 +344,11 @@ entries = "".join(f'<entry><title>{esc(p["title"])}</title><link href="{SITE}blo
 open("feed.xml", "w", encoding="utf-8").write(f'<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">\n<title>Emil van Dam</title>\n<link href="{SITE}"/>\n<link rel="self" href="{SITE}feed.xml"/>\n<id>{SITE}</id>\n<updated>{last}T12:00:00Z</updated>\n<author><name>Emil van Dam</name></author>\n{entries}</feed>\n')
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}{'' if p == 'index.html' else p}</loc></url>\n" for p in PAGES) + "</urlset>\n")
 open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
+
+# ---------- search index ----------
+# Read from the pages written above, so new projects, tools and posts are included. Posts about a tool are "Post", research write-ups are "Article"
+INFO = {f"projects/{p['slug']}.html": ("Work", f"{p['tags']} {p['method']}") for p in PROJECTS}
+INFO.update({f"blog/{p['slug']}.html": ("Post" if "tools" in p["tags"].split() else "Article", p["tags"]) for p in POSTS})
+INFO.update({f"tools/{t['slug']}.html": ("Page", "tools") for t in TOOLS})
+search.write(PAGES, INFO)
 print(len(PAGES) + 1, "pages;", "contact address set" if EMAIL else "CONTACT_EMAIL not set, marker shown")

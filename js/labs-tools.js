@@ -86,7 +86,7 @@
 
   /* RomanRecover: matching and completeness on the committed demo tables */
   lab("match", function (r) {
-    var svg = $("svg", r), rad = $("[name=rad]", r), NS = "http://www.w3.org/2000/svg", g = $("[data-g]", r);
+    var rad = $("[name=rad]", r), NS = "http://www.w3.org/2000/svg", g = $("[data-g]", r);
     function s(t, a) { var n = document.createElementNS(NS, t); for (var k in a) n.setAttribute(k, a[k]); g.appendChild(n); return n; }
     function draw() {
       var R = +rad.value, pairs = [], ut = {}, ud = {}; g.textContent = "";

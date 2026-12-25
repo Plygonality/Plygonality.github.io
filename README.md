@@ -16,6 +16,8 @@ Fonts: Achtkant, Funnel Sans, Inter and JetBrains Mono, SIL Open Font License.
 
 `js/sky.js` is the viewer: Aladin Lite with live survey tiles from the CDS in Strasbourg. Every `[data-sky]` element opens it. Where those tiles can't be reached (no WebGL2, offline, or a preview that blocks other sites) it loads `js/sky-local.js`, which shows stored images from `art/sky/zoom/` with the same controls. Those images were rendered by the CDS hips2fits service from DSS2, DESI Legacy Surveys DR10, DECaPS DR2, 2MASS, COSMOS-Web DR1 (Webb, Hubble) and Euclid DR1. `art/sky/gaia-sky.webp` is the Gaia DR3 colour map in a Hammer projection.
 
+Aladin Lite 3.9.5 (LGPL-3.0-or-later) is served from `js/vendor/`, an unmodified copy of the npm package, so no third-party script runs on the site. To update it, add the new version's folder there and change `LIB` in `js/sky.js`.
+
 ## Design notes
 
 - **Colour.** Near-black, white and one mid grey. Only the renders and telescope images have colour. Two data series differ in brightness, line style or marker.

@@ -1,4 +1,4 @@
-/* Home page: the links between disciplines */
+/* About page: the links between disciplines */
 (function () {
   /* Connections */
   var web = document.querySelector(".web"); if (!web) return;
