@@ -1,39 +1,39 @@
-<p>The ASTRON public data toolbox takes radio data from a public archive and turns it into images, source lists and a report. The first real galaxy it measured was NGC 3351. It reported 1,300 Jy km/s of carbon monoxide emission and said that all checks had passed. After the fix, the same data gives 565.</p>
+<p>The ASTRON public data toolbox downloads data from public radio telescope archives, analyses it and writes a report. 0.1.0 is the first release. It focuses on LOFAR and Apertif, and it also has clients for ALMA, the VLA, MeerKAT, Hubble, JWST and others.</p>
+
+      <figure>
+        <img src="../art/blog/astron-public-data-toolbox/lofar-lotss-dr3.webp" alt="Greyscale radio image with dozens of point sources, a few double-lobed radio galaxies, and bright sources surrounded by spokes" width="1200" height="675" loading="lazy">
+        <figcaption>Part of a LOFAR image in Ursa Major, one of the fields I tested it on. The spokes around the brightest sources are calibration errors. Data: LoTSS DR3 (Shimwell et al. 2026).</figcaption>
+      </figure>
+
+      <h2>What it does</h2>
+      <p>There are six workflows, and each one starts with a single command. One goes from raw LOFAR data to a calibrated image with a source list. The others handle the LoTSS catalogue, spectral line cubes, polarisation, radio combined with optical and infrared, and sources that change over time. If a workflow stops halfway, it continues from the last finished step.</p>
+      <p>They can also run on simulated data, where the right answer is known, and compare the result with it. You don't need an account or a download for that. Eight notebooks go through the same steps in smaller pieces.</p>
+      <p>Where good programs already exist it uses those, such as WSClean for imaging and PyBDSF for finding sources. The rest is Python, with C++ for the slow parts.</p>
+      <p>The ASTRON in the name is the Dutch institute for radio astronomy, because LOFAR and Apertif get the most attention. The institute didn't make it. My other tool, <a href="../tools/astron.html">also called ASTRON</a>, is in the same repository.</p>
+
+      <h2>Results on real data</h2>
+      <p>In the LOFAR field above, half a degree wide, it found 384 sources. For the ones that stand on their own, the median brightness agrees with the survey's own catalogue to within 4 percent.</p>
+      <p>21 of the 384 aren't in that catalogue. 13 of those are parts of larger sources that it lists as one, which leaves 8. The same search on the inverted image, where there's nothing real to find, gives 6. So I don't count any of them as new.</p>
 
       <figure>
         <div class="cutouts">
           <div>
-            <p class="cutout-label">First run</p>
-            <div class="cutout"><img class="on" src="../art/blog/astron-public-data-toolbox/ngc-3351-first-run.png" alt="Round image with a bright elongated galaxy centre, inside a bright ring of noise along the edge" width="49" height="49"></div>
-            <p class="cutout-mag">1,300 ± 37 Jy km/s</p>
+            <p class="cutout-label">Brightness</p>
+            <div class="cutout"><img class="on" src="../art/blog/astron-public-data-toolbox/ngc-3351-brightness.png" alt="Round image with a bright elongated galaxy centre and two faint patches of gas on either side of it" width="49" height="49"></div>
           </div>
           <div>
-            <p class="cutout-label">Version 0.1.0</p>
-            <div class="cutout"><img class="on" src="../art/blog/astron-public-data-toolbox/ngc-3351-0-1-0.png" alt="The same image without the ring. The galaxy centre is unchanged, with two faint patches of gas on either side of it" width="49" height="49"></div>
-            <p class="cutout-mag">565 ± 22 Jy km/s</p>
+            <p class="cutout-label">Velocity</p>
+            <div class="cutout"><img class="on" src="../art/blog/astron-public-data-toolbox/ngc-3351-velocity.png" alt="The same area with the gas shaded by velocity. The galaxy centre is dark at the top and light at the bottom" width="49" height="49"></div>
           </div>
         </div>
-        <figcaption>Carbon monoxide in the centre of NGC 3351, twice from the same ALMA data and with the same brightness scale. The ring on the left is noise. Data: ALMA (ESO/NAOJ/NRAO), observation set uid://A001/X124a/X1cc.</figcaption>
+        <figcaption>Carbon monoxide in the centre of NGC 3351. On the right, darker gas moves away from us more slowly and lighter gas faster. The change from top to bottom in the middle is the galaxy's rotation. Towards the edge the image is noisier. Data: ALMA (ESO/NAOJ/NRAO), observation set uid://A001/X124a/X1cc.</figcaption>
       </figure>
 
-      <h2>The wrong flux</h2>
-      <p>ALMA is less sensitive towards the edge of its field. This image from the archive is corrected for that, which makes the noise at the edge stronger too, by up to 4.3 times. The toolbox assumed one noise level for the whole image, so it marked the edge as gas. That was 28 percent of all the data. It's 2.7 percent now.</p>
-      <p>Whatever is marked as gas gets left out when the background is measured. So the background came out too low, and that added flux at every velocity. 828 of the 1,300 Jy km/s came from velocities outside the galaxy.</p>
-      <p>The galaxy's own velocity was fine in that first run: 778 km/s, and the published value is 775 ± 5. Its rotation was almost backwards. The side that moves away from us came out at a position angle of 5°, and it should be 193°. The report had one check, which compares the noise in channels with and without gas. The edge is just as noisy in both, so it passed.</p>
-      <p>0.1.0 measures how the noise changes across the field. It gets 779 ± 2 km/s and 202°. I don't have an error estimate for that angle, or a published flux for this exact image to compare the 565 with. The published velocity and angle are from Lang et al. (2020), as quoted in <a href="https://arxiv.org/abs/2401.14453">arXiv:2401.14453</a>.</p>
-      <p>There's also a new check on the signal outside the gas, which should average to zero. It wouldn't have caught the first run. Noise was marked as gas in all 1,914 channels there, so nothing was left to check, and 0.1.0 skips the check in that case without a warning.</p>
-
-      <h2>Looking for new sources</h2>
-      <p>I also wanted to know if it could find something new. The test was a LOFAR image from the LoTSS survey, half a degree wide, in Ursa Major. The toolbox found 384 sources, and 21 of them aren't in the survey's own catalogue.</p>
-      <p>13 of those are parts of larger sources that the catalogue lists as one. That leaves 8. The same search on the inverted image, where there's nothing real to find, gives 6. And 7 of the 8 are within 90 arcseconds of a much brighter source, where calibration errors leave spokes in the image. So I don't count any of them as new.</p>
-
-      <h2>Workflows</h2>
-      <p>There are six, each from archive to report: LOFAR visibilities, the LoTSS catalogue, spectral line cubes, polarisation, radio combined with optical and infrared, and transients. They can also run on simulated data and compare the result with the known answer, without an account or a download. The simulated galaxy has the same noise everywhere, so it couldn't show the error above.</p>
-      <p>Where good programs already exist it uses those, such as WSClean for imaging and PyBDSF for finding sources. Eight notebooks go through the steps. The last one has the LOFAR and ALMA data from this post.</p>
-      <p>The ASTRON in the name is the Dutch institute for radio astronomy, because LOFAR and Apertif get the most attention. The institute didn't make it. My other tool, <a href="../tools/astron.html">also called ASTRON</a>, is in the same repository.</p>
+      <p>NGC 3351 is a galaxy that ALMA, a radio telescope in Chile, observed in carbon monoxide. The toolbox measures a velocity of 779 ± 2 km/s, and the published value is 775 ± 5. The side that moves away from us fastest is at a position angle of 202°, against a published 193 ± 2°. I don't have an error estimate for the 202°. The published values are from Lang et al. (2020), as quoted in <a href="https://arxiv.org/abs/2401.14453">arXiv:2401.14453</a>.</p>
 
       <h2>Not tested yet</h2>
       <p>It can talk to 25 archives, but only five have been tested with real queries: the ASTRON Virtual Observatory, the Apertif tables, LOFAR Surveys, ALMA and MAST. The calibration of raw LOFAR data has only run on simulations, and it has no model of the station beam. The burst search hasn't been tried on a real fast radio burst.</p>
+      <p>If noise in a spectral line cube gets marked as gas in every channel, the check for that is skipped without a warning. So look at the images as well.</p>
 
       <h2>Installation</h2>
       <p>On Windows you need 64-bit Python 3.11, 3.12 or 3.13, but no compiler. Download <code>astron_research</code> and the toolbox file for your Python version from the release, open PowerShell in that folder and run this. It's for Python 3.12:</p>
