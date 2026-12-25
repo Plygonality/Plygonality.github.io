@@ -305,11 +305,11 @@ body = f'''<section class="g-slate sec"><div class="wrap">{head("Release notes a
 <ul class="rows" id="posts">{"".join(postrow(p) for p in POSTS)}</ul></div></section>'''
 page("blog.html", "Blog | Emil van Dam", "Release notes and write-ups by Emil van Dam: Plygon-mcp versions, and astronomy with TESS, Gaia and Roman data.", body, "slate")
 for p in POSTS:
-    tools = p["tags"] == "tools"
+    tools = "tools" in p["tags"].split()
     toc = ("<p>On this page</p><ol>" + "".join(f'<li><a href="#{a}">{b}</a></li>' for a, b in p["toc"]) + "</ol>") if p["toc"] else ""
     if p.get("short"): toc += '<p style="margin-top:1.5rem">Releases</p><ol>' + "".join(f'<li><a href="{q["slug"]}.html"{" aria-current=page" if q is p else ""}>{q["short"]}</a></li>' for q in POSTS if q.get("short")) + "</ol>"
     rel = [q for q in POSTS if q["slug"] in p["related"]]
-    body = f'''<div class="g-{"graphite" if tools else "slate"}"><div class="wrap post-head"><div>{tag("<b>Blog</b> <i>/</i> " + p["tags"])}<h1>{p["title"]}</h1></div><p class="meta"><span>Emil van Dam</span><time datetime="{p["date"]}">{nice(p["date"])}</time><span>{p["mins"]} min read</span>{mark(*p["mark"]) if p.get("mark") else ""}</p></div></div>
+    body = f'''<div class="g-{"graphite" if tools else "slate"}"><div class="wrap post-head"><div>{tag("<b>Blog</b> <i>/</i> " + p["tags"].replace(" ", ", "))}<h1>{p["title"]}</h1></div><p class="meta"><span>Emil van Dam</span><time datetime="{p["date"]}">{nice(p["date"])}</time><span>{p["mins"]} min read</span>{mark(*p["mark"]) if p.get("mark") else ""}</p></div></div>
 <div class="g-slate" style="padding-block:{"var(--s5)" if tools else "0"} var(--s6)"><div class="wrap post-grid"><nav class="toc" aria-label="Contents">{toc}</nav><article class="post">{p["body"]}</article></div></div>
 <section class="g-slate sec same"><div class="wrap"><h2>More posts</h2><ul class="rows">{"".join(postrow(q) for q in rel)}</ul></div></section>'''
     ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "datePublished": p["date"], "author": {"@type": "Person", "name": "Emil Ramon van Dam", "url": SITE}, "description": p["desc"], "url": f"{SITE}blog/{p['slug']}.html"}
