@@ -12,7 +12,12 @@
 
 /* The panel fills the window, like the image and sky viewers. Its headings are set in Achtkant: change --head to follow the rest of the site */
 .search { --head: "Achtkant", "Funnel Sans", system-ui, sans-serif; --bg: #050505; --fg2: #949494; --line: rgba(255,255,255,.14); --panel: #0E0E0E; padding: 0; background: var(--bg); overflow: hidden; container-type: size; }
-html:has(.search[open]) { overflow: hidden; }
+html:has(.search[open]) { overflow: hidden; } html:has(.search.bar[open]) { scrollbar-gutter: stable; } /* .bar: the page has a scroll bar that takes up room, so keep that room */
+/* Pinned to the top and as tall as the largest viewport, so nothing moves when a phone shows its keyboard or toolbar. Only the space under the results (--under, set in search.js) follows the keyboard */
+.search { height: 100vh; height: 100lvh; margin: 0; } .search, .search-list:empty { touch-action: pinch-zoom; }
+/* Fades with its backdrop. search.js adds .on once the first frame is drawn; before that phones are busy with the keyboard and would skip the start. Not fully transparent at first, or iOS hides the caret */
+.search[open] { opacity: .02; transform: none; transition: opacity .18s; } .search::backdrop { background: #050505; opacity: .02; transition: opacity .18s; }
+.search.on[open] { opacity: 1; transition: opacity .28s; } .search.on::backdrop { opacity: 1; transition: opacity .28s; }
 .search-in { display: flex; flex-direction: column; gap: 1rem; height: 100%; padding-top: 1rem; }
 .search h2 { font-size: 2.4rem; letter-spacing: -.04em; }
 .search-keys { display: none; }
@@ -22,7 +27,7 @@ html:has(.search[open]) { overflow: hidden; }
 .search-bar .mono::after { display: none; }
 .search .chips { margin-top: .75rem; } .search .chips small { opacity: .85; }
 .search-count { margin: .9rem 0; overflow-wrap: anywhere; } .search-count.none { margin-top: 1.5rem; color: var(--fg); font-size: 1.35rem; font-weight: 500; line-height: 1.4; }
-.search-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.3) transparent; outline: 0; }
+.search-list { flex: 1; min-height: 0; padding-bottom: var(--under, 0px); scroll-padding-bottom: var(--under, 0px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.3) transparent; outline: 0; }
 
 /* A result: type, title, passage. The chosen one looks like a hovered row elsewhere */
 .search .row { gap: .35rem 1.5rem; padding: 1.15rem 4rem 1.25rem 0; border-top: 1px solid var(--line); } .search .row:last-child { border-bottom: 1px solid var(--line); }
@@ -31,7 +36,9 @@ html:has(.search[open]) { overflow: hidden; }
 .search mark { background: none; color: var(--fg); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .22em; }
 
 @media (max-width: 40rem) { .search .chips { display: flex; flex-wrap: nowrap; width: 100%; } .search .chips button { flex: 1 1 auto; padding-inline: .3rem; text-align: center; letter-spacing: .05em; } .search .chips small { display: none; } .search-bar .mono { padding-inline: 1rem; } }
-@container (max-height: 30rem) { .search h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+/* No room for the heading: short windows, and all but the tallest phones once the keyboard is up */
+@container (max-height: 30rem) or ((max-height: 50rem) and (max-width: 40rem)) { .search h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@container (max-height: 40rem) and (max-width: 40rem) { .search-in { padding-top: .5rem; } .search-count { margin: .3rem 0; } }
 @media (min-width: 60rem) {
   .search-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s5); padding-top: clamp(1.5rem, 5vh, 4rem); }
   .search h2 { font-size: clamp(3.4rem, 6.2vw, 6rem); }

@@ -7,7 +7,7 @@ import search
 from content import *
 
 SITE = "https://plygonality.github.io/"
-V = "58"
+V = "59"
 EMAIL = os.environ.get("CONTACT_EMAIL", "").strip()
 MAIL_ROW = f'<li><a href="{{{{EMAIL_LINK}}}}"><b>Email</b><span>{EMAIL}</span></a></li>' if EMAIL else ""
 NAV = [("work.html", "Work"), ("tools.html", "Tools"), ("astronomy.html", "Astronomy"), ("blog.html", "Blog"), ("about.html", "About"), ("contact.html", "Contact")]

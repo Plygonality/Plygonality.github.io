@@ -4,7 +4,7 @@
   var opener = document.querySelector(".search-open"), ROOT = new URL("../", document.currentScript.src).href;
   if (!opener || !window.HTMLDialogElement) return;
   var TYPES = [["", "All"], ["Page", "Pages"], ["Work", "Work"], ["Post", "Posts"], ["Article", "Articles"]];
-  var panel, input, list, count, live, chips, pages = null, words = {}, loading = false, type = "", active = -1, timer = 0;
+  var panel, input, list, count, live, chips, pages = null, words = {}, loading = false, type = "", active = -1, timer = 0, closing = 0;
 
   /* ---------- matching ---------- */
 
@@ -146,19 +146,27 @@
       panel.querySelector(".chips").appendChild(b); return b;
     });
     input.addEventListener("input", function () { if (pages) show(); else load(); });
-    panel.querySelector(".mono").addEventListener("click", function () { panel.close(); });
+    panel.querySelector(".mono").addEventListener("click", shut);
+    panel.addEventListener("cancel", function (e) { e.preventDefault(); shut(); });
     panel.addEventListener("keydown", keys);
     list.addEventListener("pointermove", function (e) { var a = e.target.closest("a"); if (a && e.pointerType === "mouse") choose([].indexOf.call(list.children, a), true); });
-    panel.addEventListener("close", function () { clearTimeout(timer); live.textContent = ""; });
-    /* Keep the results above the keyboard of a phone */
+    panel.addEventListener("close", function () { clearTimeout(timer); clearTimeout(closing); closing = 0; panel.classList.remove("on"); live.textContent = ""; });
     if (window.visualViewport) visualViewport.addEventListener("resize", fit);
     document.body.appendChild(panel);
   }
-  function fit() { if (panel.open) panel.style.height = Math.round(visualViewport.height * visualViewport.scale) + "px"; }
+  /* The part of the panel behind the keyboard of a phone. The results get that much space below them, so the last one can be scrolled into view */
+  function fit() { if (panel.open) list.style.setProperty("--under", Math.max(0, Math.round(panel.offsetHeight - visualViewport.height * visualViewport.scale)) + "px"); }
   function open() {
     if (!panel) build();
+    panel.classList.toggle("bar", innerWidth > document.documentElement.clientWidth);
     panel.showModal(); input.focus(); input.select(); if (window.visualViewport) fit();
     if (pages) show(); else load();
+    requestAnimationFrame(function () { requestAnimationFrame(function () { if (panel.open && !closing) panel.classList.add("on"); }); });
+  }
+  function shut() {
+    if (closing) return;
+    panel.classList.remove("on"); input.blur(); /* the keyboard leaves while the panel fades */
+    closing = setTimeout(function () { panel.close(); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 180);
   }
 
   function load() {
@@ -213,7 +221,7 @@
   opener.addEventListener("click", open);
   document.addEventListener("keydown", function (e) {
     var k = (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k";
-    if (panel && panel.open) { if (k) { e.preventDefault(); panel.close(); } return; }
+    if (panel && panel.open) { if (k) { e.preventDefault(); shut(); } return; }
     var typing = e.target.closest && e.target.closest("textarea, select, [contenteditable], input:not([type=range]):not([type=checkbox])");
     if (!k && (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || typing)) return;
     if (document.querySelector("dialog[open]")) return; /* an image or the sky viewer is open */
