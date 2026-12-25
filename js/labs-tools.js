@@ -100,7 +100,7 @@
     rad.addEventListener("input", draw); draw();
   });
 
-  /* ASTRON: completeness from the synthetic demo run */
+  /* ACHIRD: completeness from the synthetic demo run */
   lab("complete", function (r) {
     var svg = $("svg", r), NS = "http://www.w3.org/2000/svg", C = D.completeness, x = function (f) { return 52 + (Math.log(f) - Math.log(80)) / (Math.log(2200) - Math.log(80)) * 410; }, y = function (v) { return 20 + (1 - v) * 180; }, f = $("[name=flux]", r), line = $("[data-l]", r);
     function s(t, a) { var n = document.createElementNS(NS, t); for (var k in a) n.setAttribute(k, a[k]); svg.insertBefore(n, line); return n; }

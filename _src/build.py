@@ -338,9 +338,26 @@ page("contact.html", "Contact | Emil van Dam", "Email and profiles for Emil van 
 body = '<section class="g-black sec"><div class="wrap"><h1>Page not found</h1><p class="lede" style="margin:1.5rem 0 2rem">The page may have moved, or the address may contain a typo.</p><div class="btns"><a class="btn" href="/index.html">Home</a><a class="btn" href="/work.html">Work</a><a class="btn" href="/blog.html">Blog</a></div></div></section>'
 page("404.html", "Page not found | Emil van Dam", "Page not found.", body, "black", index=False)
 
+# ---------- old addresses ----------
+# A tool or post that got another name has "was", its earlier address. That page forwards to the new one.
+for folder, items in (("tools", TOOLS), ("blog", POSTS)):
+    for x in items:
+        if "was" in x: open(f"{folder}/{x['was']}.html", "w", encoding="utf-8").write(f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>This page has moved | Emil van Dam</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={x["slug"]}.html">
+<link rel="canonical" href="{SITE}{folder}/{x["slug"]}.html">
+</head>
+<body><p>This page has moved: <a href="{x["slug"]}.html">{esc(x.get("name") or x["title"])}</a></p></body>
+</html>
+''')
+
 # ---------- feed, sitemap, robots ----------
 last = max(p["date"] for p in POSTS)
-entries = "".join(f'<entry><title>{esc(p["title"])}</title><link href="{SITE}blog/{p["slug"]}.html"/><id>{SITE}blog/{p["slug"]}.html</id><updated>{p["date"]}T12:00:00Z</updated><summary>{esc(p["desc"])}</summary></entry>\n' for p in POSTS)
+entries = "".join(f'<entry><title>{esc(p["title"])}</title><link href="{SITE}blog/{p["slug"]}.html"/><id>{SITE}blog/{p.get("was", p["slug"])}.html</id><updated>{p["date"]}T12:00:00Z</updated><summary>{esc(p["desc"])}</summary></entry>\n' for p in POSTS)
 open("feed.xml", "w", encoding="utf-8").write(f'<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">\n<title>Emil van Dam</title>\n<link href="{SITE}"/>\n<link rel="self" href="{SITE}feed.xml"/>\n<id>{SITE}</id>\n<updated>{last}T12:00:00Z</updated>\n<author><name>Emil van Dam</name></author>\n{entries}</feed>\n')
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}{'' if p == 'index.html' else p}</loc></url>\n" for p in PAGES) + "</urlset>\n")
 open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")

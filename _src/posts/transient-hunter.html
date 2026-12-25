@@ -1,4 +1,4 @@
-<p>ASTRON 0.2.0 has a new optional part, Transient Hunter. It watches the public source catalogues of the Roman Space Telescope and looks for anything that appeared, vanished or changed in brightness.</p>
+<p>ACHIRD 0.2.0 has a new optional part, Transient Hunter. It watches the public source catalogues of the Roman Space Telescope and looks for anything that appeared, vanished or changed in brightness.</p>
       <p>When I <a href="at-2026anlz.html">reported AT 2026anlz</a>, someone else had been ten and a half minutes faster. Transient Hunter can check for new data every half hour, without me having to be there.</p>
 
       <h2>Each run</h2>
@@ -23,10 +23,10 @@
       </ul>
 
       <h2>Installation</h2>
-      <p>It's a separate install option with its own command, <code>hunter</code>. The rest of ASTRON works the same without it. From a copy of the repository:</p>
+      <p>It's a separate install option with its own command, <code>hunter</code>. The rest of ACHIRD works the same without it. From a copy of the repository:</p>
       <pre tabindex="0" style="margin-bottom:1.6rem"><code>python -m pip install -e ".[transient-hunter]"
 hunter init
 hunter doctor
 hunter run</code></pre>
       <p><code>hunter doctor</code> tests each live service once, with AT 2026anlz as the known object. On Windows there's a script that also sets up the half-hourly schedule.</p>
-      <p><a class="button" href="https://github.com/Plygonality/ASTRON_Observatory_tools/tree/main/src/astron/transient_hunter">Transient Hunter on GitHub</a></p>
+      <p><a class="button" href="https://github.com/Plygonality/ASTRON_Observatory_tools/tree/main/src/achird/transient_hunter">Transient Hunter on GitHub</a></p>
