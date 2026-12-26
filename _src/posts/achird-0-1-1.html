@@ -1,0 +1,76 @@
+<p>Space agencies and observatories put a lot of their data online, so anyone can search it for something nobody has noticed yet. I make tools for that. Until now they were separate programs, and each one kept its own results. ACHIRD 0.1.1 makes them one program. You install it once, and everything it finds goes in one list.</p>
+
+      <h2>What's in it</h2>
+      <ul>
+        <li><strong>ACHIRD</strong> searches images, light curves and spectra from telescopes such as Roman, JWST, Hubble and TESS for sources that stand out from the rest.</li>
+        <li><strong>Achird Radio</strong> is for radio telescopes, such as LOFAR and ALMA. It downloads public data, measures what's in it and checks the result. My <a href="achird-radio.html">previous post</a> is about this one.</li>
+        <li><strong>Achird Transient Hunter</strong> works by itself. Once you've set it up, it checks every half hour if there's new data from the Roman Space Telescope, and compares that with older data of the same place. It looks for things that appeared, vanished or changed, such as a star that exploded.</li>
+      </ul>
+      <p>The last two are sub tools. You start them with <code>achird radio</code> and <code>achird hunter</code>, and the old commands still work.</p>
+
+      <h2>One list for everything</h2>
+      <p>Finding something is only the start. After that, someone has to check if it's real, and if somebody else already knows about it. ACHIRD keeps a list of candidates for that. For each one it saves why it was picked, what was measured and which checks were done.</p>
+      <p>All three now write to the same list. You can also add your own picks from any catalogue. Nothing can be deleted from the list, so you can always look up why you dropped a candidate. Anything found in simulated data stays out of it.</p>
+
+      <h2>Looking at the images</h2>
+      <p>Transient Hunter starts with catalogues, which are lists of every source in an image with its position and brightness. They're small, so it can compare hundreds of them. But a catalogue doesn't always show what's really there. A very bright star, for example, has long thin streaks around it in the image. Those lie somewhere else on each date, and in a catalogue a piece of one looks like a new source.</p>
+
+      <figure>
+        <div class="cutouts">
+          <div>
+            <p class="cutout-label">24 October</p>
+            <div class="cutout"><img class="on" src="../art/blog/achird-0-1-1/spike-1.png" alt="Dark image with a thin bright streak running across the upper half, and nothing in the circle in the middle" width="61" height="61">
+              <svg viewBox="0 0 61 61" aria-hidden="true"><circle cx="30.5" cy="30.5" r="4.4" fill="none" stroke="#fff" stroke-width=".45"/></svg>
+            </div>
+          </div>
+          <div>
+            <p class="cutout-label">12 November</p>
+            <div class="cutout"><img class="on" src="../art/blog/achird-0-1-1/spike-2.png" alt="The same place on a later date. The streak now runs through the circle in the middle" width="61" height="61">
+              <svg viewBox="0 0 61 61" aria-hidden="true"><circle cx="30.5" cy="30.5" r="4.4" fill="none" stroke="#fff" stroke-width=".45"/></svg>
+            </div>
+          </div>
+        </div>
+        <figcaption>A false find. The streak comes from a bright star outside the image, and it moved into the circle between the two dates. Single Roman exposures in F062, 6.7 arcseconds wide, from programme 1049.</figcaption>
+      </figure>
+
+      <p>So Transient Hunter now also opens the images of both dates for its best candidates. It measures the spot itself, and drops streaks and anything that didn't change. This is what a real change looks like:</p>
+
+      <figure>
+        <div class="cutouts">
+          <div>
+            <p class="cutout-label">24 October</p>
+            <div class="cutout"><img class="on" src="../art/blog/achird-0-1-1/fade-1.png" alt="A bright dot in the circle, with part of a galaxy at the top" width="61" height="61">
+              <svg viewBox="0 0 61 61" aria-hidden="true"><circle cx="30.5" cy="30.5" r="4.4" fill="none" stroke="#fff" stroke-width=".45"/></svg>
+            </div>
+          </div>
+          <div>
+            <p class="cutout-label">8 December</p>
+            <div class="cutout"><img class="on" src="../art/blog/achird-0-1-1/fade-2.png" alt="The same place on a later date. The dot in the circle is much fainter" width="61" height="61">
+              <svg viewBox="0 0 61 61" aria-hidden="true"><circle cx="30.5" cy="30.5" r="4.4" fill="none" stroke="#fff" stroke-width=".45"/></svg>
+            </div>
+          </div>
+        </div>
+        <figcaption>AT 2026anlz, a source that faded between the two dates. The light at the top is a galaxy, and the loose white pixels are cosmic rays or bad pixels. Same filter, scale and programme as above.</figcaption>
+      </figure>
+
+      <h2>Test on Roman data</h2>
+      <p>I ran Transient Hunter on 1,296 of Roman's first public catalogues. They cover the COSMOS field, a piece of sky in the constellation Sextans that many telescopes have looked at. It looked at 56 candidates in the images and dropped 46 of them. In the end it reported 8.</p>
+      <p>One of those is AT 2026anlz. I <a href="at-2026anlz.html">reported it</a> on 15 December, so I knew it was in there, and the search found it without help. The other 7 aren't confirmed. At least one of them is a streak that got through, so you still have to look at the images yourself.</p>
+
+      <h2>The version number</h2>
+      <p>ACHIRD was at 0.2.0 and Achird Radio at 0.1.0. From now on there's one number for everything, and it starts at 0.1.1. That makes 0.1.1 newer than 0.2.0, even though the number is lower.</p>
+
+      <h2>What isn't tested yet</h2>
+      <p>Transient Hunter also checks if a find is already known. Comparing it with the star catalogue Gaia worked on real stars. The checks with SIMBAD and with TNS, where astronomers report new objects, have only been tested with made-up answers.</p>
+      <p>If two tools find the same object, it's in the list twice.</p>
+
+      <h2>How to try it</h2>
+      <p>On Windows you need 64-bit Python 3.11, 3.12 or 3.13. Download two files from the release page: the one that starts with <code>achird-</code>, and the <code>achird_radio</code> file for your Python version. The one with <code>cp312</code> in its name is for Python 3.12.</p>
+      <p>Open PowerShell in the folder with those files and run this. It's for Python 3.12:</p>
+      <pre tabindex="0" style="margin-bottom:1.6rem"><code>py -3.12 -m venv achird-env
+achird-env\Scripts\python.exe -m pip install ".\achird-0.1.1-py3-none-any.whl[all]" ".\achird_radio-0.1.1-cp312-cp312-win_amd64.whl[all]"
+achird-env\Scripts\achird.exe doctor
+achird-env\Scripts\achird.exe demo --out first</code></pre>
+      <p>The third line shows if all parts are ready. The last one runs a demo on simulated data and puts the results in a new folder called <code>first</code>. The commands for Linux and macOS are on the release page, and also how to update from an earlier version.</p>
+      <p class="muted">AI helped with the data analysis.</p>
+      <p><a class="button" href="https://github.com/Plygonality/ACHIRD_Skywatch/releases/tag/v0.1.1">0.1.1 on GitHub</a></p>

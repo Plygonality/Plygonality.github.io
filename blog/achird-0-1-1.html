@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACHIRD 0.1.1 | Emil van Dam</title>
+<meta name="description" content="My tools for searching public telescope data are now one program, with one list for everything they find.">
+<meta name="author" content="Emil Ramon van Dam">
+<link rel="canonical" href="https://plygonality.github.io/blog/achird-0-1-1.html">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="alternate" type="application/atom+xml" title="Emil van Dam, blog" href="../feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ACHIRD 0.1.1 | Emil van Dam">
+<meta property="og:description" content="My tools for searching public telescope data are now one program, with one list for everything they find.">
+<meta property="og:url" content="https://plygonality.github.io/blog/achird-0-1-1.html">
+<meta property="og:image" content="https://plygonality.github.io/art/11.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050505">
+<link rel="preload" href="../fonts/JetBrainsMono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/FunnelSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css?v=59">
+<link rel="stylesheet" href="../css/search.css?v=59">
+<script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "ACHIRD 0.1.1", "datePublished": "2026-12-26", "author": {"@type": "Person", "name": "Emil Ramon van Dam", "url": "https://plygonality.github.io/"}, "description": "My tools for searching public telescope data are now one program, with one list for everything they find.", "url": "https://plygonality.github.io/blog/achird-0-1-1.html"}</script>
+</head>
+<body id="top" class="g-graphite">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top g-graphite"><div class="wrap top-in">
+<a class="brand" href="../index.html"><img src="../pfp-144.webp" alt="" width="36" height="36"><span>Emil van Dam</span></a>
+<button class="search-open" type="button" aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K Meta+K"><span>Search</span><kbd>/</kbd></button>
+<button class="burger" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Site"><a href="../work.html">Work</a><a href="../tools.html">Tools</a><a href="../astronomy.html">Astronomy</a><a href="../blog.html" aria-current=page>Blog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a></nav></div><div class="progress" aria-hidden="true"></div></header>
+<main id="main">
+<div class="g-graphite plus"><div class="wrap post-head"><div><p class="tag"><b>Blog</b> <i>/</i> tools, astronomy</p><h1>ACHIRD 0.1.1</h1></div><p class="meta"><span>Emil van Dam</span><time datetime="2026-12-26">26 December 2026</time><span>4 min read</span><span class="mark m2">Usable, partly untested</span></p></div></div>
+<div class="g-slate" style="padding-block:var(--s5) var(--s6)"><div class="wrap post-grid"><nav class="toc" aria-label="Contents"><p>On this page</p><ol><li><a href="#what-s-in-it">What's in it</a></li><li><a href="#one-list-for-everything">One list for everything</a></li><li><a href="#looking-at-the-images">Looking at the images</a></li><li><a href="#test-on-roman-data">Test on Roman data</a></li><li><a href="#the-version-number">The version number</a></li><li><a href="#what-isn-t-tested-yet">What isn't tested yet</a></li><li><a href="#how-to-try-it">How to try it</a></li></ol></nav><article class="post"><p>Space agencies and observatories put a lot of their data online, so anyone can search it for something nobody has noticed yet. I make tools for that. Until now they were separate programs, and each one kept its own results. ACHIRD 0.1.1 makes them one program. You install it once, and everything it finds goes in one list.</p>
+      <h2 id="what-s-in-it">What's in it</h2>
+      <ul>
+        <li><strong>ACHIRD</strong> searches images, light curves and spectra from telescopes such as Roman, JWST, Hubble and TESS for sources that stand out from the rest.</li>
+        <li><strong>Achird Radio</strong> is for radio telescopes, such as LOFAR and ALMA. It downloads public data, measures what's in it and checks the result. My <a href="achird-radio.html">previous post</a> is about this one.</li>
+        <li><strong>Achird Transient Hunter</strong> works by itself. Once you've set it up, it checks every half hour if there's new data from the Roman Space Telescope, and compares that with older data of the same place. It looks for things that appeared, vanished or changed, such as a star that exploded.</li>
+      </ul>
+      <p>The last two are sub tools. You start them with <code>achird radio</code> and <code>achird hunter</code>, and the old commands still work.</p>
+      <h2 id="one-list-for-everything">One list for everything</h2>
+      <p>Finding something is only the start. After that, someone has to check if it's real, and if somebody else already knows about it. ACHIRD keeps a list of candidates for that. For each one it saves why it was picked, what was measured and which checks were done.</p>
+      <p>All three now write to the same list. You can also add your own picks from any catalogue. Nothing can be deleted from the list, so you can always look up why you dropped a candidate. Anything found in simulated data stays out of it.</p>
+      <h2 id="looking-at-the-images">Looking at the images</h2>
+      <p>Transient Hunter starts with catalogues, which are lists of every source in an image with its position and brightness. They're small, so it can compare hundreds of them. But a catalogue doesn't always show what's really there. A very bright star, for example, has long thin streaks around it in the image. Those lie somewhere else on each date, and in a catalogue a piece of one looks like a new source.</p>
+      <figure>
+        <div class="cutouts">
+          <div>
+            <p class="cutout-label">24 October</p>
+            <div class="cutout"><img class="on" src="../art/blog/achird-0-1-1/spike-1.png" alt="Dark image with a thin bright streak running across the upper half, and nothing in the circle in the middle" width="61" height="61">
+              <svg viewBox="0 0 61 61" aria-hidden="true"><circle cx="30.5" cy="30.5" r="4.4" fill="none" stroke="#fff" stroke-width=".45"/></svg>
+            </div>
+          </div>
+          <div>
+            <p class="cutout-label">12 November</p>
+            <div class="cutout"><img class="on" src="../art/blog/achird-0-1-1/spike-2.png" alt="The same place on a later date. The streak now runs through the circle in the middle" width="61" height="61">
+              <svg viewBox="0 0 61 61" aria-hidden="true"><circle cx="30.5" cy="30.5" r="4.4" fill="none" stroke="#fff" stroke-width=".45"/></svg>
+            </div>
+          </div>
+        </div>
+        <figcaption>A false find. The streak comes from a bright star outside the image, and it moved into the circle between the two dates. Single Roman exposures in F062, 6.7 arcseconds wide, from programme 1049.</figcaption>
+      </figure>
+      <p>So Transient Hunter now also opens the images of both dates for its best candidates. It measures the spot itself, and drops streaks and anything that didn't change. This is what a real change looks like:</p>
+      <figure>
+        <div class="cutouts">
+          <div>
+            <p class="cutout-label">24 October</p>
+            <div class="cutout"><img class="on" src="../art/blog/achird-0-1-1/fade-1.png" alt="A bright dot in the circle, with part of a galaxy at the top" width="61" height="61">
+              <svg viewBox="0 0 61 61" aria-hidden="true"><circle cx="30.5" cy="30.5" r="4.4" fill="none" stroke="#fff" stroke-width=".45"/></svg>
+            </div>
+          </div>
+          <div>
+            <p class="cutout-label">8 December</p>
+            <div class="cutout"><img class="on" src="../art/blog/achird-0-1-1/fade-2.png" alt="The same place on a later date. The dot in the circle is much fainter" width="61" height="61">
+              <svg viewBox="0 0 61 61" aria-hidden="true"><circle cx="30.5" cy="30.5" r="4.4" fill="none" stroke="#fff" stroke-width=".45"/></svg>
+            </div>
+          </div>
+        </div>
+        <figcaption>AT 2026anlz, a source that faded between the two dates. The light at the top is a galaxy, and the loose white pixels are cosmic rays or bad pixels. Same filter, scale and programme as above.</figcaption>
+      </figure>
+      <h2 id="test-on-roman-data">Test on Roman data</h2>
+      <p>I ran Transient Hunter on 1,296 of Roman's first public catalogues. They cover the COSMOS field, a piece of sky in the constellation Sextans that many telescopes have looked at. It looked at 56 candidates in the images and dropped 46 of them. In the end it reported 8.</p>
+      <p>One of those is AT 2026anlz. I <a href="at-2026anlz.html">reported it</a> on 15 December, so I knew it was in there, and the search found it without help. The other 7 aren't confirmed. At least one of them is a streak that got through, so you still have to look at the images yourself.</p>
+      <h2 id="the-version-number">The version number</h2>
+      <p>ACHIRD was at 0.2.0 and Achird Radio at 0.1.0. From now on there's one number for everything, and it starts at 0.1.1. That makes 0.1.1 newer than 0.2.0, even though the number is lower.</p>
+      <h2 id="what-isn-t-tested-yet">What isn't tested yet</h2>
+      <p>Transient Hunter also checks if a find is already known. Comparing it with the star catalogue Gaia worked on real stars. The checks with SIMBAD and with TNS, where astronomers report new objects, have only been tested with made-up answers.</p>
+      <p>If two tools find the same object, it's in the list twice.</p>
+      <h2 id="how-to-try-it">How to try it</h2>
+      <p>On Windows you need 64-bit Python 3.11, 3.12 or 3.13. Download two files from the release page: the one that starts with <code>achird-</code>, and the <code>achird_radio</code> file for your Python version. The one with <code>cp312</code> in its name is for Python 3.12.</p>
+      <p>Open PowerShell in the folder with those files and run this. It's for Python 3.12:</p>
+      <pre tabindex="0" style="margin-bottom:1.6rem"><code>py -3.12 -m venv achird-env
+achird-env\Scripts\python.exe -m pip install ".\achird-0.1.1-py3-none-any.whl[all]" ".\achird_radio-0.1.1-cp312-cp312-win_amd64.whl[all]"
+achird-env\Scripts\achird.exe doctor
+achird-env\Scripts\achird.exe demo --out first</code></pre>
+      <p>The third line shows if all parts are ready. The last one runs a demo on simulated data and puts the results in a new folder called <code>first</code>. The commands for Linux and macOS are on the release page, and also how to update from an earlier version.</p>
+      <p class="muted">AI helped with the data analysis.</p>
+      <p><a class="button" href="https://github.com/Plygonality/ACHIRD_Skywatch/releases/tag/v0.1.1">0.1.1 on GitHub</a></p>
+</article></div></div>
+<section class="g-slate sec same"><div class="wrap"><p class="tag no"><b>01</b> <i>/</i> Related</p><h2>More posts</h2><ul class="rows"><li data-tags="tools astronomy" data-text="Radio telescopes pick up radio waves from space, and computers turn those into images. Much of that data is public, so anyone can download it. Using it is harder. It&#x27;s spread over many websites, the files are made for specialists, and one wrong setting can give you a result that looks fine but isn&#x27;t. Achird Radio does most of that work. You type a command, and it gets the data, measures what&#x27;s in it and writes a report. The report also warns you when a check fails, so you know which results not to trust. 0.1.0 is the first release, and it&#x27;s free. A piece of sky seen by LOFAR, a radio telescope with its centre in the Netherlands. Almost every dot is a galaxy far outside our own. The spokes around the brightest dots are errors left over from the processing. Data: LoTSS DR3 (Shimwell et al. 2026). What you can do with it There are six workflows, and each one answers a different question: What&#x27;s in this piece of sky? It takes the sources from the LOFAR survey LoTSS and compares their brightness with a second radio survey. That helps to tell different kinds of galaxies apart. How does the gas in a galaxy move? It measures the speed, the rotation and the amount of gas, from a spectral line cube. Which galaxy does this radio signal come from? It looks for a match in visible light and infrared, for example in images from Hubble or JWST. Did anything change? It compares images from different dates, and searches recordings for short radio bursts. Which magnetic fields did the radio waves pass through? It measures that from their polarisation. What does raw LOFAR data look like as an image? It does the calibration, makes the image and lists the sources in it. How it checks itself Every workflow can first run on simulated data. The right answer is known there, so you can see if the toolbox finds it. Over 72 simulated galaxies, the brightness it measured was off by less than 1 percent on average. Real data doesn&#x27;t come with the right answer. So the toolbox also searches in places where there&#x27;s nothing to find. The burst search, for example, plays a part of the recording backwards. A real burst reaches us with the high frequencies first, and backwards that order is wrong. Anything it still finds is a false alarm. The report lists which checks passed, which failed and which couldn&#x27;t run. Test on a piece of sky The LOFAR image at the top is part of a field in Ursa Major, about as wide as the full Moon. The toolbox found 384 radio sources in that field. The astronomers who made the survey have their own list. For sources that stand on their own, the median brightness agrees with that list to within 4 percent. 21 of the 384 aren&#x27;t on the list. 13 of those are pieces of a larger source that the list counts as one, which leaves 8 that could be new. You can test that by flipping the image, so that dark becomes bright, and searching again. Real sources are always bright, but noise goes both ways, so everything you find in the flipped image is false. That search gave 6. Most of the 8 are probably false too, and I don&#x27;t count any of them as new. Test on a galaxy NGC 3351, also called M95, is a spiral galaxy. ALMA, a radio telescope in Chile, observed carbon monoxide in its centre. Astronomers use that gas to find the clouds where stars form. Where the gas is How fast it moves The centre of NGC 3351. On the right, light gas moves away from us faster than dark gas. The middle goes from dark at the top to light at the bottom because the galaxy rotates. The image is noisier towards the edge. Data: ALMA (ESO/NAOJ/NRAO), observation set uid://A001/X124a/X1cc. The speed matches. The toolbox says the galaxy moves away from us at 779 ± 2 km/s, and the published value is 775 ± 5. The rotation is a bit off. The side that moves away fastest is at a position angle of 202°, and the published value is 193 ± 2°. The toolbox doesn&#x27;t give an error for that angle, and I don&#x27;t know yet where the difference comes from. The brightness is too low. ALMA combines the signals of many antennas. That gives a sharp image, but gas that&#x27;s spread out smoothly gets lost. ALMA also has antennas that work one by one, and those do see it. At the same resolution, the centre of this image has only 60 percent of the brightness they measure. The toolbox made that comparison, and the report says that the brightness isn&#x27;t reliable. The published values are from Lang et al. (2020), as quoted in arXiv:2401.14453 . What isn&#x27;t tested yet Only the first two workflows in the list have run on real data. The other four have only run on simulated data. The one for raw LOFAR data also has no model of the station beam, so it doesn&#x27;t correct for how the antennas&#x27; sensitivity changes across the sky. The toolbox can talk to 25 archives, but only five have been tested with real requests: the ASTRON Virtual Observatory, the Apertif tables, LOFAR Surveys, ALMA and MAST. Anything it finds is a candidate. Someone still has to check if it&#x27;s real, and if it&#x27;s already known. How to try it On Windows you need 64-bit Python 3.11, 3.12 or 3.13. Download two files from the release page: the one that starts with achird- , and the achird_radio file for your Python version. The one with cp312 in its name is for Python 3.12. Open PowerShell in the folder with those files and run this. It&#x27;s for Python 3.12: py -3.12 -m venv achird-radio-env achird-radio-env\Scripts\python.exe -m pip install .\achird-0.2.0-py3-none-any.whl &quot;.\achird_radio-0.1.0-cp312-cp312-win_amd64.whl[all]&quot; achird-radio-env\Scripts\achird-radio.exe workflow run lotss_catalogue -w first The last line runs the first workflow on simulated data, which takes about ten seconds. You don&#x27;t need an account for it. The result is in report.md , in a new folder called first . The commands for Linux and macOS are on the release page. Raw LOFAR data, WSClean and PyBDSF don&#x27;t work on Windows itself and run in a Linux container. That container hasn&#x27;t been tried with Docker Desktop on Windows yet. Achird, said AY-churd, is a double star in Cassiopeia. The toolbox was first called ASTRON public data toolbox. The Dutch institute for radio astronomy is called ASTRON too, but it didn&#x27;t make this toolbox. My other tool, ACHIRD , is in the same repository. Have a merry Christmas, everyone. AI helped with the data analysis. 0.1.0 on GitHub"><a class="row post" href="../blog/achird-radio.html"><span class="soft num"><time datetime="2026-12-25">25 December 2026</time></span><h3>Achird Radio 0.1.0</h3><p class="soft">First release of a free toolbox that downloads public data from radio telescopes, measures what's in it and checks the result. 5 min read.</p></a></li><li data-tags="tools" data-text="ACHIRD 0.2.0 has a new optional part, Transient Hunter. It watches the public source catalogues of the Roman Space Telescope and looks for anything that appeared, vanished or changed in brightness. When I reported AT 2026anlz , someone else had been ten and a half minutes faster. Transient Hunter can check for new data every half hour, without me having to be there. Each run On each run it downloads the new catalogues and lines them up with older ones of the same field and filter. Position and brightness are matched on the sources they share, so a small calibration difference between exposures doesn&#x27;t look like a change in the sky. What&#x27;s left is compared with the Transient Name Server (TNS), SIMBAD and Gaia DR3. The remaining candidates are ranked and put on a local page with their light curves. It can also send an alert to my phone, without coordinates in it. A candidate on the dashboard. This one is synthetic: I gave it the same fade as AT 2026anlz to see if the search would find it. Draft reports For every candidate it writes a draft of a TNS report, but doesn&#x27;t send it. A report is public and has a name on it, so a person has to look at the images, check TNS again and send it. One of the tests fails if code that contacts any other TNS address is added. Tests So far I&#x27;ve only tested it on synthetic data. In a test field with about 2,500 sources it finds both planted transients, one that fades and one that appears. It ignores a moving object and a cosmic ray in a single exposure. On eight fields where nothing changes, it reports nothing. It hasn&#x27;t run on the live archives yet, so it hasn&#x27;t found anything real. Its limits so far: It needs at least two visits to the same field in the same filter. It compares catalogues, not images, so it misses a transient that is blended into the bright core of a galaxy. The depth limits are estimates. Installation It&#x27;s a separate install option with its own command, hunter . The rest of ACHIRD works the same without it. From a copy of the repository: python -m pip install -e &quot;.[transient-hunter]&quot; hunter init hunter doctor hunter run hunter doctor tests each live service once, with AT 2026anlz as the known object. On Windows there&#x27;s a script that also sets up the half-hourly schedule. Transient Hunter on GitHub"><a class="row post" href="../blog/transient-hunter.html"><span class="soft num"><time datetime="2026-12-23">23 December 2026</time></span><h3>ACHIRD 0.2.0: Transient Hunter</h3><p class="soft">An optional part of ACHIRD that watches Roman's public catalogues for sources that appear, vanish or change. 2 min read.</p></a></li></ul></div></section>
+</main>
+<section class="sec contact"><div class="wrap"><p class="tag no"><b>02</b> <i>/</i> Contact</p><h2>Open to internships, junior roles and freelance work</h2><div class="btns"><a class="btn" href="../contact.html">Get in touch</a></div></div></section>
+<footer class="foot"><div class="wrap"><p class="tag">© 2026 Emil van Dam. All artwork rights reserved</p><ul class="links tag"><li><a class="out" href="https://www.artstation.com/emil_van_dam">ArtStation</a></li><li><a class="out" href="https://www.linkedin.com/in/emil-van-dam-220731198">LinkedIn</a></li><li><a class="out" href="https://github.com/Plygonality">GitHub</a></li><li><a class="out" href="https://youtube.com/@emiiiill20">YouTube</a></li><li><a class="out" href="https://www.instagram.com/er_vandam">Instagram</a></li><li><a href="../feed.xml">Feed</a></li></ul><a class="circle up" href="#top" aria-label="Back to top"></a></div></footer>
+<script src="../js/site.js?v=59"></script>
+<script src="../js/search.js?v=59"></script>
+</body>
+</html>
