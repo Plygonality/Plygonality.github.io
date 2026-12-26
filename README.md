@@ -5,7 +5,7 @@ Personal website: https://plygonality.github.io
 The pages are plain HTML, CSS and JavaScript. They are generated, so don't edit the HTML by hand.
 
 - Page text: `_src/content.py`. Articles: `_src/posts/`. Layout: `_src/build.py`. Design tokens: top of `css/site.css`.
-- Build: `CONTACT_EMAIL=<address> python _src/build.py` (Python 3.12 or newer, no packages needed).
+- Build: `CONTACT_EMAIL=<address> python _src/build.py` (Python 3.12 or newer, no packages needed). Without the address it stops, so the email links can't disappear unnoticed.
 - Tool demonstrations use `js/data/tools.js`. Refresh it with `python _src/data.py <folder with clones of the tool repositories>`.
 - GitHub Pages does not publish `_src/`, because its name starts with an underscore. Don't add a `.nojekyll` file.
 

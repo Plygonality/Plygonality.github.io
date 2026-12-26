@@ -1,7 +1,7 @@
 """Builds every page of plygonality.github.io. Python standard library only.
 Run from the repository root:  python _src/build.py
 Page text is in _src/content.py, article text in _src/posts/. The output is plain HTML that GitHub Pages serves as is.
-The contact address is read from the environment variable CONTACT_EMAIL. Without it the email links go to the contact page."""
+The contact address is read from the environment variable CONTACT_EMAIL. The build stops without it, so the email links can't disappear unnoticed."""
 import math, html, json, os, re, datetime
 import search
 from content import *
@@ -9,13 +9,14 @@ from content import *
 SITE = "https://plygonality.github.io/"
 V = "59"
 EMAIL = os.environ.get("CONTACT_EMAIL", "").strip()
-MAIL_ROW = f'<li><a href="{{{{EMAIL_LINK}}}}"><b>Email</b><span>{EMAIL}</span></a></li>' if EMAIL else ""
+if not EMAIL: raise SystemExit("CONTACT_EMAIL is not set, so nothing was built. Set it to the contact address, or to none to leave the email links out.")
+EMAIL = "" if EMAIL == "none" else EMAIL
 NAV = [("work.html", "Work"), ("tools.html", "Tools"), ("astronomy.html", "Astronomy"), ("blog.html", "Blog"), ("about.html", "About"), ("contact.html", "Contact")]
 SIZES = json.load(open("_src/sizes.json"))
 esc = html.escape
 PAGES = []
 
-LABELS = {"Software and methods": "Skills", "Epektasis Cosmica": "Setting", "What I do": "Profile", "Skills by project": "Skills", "Experience": "2021 to 2025", "Education": "2021 to 2028", "Links between the projects": "Connections", "Certainty symbols": "Key", "Results in detail": "Records", "Gaia and TESS companions compared": "Comparison", "Software and data": "Sources", "Landscape and material nodes": "Scene file", "Real and fictional parts": "Accuracy", **{t["how_h"]: "Method" for t in TOOLS}, "Limits": "Known issues", "Installation": "Setup", "More posts": "Related"}
+LABELS = {"Software and methods": "Skills", "Epektasis Cosmica": "Setting", "What I do": "Profile", "Skills by project": "Skills", "Experience": "2021 to 2025", "Education": "2021 to 2028", "Links between the projects": "Connections", "Certainty symbols": "Key", "Results in detail": "Records", "Gaia and TESS companions compared": "Comparison", "Software and data": "Sources", "Landscape and material nodes": "Scene file", "Real and fictional parts": "Accuracy", **{t["how_h"]: "Method" for t in TOOLS}, "Limits": "Known issues", "Installation": "Setup", "More posts": "Related", "Socials": "Profiles"}
 LABELS.update({p["sci_h"]: "Calculator" for p in PROJECTS}); LABELS.update({p["story"][0]: "Epektasis Cosmica" for p in PROJECTS if "story" in p}); LABELS.update({t["demo_h"]: "Demo" for t in TOOLS}); LABELS.update({k: "Output" for k in ("Example and releases", "In Blender", "The test field", "Output of the demo")})
 def number(body):
     """Numbers the sections of a page (01 / Label) and the images in it (1/12). Headings inside articles are left alone."""
@@ -334,8 +335,9 @@ body = f'''<section class="g-black sec"><div class="wrap split" style="align-ite
 <div class="web" data-edges="{esc(json.dumps(EDGES))}"><svg aria-hidden="true" preserveAspectRatio="none"></svg>{webcol("Renders", WEB[0])}{webcol("Tools", WEB[1])}{webcol("Research", WEB[2])}</div>
 <div class="web-say" aria-live="polite"><p class="lede measure">Several projects share a subject or a data source. I rendered the Roman Space Telescope, for example, and some of my tools read its images.</p></div></div></section>'''
 page("about.html", "About | Emil van Dam", "Emil Ramon van Dam: 3D environment artist focused on procedural content generation, Game Graphics Production student at Howest DAE, and amateur astronomer.", body, "black", ("home",), og="pfp.jpg", kind="profile", ld=person)
-body = f'''<section class="g-black sec"><div class="wrap">{tag("<b>Plygon</b> <i>/</i> Contact")}<h1>Contact and profiles</h1><p class="lede" style="margin:1.5rem 0 3rem">I'm open to internships, junior roles and freelance work, and to corrections on the astronomy.</p><ul class="big-links">{MAIL_ROW}{"".join(f'<li><a href="{u}"><b>{t}</b><span>{n}</span></a></li>' for t, u, n in PROFILES)}</ul></div></section>'''
-page("contact.html", "Contact | Emil van Dam", "Email and profiles for Emil van Dam.", body, "black", og="pfp.jpg")
+body = f'''<section class="g-black sec"><div class="wrap">{tag("<b>Plygon</b> <i>/</i> Contact")}<h1>{"Contact me by email" if EMAIL else "Contact"}</h1><p class="lede" style="margin-top:1.5rem">{"Email is the best way to reach me. " if EMAIL else ""}I'm open to internships, junior roles and freelance work, and to corrections on the astronomy.</p>{f'<div class="btns"><a class="btn" href="{{{{EMAIL_LINK}}}}">Send an email</a><a class="mono" href="{{{{EMAIL_LINK}}}}">{EMAIL}</a></div>' if EMAIL else ""}</div></section>
+<section class="g-black sec same" id="socials"><div class="wrap split"><h2>Socials</h2><div><ul class="big-links">{"".join(f'<li><a href="{u}"><b>{t}</b><span>{n}</span></a></li>' for t, u, n in PROFILES)}</ul></div></div></section>'''
+page("contact.html", "Contact | Emil van Dam", "Contact Emil van Dam by email. Also on ArtStation, LinkedIn, GitHub, YouTube and Instagram.", body, "black", og="pfp.jpg")
 body = '<section class="g-black sec"><div class="wrap"><h1>Page not found</h1><p class="lede" style="margin:1.5rem 0 2rem">The page may have moved, or the address may contain a typo.</p><div class="btns"><a class="btn" href="/index.html">Home</a><a class="btn" href="/work.html">Work</a><a class="btn" href="/blog.html">Blog</a></div></div></section>'
 page("404.html", "Page not found | Emil van Dam", "Page not found.", body, "black", index=False)
 
@@ -369,4 +371,4 @@ INFO = {f"projects/{p['slug']}.html": ("Work", f"{p['tags']} {p['method']}") for
 INFO.update({f"blog/{p['slug']}.html": ("Post" if "tools" in p["tags"].split() else "Article", p["tags"]) for p in POSTS})
 INFO.update({f"tools/{t['slug']}.html": ("Page", "tools") for t in TOOLS})
 search.write(PAGES, INFO)
-print(len(PAGES) + 1, "pages;", "contact address set" if EMAIL else "CONTACT_EMAIL not set, marker shown")
+print(len(PAGES) + 1, "pages;", "contact address set" if EMAIL else "email links left out")
