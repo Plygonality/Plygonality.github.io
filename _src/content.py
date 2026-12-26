@@ -173,8 +173,8 @@ OBJECTS = [
 ]
 from figures import RECFIGS
 # stars = how many stars of this project count on the homepage. Count a star once, in the first project that analysed it.
-# Stars analysed: one line per search, (what, stars whose data was really analysed). The homepage shows the sum, rounded down
-# to a hundred, because the first two searches may share a few stars. Add a line for every new search.
+# Stars analysed: one line per search, (what, stars whose data was really analysed). The homepage shows the sum.
+# A star that is in two searches counts twice, and the astronomy page says so. Add a line for every new search.
 SEARCHES = [("the brown dwarf search", 1432), ("the search that led to TIC 259784884", 888), ("a TESS Sector 70 search that found nothing new", 200)]
 RECORDS = [
  dict(id="tic-259784884", title="Eclipses in a known binary star", date="2026-12-19", facts=[("Question", "Does this binary star, known from Gaia, also eclipse?"), ("Data", "TESS two-minute light curves, sectors 1, 67 and 101 to 105, from 2018 to 2026. Gaia DR3 orbit"), ("Method", "Search of 888 TESS light curves, then folding on the best period and comparison with Gaia's independent orbit"), ("Result", "Four deep and seven shallow eclipses, on a period of 28.63463 days"), ("Check", "Gaia's orbit predicts the second eclipse at phase 0.661. TESS shows it at 0.670"), ("Open", "Masses, radii and star types are not worked out. VSX accepts no submissions until version 2.0, expected in mid-2027")], links=link("blog/tic-259784884.html", "Read the post") + link(G + "TIC259784884-eclipsing-binary", "Repository", False), fig=RECFIGS["tic"],
