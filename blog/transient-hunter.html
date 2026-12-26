@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ACHIRD 0.2.0: Transient Hunter | Emil van Dam</title>
+<title>ACHIRD 0.0.9: Transient Hunter | Emil van Dam</title>
 <meta name="description" content="An optional part of ACHIRD that watches Roman&#x27;s public catalogues for sources that appear, vanish or change.">
 <meta name="author" content="Emil Ramon van Dam">
 <link rel="canonical" href="https://plygonality.github.io/blog/transient-hunter.html">
 <link rel="icon" href="../favicon.png" type="image/png">
 <link rel="alternate" type="application/atom+xml" title="Emil van Dam, blog" href="../feed.xml">
 <meta property="og:type" content="article">
-<meta property="og:title" content="ACHIRD 0.2.0: Transient Hunter | Emil van Dam">
+<meta property="og:title" content="ACHIRD 0.0.9: Transient Hunter | Emil van Dam">
 <meta property="og:description" content="An optional part of ACHIRD that watches Roman&#x27;s public catalogues for sources that appear, vanish or change.">
 <meta property="og:url" content="https://plygonality.github.io/blog/transient-hunter.html">
 <meta property="og:image" content="https://plygonality.github.io/art/11.jpg">
@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="../css/site.css?v=59">
 <link rel="stylesheet" href="../css/search.css?v=59">
 <script>document.documentElement.classList.add("js")</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "ACHIRD 0.2.0: Transient Hunter", "datePublished": "2026-12-23", "author": {"@type": "Person", "name": "Emil Ramon van Dam", "url": "https://plygonality.github.io/"}, "description": "An optional part of ACHIRD that watches Roman's public catalogues for sources that appear, vanish or change.", "url": "https://plygonality.github.io/blog/transient-hunter.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "ACHIRD 0.0.9: Transient Hunter", "datePublished": "2026-12-23", "author": {"@type": "Person", "name": "Emil Ramon van Dam", "url": "https://plygonality.github.io/"}, "description": "An optional part of ACHIRD that watches Roman's public catalogues for sources that appear, vanish or change.", "url": "https://plygonality.github.io/blog/transient-hunter.html"}</script>
 </head>
 <body id="top" class="g-graphite">
 <a class="skip" href="#main">Skip to content</a>
@@ -32,8 +32,8 @@
 <button class="burger" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav class="nav" id="nav" aria-label="Site"><a href="../work.html">Work</a><a href="../tools.html">Tools</a><a href="../astronomy.html">Astronomy</a><a href="../blog.html" aria-current=page>Blog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a></nav></div><div class="progress" aria-hidden="true"></div></header>
 <main id="main">
-<div class="g-graphite plus"><div class="wrap post-head"><div><p class="tag"><b>Blog</b> <i>/</i> tools</p><h1>ACHIRD 0.2.0: Transient Hunter</h1></div><p class="meta"><span>Emil van Dam</span><time datetime="2026-12-23">23 December 2026</time><span>2 min read</span><span class="mark m2">Tested on synthetic data</span></p></div></div>
-<div class="g-slate" style="padding-block:var(--s5) var(--s6)"><div class="wrap post-grid"><nav class="toc" aria-label="Contents"><p>On this page</p><ol><li><a href="#each-run">Each run</a></li><li><a href="#draft-reports">Draft reports</a></li><li><a href="#tests">Tests</a></li><li><a href="#installation">Installation</a></li></ol></nav><article class="post"><p>ACHIRD 0.2.0 has a new optional part, Transient Hunter. It watches the public source catalogues of the Roman Space Telescope and looks for anything that appeared, vanished or changed in brightness.</p>
+<div class="g-graphite plus"><div class="wrap post-head"><div><p class="tag"><b>Blog</b> <i>/</i> tools</p><h1>ACHIRD 0.0.9: Transient Hunter</h1></div><p class="meta"><span>Emil van Dam</span><time datetime="2026-12-23">23 December 2026</time><span>2 min read</span><span class="mark m2">Tested on synthetic data</span></p></div></div>
+<div class="g-slate" style="padding-block:var(--s5) var(--s6)"><div class="wrap post-grid"><nav class="toc" aria-label="Contents"><p>On this page</p><ol><li><a href="#each-run">Each run</a></li><li><a href="#draft-reports">Draft reports</a></li><li><a href="#tests">Tests</a></li><li><a href="#installation">Installation</a></li></ol></nav><article class="post"><p>ACHIRD 0.0.9 has a new optional part, Transient Hunter. It watches the public source catalogues of the Roman Space Telescope and looks for anything that appeared, vanished or changed in brightness.</p>
       <p>When I <a href="at-2026anlz.html">reported AT 2026anlz</a>, someone else had been ten and a half minutes faster. Transient Hunter can check for new data every half hour, without me having to be there.</p>
       <h2 id="each-run">Each run</h2>
       <p>On each run it downloads the new catalogues and lines them up with older ones of the same field and filter. Position and brightness are matched on the sources they share, so a small calibration difference between exposures doesn't look like a change in the sky.</p>
