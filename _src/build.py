@@ -1,14 +1,14 @@
 """Builds every page of plygonality.github.io. Python standard library only.
 Run from the repository root:  python _src/build.py
 Page text is in _src/content.py, article text in _src/posts/. The output is plain HTML that GitHub Pages serves as is.
-The contact address is read from the environment variable CONTACT_EMAIL. Without it the email links go to the contact page."""
+The contact address is EMAIL below. Set the environment variable CONTACT_EMAIL to use another one, or leave that empty to hide it: the email links then go to the contact page."""
 import math, html, json, os, re, datetime
 import search
 from content import *
 
 SITE = "https://plygonality.github.io/"
 V = "59"
-EMAIL = os.environ.get("CONTACT_EMAIL", "").strip()
+EMAIL = os.environ.get("CONTACT_EMAIL", "er.vandam.3d@gmail.com").strip()
 MAIL_ROW = f'<li><a href="{{{{EMAIL_LINK}}}}"><b>Email</b><span>{EMAIL}</span></a></li>' if EMAIL else ""
 NAV = [("work.html", "Work"), ("tools.html", "Tools"), ("astronomy.html", "Astronomy"), ("blog.html", "Blog"), ("about.html", "About"), ("contact.html", "Contact")]
 SIZES = json.load(open("_src/sizes.json"))
@@ -369,4 +369,4 @@ INFO = {f"projects/{p['slug']}.html": ("Work", f"{p['tags']} {p['method']}") for
 INFO.update({f"blog/{p['slug']}.html": ("Post" if "tools" in p["tags"].split() else "Article", p["tags"]) for p in POSTS})
 INFO.update({f"tools/{t['slug']}.html": ("Page", "tools") for t in TOOLS})
 search.write(PAGES, INFO)
-print(len(PAGES) + 1, "pages;", "contact address set" if EMAIL else "CONTACT_EMAIL not set, marker shown")
+print(len(PAGES) + 1, "pages;", "contact address set" if EMAIL else "NO CONTACT ADDRESS, email links hidden")
