@@ -185,6 +185,7 @@ ASTRO_LINKS = [("ACHIRD", "Searches data from several observatories.", "{{tools/
 
 # ---------------------------------------------------------------- posts
 POSTS = [
+ dict(slug="achird-0-1-1", date="2026-12-26", tags="tools astronomy", title="ACHIRD 0.1.1", desc="My tools for searching public telescope data are now one program, with one list for everything they find.", mark=(2, "Usable, partly untested"), related=["achird-radio", "transient-hunter"]),
  dict(slug="achird-radio", was="astron-public-data-toolbox", date="2026-12-25", tags="tools astronomy", title="Achird Radio 0.1.0", desc="First release of a free toolbox that downloads public data from radio telescopes, measures what's in it and checks the result.", mark=(2, "Usable, partly untested"), og="art/blog/achird-radio/card.jpg", related=["transient-hunter", "at-2026anlz"]),
  dict(slug="transient-hunter", date="2026-12-23", tags="tools", title="ACHIRD 0.2.0: Transient Hunter", desc="An optional part of ACHIRD that watches Roman's public catalogues for sources that appear, vanish or change.", mark=(2, "Tested on synthetic data"), og="art/11.jpg", related=["at-2026anlz", "tic-259784884"]),
  dict(slug="tic-259784884", tags="astronomy", date="2026-12-19", title="TIC 259784884, an eclipsing binary in Indus", desc="Eclipses in TESS data for a star that Gaia already listed as a binary, on an eccentric 28.6-day orbit.", related=["gaia-tess-brown-dwarfs", "at-2026anlz"], mark=(3, "Measured"), og="phase_plot_mono.png"),
