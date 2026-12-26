@@ -204,7 +204,7 @@ P = {p["slug"]: p for p in PROJECTS}
 def webcol(title, items): return f"<div><h3>{title}</h3><ul>" + "".join(f'<li><button type="button" data-n="{a}" data-href="{{{{{h}}}}}" aria-pressed="false">{b}</button></li>' for a, b, h in items) + "</ul></div>"
 # Renders and tools are counted from the content, so these numbers follow new work
 RENDERS = sum(1 + sum(not x[1].startswith("Detail") and "/img-" not in x[0] for x in p["images"]) for p in PROJECTS) + len(PIECES)
-STATS = [(RENDERS, "renders", "Blender"), (len(TOOLS), "open-source tools", "Python"), ("1,463", "stars searched for transits", "Gaia and TESS")]
+STATS = [(RENDERS, "renders", "Blender"), (len(TOOLS), "open-source tools", "Python"), (f'{sum(r.get("stars", 0) for r in RECORDS):,}', "stars analysed", "Gaia and TESS")]
 # The opening of the live site, markup unchanged. Its styles are under "Home: opening" in site.css
 HERO = '''<div class="hero">
   <div class="wrap">
