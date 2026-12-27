@@ -21,7 +21,7 @@ Aladin Lite 3.9.5 (LGPL-3.0-or-later) is served from `js/vendor/`, an unmodified
 ## Design notes
 
 - **Colour.** Near-black, white and one mid grey. Only the renders and telescope images have colour. Two data series differ in brightness, line style or marker.
-- **Type.** Funnel Sans for headings and text, JetBrains Mono in small capitals for labels, numbers and buttons. The opening of the home page keeps Achtkant and Inter.
+- **Type.** Achtkant for all headings (h1 to h6), Funnel Sans for text, JetBrains Mono in small capitals for labels, numbers and buttons. The opening of the home page uses Achtkant and Inter.
 - **Sections** start with a number and a label (01 / About), then a large heading. Hairlines that end in a small cross separate them.
 - **Buttons** are pills: white for the main action, outlined for the second. The chosen option is always white.
 - **Motion** answers an action or shows how a figure is read. Nothing loops, and all of it is off when the visitor's system asks for reduced motion.
