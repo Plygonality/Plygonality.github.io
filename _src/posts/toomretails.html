@@ -1,0 +1,57 @@
+<p>When two galaxies pass close to each other, gravity can pull their stars out into long tails. How many stars a galaxy loses depends on which way it spins. I tested that in ToomreTails, a small simulation that's now on GitHub. One of its galaxies loses 49 percent of its stars when it spins in the same direction as the orbit, and 18 percent when it spins the other way.</p>
+
+      <figure>
+        <video src="../art/blog/toomretails/encounter.mp4" poster="../art/blog/toomretails/encounter.webp" width="1280" height="720" style="display:block;width:100%;height:auto" controls muted playsinline preload="none" aria-label="Two spiral galaxies, one blue and one rose, pass each other. Afterwards each has a long curved tail, and some of its stars circle the other galaxy."></video>
+        <figcaption>The standard encounter, with 90,000 stars per galaxy. 28 seconds, no sound.</figcaption>
+      </figure>
+
+      <h2>Two ways to spin</h2>
+      <p>A star that turns with the orbit moves along with the passing galaxy for a while. It's pulled in nearly the same direction the whole time, and that adds up. A star that turns against the orbit passes the other galaxy quickly, so the pull has less time to work.</p>
+
+      <figure>
+        <div class="cutouts">
+          <div>
+            <p class="cutout-label">With the orbit</p>
+            <div class="cutout"><img class="on" src="../art/blog/toomretails/spin-with.webp" alt="A blue galaxy with a broad, dense tail curving away from it, and a second disc of its stars around the other core" width="900" height="900" style="image-rendering:auto" loading="lazy"></div>
+          </div>
+          <div>
+            <p class="cutout-label">Against the orbit</p>
+            <div class="cutout"><img class="on" src="../art/blog/toomretails/spin-against.webp" alt="The same galaxy with a larger disc left, thinner streams of stars, and almost no stars around the other core" width="900" height="900" style="image-rendering:auto" loading="lazy"></div>
+          </div>
+        </div>
+        <figcaption>Galaxy 1 at the end of both runs, from the same viewpoint. The other bright dot is the core of galaxy 2, whose own stars are hidden here.</figcaption>
+      </figure>
+
+      <table class="post-table">
+        <thead><tr><th>Galaxy 1</th><th>Flung away</th><th>Captured</th><th>Lost in total</th></tr></thead>
+        <tbody>
+          <tr><td>With the orbit</td><td>29.0%</td><td>19.8%</td><td>48.8%</td></tr>
+          <tr><td>Against the orbit</td><td>13.1%</td><td>5.2%</td><td>18.3%</td></tr>
+        </tbody>
+      </table>
+      <p>Galaxy 2 has a different tilt and goes from 45.9 to 17.2 percent. For both, that's 0.37 times as many stars.</p>
+      <p>Captured stars now belong to the other galaxy. Flung away means far from both cores, which isn't the same as gone. In the standard run 28.6 percent of all stars end up out there, but only 18.3 percent move fast enough to escape. The rest would fall back later.</p>
+
+      <h2>When spin hardly matters</h2>
+      <p>This only holds if the galaxies miss each other by enough. My first description of the orbit didn't say which way the small sideways speed pointed. One way, the cores pass at a distance of 0.47, a bit over a third of a disc's radius. The other way it's 0.12, almost head-on. In a test of that second orbit with 10,000 stars per galaxy, galaxy 1 lost 36 percent with the orbit and 33 percent against it. The standard run uses the wider pass.</p>
+
+      <h2>The shortcut from 1972</h2>
+      <p>The name comes from Alar and Jüri Toomre. In 1972 they showed how much of these shapes you can get with a simple method: put all the mass of a galaxy in its core, and let the stars feel the two cores but not each other. ToomreTails does the same.</p>
+      <p>That leaves out the end of the story. In a real encounter this close, the galaxies lose speed to the stars and dark matter around them, fall back and merge. Here nothing slows the cores down, so they never merge. I'd trust the young tails and bridges, and not what happens long after the pass. It's also not a model of any real pair of galaxies.</p>
+
+      <h2>Try it</h2>
+      <p>The window has sliders for the mass of galaxy 2, the approach speed, the miss distance and both tilts, and a button to flip each spin. It looks like this website.</p>
+
+      <figure>
+        <img src="../art/blog/toomretails/window.webp" alt="The ToomreTails window: the two galaxies at the top, five sliders at the bottom left, and the shares of captured and flung away stars at the bottom right" width="1100" height="860" loading="lazy">
+        <figcaption>With the spin of galaxy 2 flipped, and 6,000 stars per galaxy.</figcaption>
+      </figure>
+
+      <p>You need Python 3.11 or newer:</p>
+      <pre tabindex="0" style="margin-bottom:1.6rem"><code>git clone https://github.com/Plygonality/ToomreTails
+cd ToomreTails
+python -m pip install -r requirements.txt
+python window.py</code></pre>
+      <p>The automatic tests pass on Windows and Linux, but the window itself has only been opened on Linux. <code>python make_video.py out.mp4</code> renders the video above in 1920 by 1080, and needs ffmpeg.</p>
+      <p class="muted">AI wrote the code from my description, and helped write this post.</p>
+      <p><a class="button" href="https://github.com/Plygonality/ToomreTails">ToomreTails on GitHub</a></p>

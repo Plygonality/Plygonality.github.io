@@ -189,6 +189,7 @@ ASTRO_LINKS = [("ACHIRD", "Searches data from several observatories.", "{{tools/
 
 # ---------------------------------------------------------------- posts
 POSTS = [
+ dict(slug="toomretails", date="2026-12-27", tags="tools astronomy", title="ToomreTails: how a passing galaxy pulls out tails", desc="A simulation of two galaxies passing each other. The one that spins against the orbit keeps far more of its stars.", mark=(3, "Measured in a simulation"), og="art/blog/toomretails/card.jpg", related=["achird-radio", "tic-259784884"]),
  dict(slug="achird-0-1-2", date="2026-12-26", tags="tools astronomy", title="ACHIRD 0.1.2", desc="Fixes a bug that could freeze the dashboard of Transient Hunter.", mark=(2, "Usable, partly untested"), related=["achird-0-1-1", "transient-hunter"]),
  dict(slug="achird-0-1-1", date="2026-12-26", tags="tools astronomy", title="ACHIRD 0.1.1", desc="My tools for searching public telescope data are now one program, with one list for everything they find.", mark=(2, "Usable, partly untested"), related=["achird-radio", "transient-hunter"]),
  dict(slug="achird-radio", was="astron-public-data-toolbox", date="2026-12-25", tags="tools astronomy", title="Achird Radio 0.1.0", desc="First release of a free toolbox that downloads public data from radio telescopes, measures what's in it and checks the result.", mark=(2, "Usable, partly untested"), og="art/blog/achird-radio/card.jpg", related=["transient-hunter", "at-2026anlz"]),
