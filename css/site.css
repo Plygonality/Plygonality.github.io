@@ -518,3 +518,33 @@ h2 { font-size: clamp(2.4rem, 6.2vw, 6rem); line-height: .95; letter-spacing: -.
 a.row::after, .pager a::after, .big-links a::after { --orb: inset(0 round 4px); } .lab input { --orb: inset(0 round 3px); }
 .btns { gap: .5rem; }
 @media (max-width: 52rem) { .js .nav, .js .nav a { border-radius: 0; } .js .nav { overflow: auto; } }
+
+/* Home banner: ASCII patch under the pointer or finger. Sits between the banner image and the text */
+.hero { position: relative; isolation: isolate; }
+.hero > .wrap { position: relative; z-index: 2; }
+.hero > .ascii { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+/* Phones: a thin dark edge that follows the letters, where the text sits closer to bright characters */
+@media (max-width: 47.99rem) {
+  .hero .handle, .hero .tagline, .hero .hero-links a, .hero .scroll-down { text-shadow: 0 0 2px #050505, 0 0 5px #050505; }
+  .hero h1 { text-shadow: 0 0 3px #050505, 0 0 10px #050505; }
+}
+.hero .handle, .hero .scroll-down { color: #b4b4b4; }
+
+/* Banner into plus grid: no line. The last 5rem of the image fade into the page's own black, where the grid's first row sits */
+.hero { --bg: #050505; border-bottom: 0;
+  background:
+    linear-gradient(to top, #050505 0, rgba(5,5,5,.96) 1rem, rgba(5,5,5,.74) 2.5rem, rgba(5,5,5,.3) 4rem, transparent 5rem),
+    linear-gradient(to bottom, rgba(5,5,5,.42) 0%, rgba(5,5,5,.72) 58%, rgba(5,5,5,.8) 100%),
+    var(--hero-img) center 60% / cover no-repeat, var(--bg); }
+/* The top half of that first row, which the section below cuts off */
+.hero::after { content: ""; position: absolute; z-index: 1; bottom: 0; height: 6px; left: 50%; translate: -50% 0; width: calc(min(100%, 100rem) - 2 * var(--gutter) + var(--cell)); pointer-events: none; opacity: .2;
+  background: var(--plus) 50% calc(100% + var(--cell) / 2) / calc(100% / (var(--cols) + 1)) var(--cell); }
+@media (max-width: 47.99rem) { .hero::after { opacity: .13; } }
+/* ASCII / off/on, in the banner's top right corner, on the same right edge as the menu */
+.ascii-switch { position: absolute; z-index: 3; top: .9rem; right: max(var(--gutter), calc(50% - 50rem + var(--gutter))); padding: .5rem .7rem; border: 1px solid rgba(255,255,255,.22); border-radius: 4px; background: rgba(5,5,5,.82); color: #fff; font: 400 .69rem/1 var(--code); letter-spacing: .09em; text-transform: uppercase; white-space: nowrap; cursor: pointer; transition: border-color .25s; }
+.ascii-switch::before { content: ""; position: absolute; inset: -.6rem; } /* a finger-sized target around a small button */
+.ascii-switch i { font-style: normal; color: #858585; } .ascii-switch b { font-weight: 400; color: #858585; transition: color .25s; }
+.ascii-switch[aria-pressed="false"] b:first-child, .ascii-switch[aria-pressed="true"] b:last-child { color: #fff; }
+@media (hover: hover) { .ascii-switch:hover { border-color: #fff; } }
+@media (max-width: 47.99rem) { .ascii-switch { top: .75rem; } }
+.js .top.flat { -webkit-backdrop-filter: none; backdrop-filter: none; }

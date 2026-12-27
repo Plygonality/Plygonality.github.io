@@ -7,7 +7,7 @@ import search
 from content import *
 
 SITE = "https://plygonality.github.io/"
-V = "59"
+V = "60"
 EMAIL = os.environ.get("CONTACT_EMAIL", "").strip()
 if not EMAIL: raise SystemExit("CONTACT_EMAIL is not set, so nothing was built. Set it to the contact address, or to none to leave the email links out.")
 EMAIL = "" if EMAIL == "none" else EMAIL
@@ -239,7 +239,7 @@ body = f'''{HERO}
 <article class="find"><h3><a href="{{{{blog/at-2026anlz.html}}}}">AT 2026anlz, a fading source</a></h3>{fade_svg()}<p>A point source that became fainter and redder in Roman's commissioning images. Quinten Tomaro reported it first, and I reported it independently on the same day.</p>{mark(4, "Independently reported, type unknown")}</article>
 </div><div class="btns"><a class="btn" href="{{{{astronomy.html}}}}">Sky map and records</a></div></div></section>
 <section class="sec"><div class="wrap">{tag("Blog")}<h2>Recent posts</h2><ul class="lines">{"".join(postline(p) for p in POSTS[:5])}</ul><div class="btns"><a class="mono" href="{{{{blog.html}}}}">All posts</a></div></div></section>{LIGHTBOX}'''
-page("index.html", "Emil van Dam, 3D environment artist", "Emil van Dam (Plygon) builds procedural space environments in Blender, writes open-source tools for 3D software, and studies stars in public telescope data.", body, "black", ld=person, kind="profile")
+page("index.html", "Emil van Dam, 3D environment artist", "Emil van Dam (Plygon) builds procedural space environments in Blender, writes open-source tools for 3D software, and studies stars in public telescope data.", body, "black", ("ascii",), ld=person, kind="profile")
 
 # ---------- work ----------
 
