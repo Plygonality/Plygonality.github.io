@@ -7,7 +7,7 @@ import search
 from content import *
 
 SITE = "https://plygonality.github.io/"
-V = "61"
+V = "62"
 EMAIL = os.environ.get("CONTACT_EMAIL", "").strip()
 if not EMAIL: raise SystemExit("CONTACT_EMAIL is not set, so nothing was built. Set it to the contact address, or to none to leave the email links out.")
 EMAIL = "" if EMAIL == "none" else EMAIL
