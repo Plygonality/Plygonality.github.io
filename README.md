@@ -26,3 +26,4 @@ Aladin Lite 3.9.5 (LGPL-3.0-or-later) is served from `js/vendor/`, an unmodified
 - **Buttons** are pills: white for the main action, outlined for the second. The chosen option is always white.
 - **Motion** answers an action or shows how a figure is read. Nothing loops, and all of it is off when the visitor's system asks for reduced motion.
 - **Home banner.** `art/hero-europa.jpg` and `art/hero-europa-phone.jpg`, set in `css/site.css` as `--hero-img`. The earlier Earth banner is still in `art/hero-desktop.jpg` and `art/13.jpg`.
+- **ASCII effect on the home banner.** `js/ascii.js`, home page only; styles at the end of `css/site.css`. Patch size, trail length and the star area are at the top of the script. If the banner's position in the CSS changes, change `POS_Y` with it. The "ASCII / off/on" choice is stored in the visitor's browser.
