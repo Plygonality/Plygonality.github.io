@@ -1,23 +1,17 @@
-/* Home banner: the part under the mouse or finger turns into ASCII. No dependencies.
-   The banner is covered by small canvas tiles that stay hidden until they are needed. Each frame writes only the cells that change,
-   so the browser updates a small area around the pointer and never a full-width canvas. With the pointer at rest, nothing runs.
-   Reads the banner from the CSS background, so it follows the desktop/phone image switch. */
+/* Turns part of an image into ASCII under the mouse or finger. No dependencies. Used on the home banner and the 404 page.
+   The image is covered by small canvas tiles. Each frame writes only the cells that change, so the browser updates a small area around
+   the pointer and never a full-width canvas. With the pointer at rest, nothing runs. The places it runs are listed at the end. */
 (function () {
-  var hero = document.querySelector(".hero"); if (!hero) return;
-
   var RADIUS = 150, RADIUS_TOUCH = 105;  /* patch size, px */
   var LINGER = 0.9;                      /* seconds the trail takes to turn back into the image */
-  var SKY = 0.56;                        /* stars are only looked for above this part of the image */
-  var POS_Y = 0.6;                       /* must match "center 60%" in .hero's background */
   var RAMP = " .:;-~=+*!iltfjrxnuvczXYUJCLQOZ0mwqpdkhao#MW&8%B@", EXTRA = ".+*@-|"; /* EXTRA: dots and stars in the sky */
   var FONT = 'px "JetBrains Mono Live", ui-monospace, Menlo, monospace';
 
   var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var box = document.createElement("div"); box.className = "ascii"; box.setAttribute("aria-hidden", "true"); hero.insertBefore(box, hero.firstChild);
+  var OFF = 255, ramp;
 
-  var img = new Image(), src = "", ramp, ready = false;
-  var S, cw, ch, cols, rows, heat, limit, state, tint, light, strip, wide, fade, tiles, tc, tr, across, area;
-  var OFF = 255;
+  /* The ASCII / off/on choice counts for the whole site and is remembered on this device */
+  var use = true, watch = []; try { use = localStorage.getItem("ascii") !== "off"; } catch (e) {}
 
   function canvas(w, h) { var c = document.createElement("canvas"); c.width = w; c.height = h; return c.getContext("2d", { willReadFrequently: true }); }
   function smooth(a, b, x) { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
@@ -38,6 +32,16 @@
     return out;
   }
 
+  /* hero: the element the effect covers, with the image as its CSS background. o_.y: the vertical position of that background.
+     o_.sky: stars are only looked for above this part of the image. o_.fade: fade out at the bottom.
+     o_.all: everything is ASCII, and the pointer brings the image back */
+  function ascii(hero, o_) {
+  var box = document.createElement("div"); box.className = "ascii"; box.setAttribute("aria-hidden", "true");
+  hero.insertBefore(box, hero.firstChild);
+
+  var img = new Image(), src = "", ready = false;
+  var S, cw, ch, cols, rows, heat, limit, state, tint, light, strip, wide, fade, tiles, tc, tr, across, area;
+
   /* Work out a character and colour for every cell, and hand them to the graphics card. Runs on load and on resize */
   function build() {
     var w = hero.clientWidth, h = hero.clientHeight; if (!img.naturalWidth || !w || !h) return;
@@ -57,10 +61,10 @@
     var ad = a.getImageData(0, 0, T * cw, ch).data; strip = new Uint8Array(T * cw * ch);
     for (i = 0; i < strip.length; i++) { strip[i] = ad[i * 4 + 3]; ink[((i % (T * cw)) / cw) | 0] += strip[i] / 255 / (cw * ch); }
 
-    /* Same crop as background: center 60% / cover. Three samples per cell each way, enough to keep the stars */
+    /* Same crop as the image on the page. Three samples per cell each way, enough to keep the stars */
     var q = 3, sw = cols * q, sh = rows * q, sx = canvas(sw, sh);
     var f = Math.max(w / img.naturalWidth, h / img.naturalHeight), iw = img.naturalWidth * f, ih = img.naturalHeight * f;
-    var px = sw / (cols * cw / S), py = sh / (rows * ch / S), oy = (h - ih) * POS_Y;
+    var px = sw / (cols * cw / S), py = sh / (rows * ch / S), oy = (h - ih) * (o_.y || 0);
     sx.imageSmoothingQuality = "high";
     sx.drawImage(img, (w - iw) / 2 * px, oy * py, iw * px, ih * py);
     var d = sx.getImageData(0, 0, sw, sh).data;
@@ -74,7 +78,7 @@
 
     var out = tint = new Uint8Array(N * 4);
     var put = function (x, y, g, r, gr, b, al) { if (x < 0 || y < 0 || x >= cols || y >= rows) return; var o = (y * cols + x) * 4; out[o] = 6 + (r - 6) * al; out[o + 1] = 6 + (gr - 6) * al; out[o + 2] = 6 + (b - 6) * al; out[o + 3] = g; };
-    var stars = [], horizon = (oy + ih * SKY) * S / ch;
+    var stars = [], horizon = (oy + ih * o_.sky) * S / ch;
     for (y = 0; y < rows; y++) for (x = 0; x < cols; x++) {
       i = y * cols + x;
       if (y < horizon && L[i] < 0.1 && P[i] - L[i] > 0.045) {
@@ -108,13 +112,13 @@
       var u = Math.max(0, Math.min(gw - 1.001, (x + 0.5) / cols * gw - 0.5)), n = Math.max(0, Math.min(gh - 1.001, (y + 0.5) / rows * gh - 0.5)), ux = u | 0, ny = n | 0, fu = u - ux, fn = n - ny, o = (ny * gw + ux) * 3;
       for (k = 0; k < 3; k++) light[(y * cols + x) * 3 + k] = (soften[o + k] * (1 - fu) + soften[o + 3 + k] * fu) * (1 - fn) + (soften[o + gw * 3 + k] * (1 - fu) + soften[o + gw * 3 + 3 + k] * fu) * fn;
     }
-    /* Fade into the plus grid: how solid each line of pixels is */
-    fade = new Uint8Array(rows * ch); for (y = 0; y < rows * ch; y++) fade[y] = 255 * smooth(0.2, 5, (H - y) / S / 16);
+    /* Fade into the plus grid on the home page: how solid each line of pixels is */
+    fade = new Uint8Array(rows * ch); for (y = 0; y < rows * ch; y++) fade[y] = o_.fade ? 255 * smooth(0.2, 5, (H - y) / S / 16) : 255;
 
     /* Tiles of about 128 x 96 pixels, made when the pointer first reaches them. Small on purpose: a changed tile is sent to the screen
        as a whole, and on some computers that costs about 6 ms per megabyte */
-    tc = Math.ceil(128 / cw); tr = Math.ceil(96 / ch); across = Math.ceil(cols / tc); tiles = []; live = 0; box.textContent = "";
-    ready = true; if (on) wake();
+    tc = Math.ceil(128 / cw); tr = Math.ceil(96 / ch); across = Math.ceil(cols / tc); tiles = []; live = 0; touched.length = 0; box.textContent = "";
+    ready = true; fill(); if (on) wake();
   }
 
   function tile(n) {
@@ -148,8 +152,16 @@
     }); touched.length = 0;
   }
 
+  /* o.all: the resting state is ASCII everywhere */
+  function fill() {
+    if (!o_.all || !ready) return;
+    for (var y = 0, i = 0; y < rows; y++) for (var x = 0; x < cols; x++, i++) { heat[i] = 0; var to = use ? tint[i * 4 + 3] : OFF; if (to !== state[i]) cell(x, y, i, to); }
+    area = null; flush();
+  }
+
   /* Pointer state, in viewport coordinates so the patch stays put while the page scrolls */
-  var on = false, touch = false, cx = 0, cy = 0, last = null, moved = 0, raf = 0, before = 0, turn = 0, gap = 12;
+  var on = false, touch = false, cx = 0, cy = 0, last = null, moved = 0, raf = 0, before = 0, turn = 0, gap = 12, sent = 0;
+  function rest_(i) { return o_.all ? tint[i * 4 + 3] : OFF; }
   function wake() { if (!raf && ready && !document.hidden) { before = 0; raf = requestAnimationFrame(frame); } }
   function move(x, y, t) { if (!use) return; cx = x; cy = y; moved = performance.now(); touch = t; if (!on) last = null; on = true; wake(); }
   function leave() { on = false; last = null; wake(); }
@@ -179,38 +191,34 @@
     var a = cols, b = -1, c = rows, d = 0, rest = calm || (on && now - moved > 400), tick = (now / 160) | 0, near = false, late = false;
     /* Everything updates every frame while the trail is short. After a big sweep, tiles that only hold a fading trail
        update every second frame (30 a second), which keeps it under about 2.2 MB per frame */
-    turn++; var turns = live * tc * cw * tr * ch * 4 > 2.2e6 ? 2 : 1;
+    turn++; var turns = (o_.all ? sent : live) * tc * cw * tr * ch * 4 > 2.2e6 ? 2 : 1;
     if (area) for (y = area[1]; y < area[3]; y++) for (x = area[0]; x < area[2]; x++) {
       i = y * cols + x;
       if (x === area[0] || x % tc === 0) near = on && x0 !== undefined && ((x / tc) | 0) >= ((x0 / tc) | 0) && x < x1 && ((y / tr) | 0) >= ((y0 / tr) | 0) && y < y1 || (((x / tc) | 0) + ((y / tr) | 0) + turn) % turns === 0;
-      var ht = heat[i]; if (ht <= 0 && state[i] === OFF) continue;
-      var over = ht - limit[i], to = over <= 0 ? OFF : tint[i * 4 + 3];
+      var ht = heat[i]; if (ht <= 0 && state[i] === rest_(i)) continue;
+      var over = ht - limit[i], own = tint[i * 4 + 3], to = o_.all ? (over > 0 ? OFF : own) : over <= 0 ? OFF : own;
       /* Cells that are about to flip show a random character of about the same weight */
-      if (over > 0 && !rest && over < 0.07 && ht < 0.95 && to < 64) to = Math.min(63, to + 2 + (i * 7919 + tick * 104729) % 14);
+      if (!rest && to < 64 && ht < 0.95 && (o_.all ? ht > 0 && over > -0.07 : over < 0.07)) to = Math.min(63, to + 2 + (i * 7919 + tick * 104729) % 14);
       if (to !== state[i]) { if (near) cell(x, y, i, to); else late = true; }
-      if (ht > 0 || state[i] !== OFF) { if (x < a) a = x; if (x > b) b = x; if (y < c) c = y; d = y; }
+      if (ht > 0 || state[i] !== rest_(i)) { if (x < a) a = x; if (x > b) b = x; if (y < c) c = y; d = y; }
     }
     var any = b >= 0; area = any ? [a, c, b + 1, d + 1] : null;
-    flush();
+    sent = touched.length * turns; flush();
     /* Keep going while the trail fades or the pointer has just moved */
     if (on ? now - moved < 400 + LINGER * 1000 || late : any) raf = requestAnimationFrame(frame);
   }
 
-  /* At the top of the page there is only black behind the header, so its blur does nothing but slow every frame down */
-  var head = document.querySelector(".top"), flat = null;
-  function header() { var f = scrollY < 1; if (head && f !== flat) { flat = f; head.classList.toggle("flat", f); } }
-  addEventListener("scroll", header, { passive: true }); header();
-
-  /* ASCII / off/on. The choice is remembered on this device */
-  var use = true; try { use = localStorage.getItem("ascii") !== "off"; } catch (e) {}
+  /* ASCII / off/on */
   var sw = document.createElement("button"); sw.type = "button"; sw.className = "ascii-switch"; sw.setAttribute("aria-label", "ASCII effect");
   sw.innerHTML = '<span>ASCII</span> <i>/</i> <span><b>off</b><i>/</i><b>on</b></span>';
   function show() { sw.setAttribute("aria-pressed", String(use)); }
   sw.addEventListener("click", function (e) {
-    use = !use; show(); try { localStorage.setItem("ascii", use ? "on" : "off"); } catch (x) {}
-    if (!use) { on = false; last = null; wake(); } else if (e.detail && matchMedia("(hover: hover)").matches) move(e.clientX, e.clientY, false);
+    use = !use; watch.forEach(function (f) { f(); }); try { localStorage.setItem("ascii", use ? "on" : "off"); } catch (x) {}
+    if (use && !o_.all && e.detail && matchMedia("(hover: hover)").matches) move(e.clientX, e.clientY, false);
   });
   show(); hero.appendChild(sw);
+  watch.push(function () { show(); hero.classList.toggle("ascii-on", use); if (!use) { on = false; last = null; } if (o_.all) fill(); else wake(); });
+  hero.classList.toggle("ascii-on", use);
 
   /* Mouse and pen */
   hero.addEventListener("pointermove", function (e) { if (e.pointerType !== "touch") move(e.clientX, e.clientY, false); }, { passive: true });
@@ -227,4 +235,15 @@
   }
   var wait; new ResizeObserver(function () { clearTimeout(wait); wait = setTimeout(load, 150); }).observe(hero);
   if (document.fonts) document.fonts.load('500 10px "JetBrains Mono Live"').then(function () { ramp = null; load(); }, load);
+  }
+
+  /* At the top of the page there is only black behind the header, so its blur does nothing but slow every frame down */
+  var head = document.querySelector(".top"), flat = null;
+  function header() { var f = scrollY < 1; if (head && f !== flat) { flat = f; head.classList.toggle("flat", f); } }
+  addEventListener("scroll", header, { passive: true }); header();
+
+  /* Where it runs */
+  var hero = document.querySelector(".hero"), lost = document.querySelector(".lost");
+  if (hero) ascii(hero, { y: 0.6, sky: 0.56, fade: true }); /* y must match "center 60%" in .hero's background */
+  if (lost) ascii(lost, { y: 1, sky: 0.56, all: true });     /* 404, y as in .lost's background */
 })();

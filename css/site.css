@@ -548,3 +548,10 @@ a.row::after, .pager a::after, .big-links a::after { --orb: inset(0 round 4px); 
 @media (hover: hover) { .ascii-switch:hover { border-color: #fff; } }
 @media (max-width: 47.99rem) { .ascii-switch { top: .75rem; } }
 .js .top.flat { -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* 404: the banner's landscape in characters only. The pointer brings the render back */
+.lost { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: calc(100svh - 4rem); padding-block: 6rem 4.5rem;
+  --lost-img: url("../art/hero-europa-phone.jpg"); background: var(--lost-img) center 100% / cover no-repeat, #050505; }
+@media (min-width: 700px) { .lost { --lost-img: url("../art/hero-europa.jpg"); } }
+.lost > .ascii { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.lost > .wrap { position: relative; z-index: 1; width: 100%; }
