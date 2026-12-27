@@ -6,6 +6,7 @@
 <id>https://plygonality.github.io/</id>
 <updated>2026-12-27T12:00:00Z</updated>
 <author><name>Emil van Dam</name></author>
+<entry><title>FirstChirp: two black holes in 0.2 seconds of data</title><link href="https://plygonality.github.io/blog/firstchirp.html"/><id>https://plygonality.github.io/blog/firstchirp.html</id><updated>2026-12-27T12:00:00Z</updated><summary>I looked for the first recorded gravitational wave in LIGO&#x27;s public data, and simulated the two black holes that made it.</summary></entry>
 <entry><title>ToomreTails: how a passing galaxy pulls out tails</title><link href="https://plygonality.github.io/blog/toomretails.html"/><id>https://plygonality.github.io/blog/toomretails.html</id><updated>2026-12-27T12:00:00Z</updated><summary>A simulation of two galaxies passing each other. The one that spins against the orbit keeps far more of its stars.</summary></entry>
 <entry><title>ACHIRD 0.1.2</title><link href="https://plygonality.github.io/blog/achird-0-1-2.html"/><id>https://plygonality.github.io/blog/achird-0-1-2.html</id><updated>2026-12-26T12:00:00Z</updated><summary>Fixes a bug that could freeze the dashboard of Transient Hunter.</summary></entry>
 <entry><title>ACHIRD 0.1.1</title><link href="https://plygonality.github.io/blog/achird-0-1-1.html"/><id>https://plygonality.github.io/blog/achird-0-1-1.html</id><updated>2026-12-26T12:00:00Z</updated><summary>My tools for searching public telescope data are now one program, with one list for everything they find.</summary></entry>

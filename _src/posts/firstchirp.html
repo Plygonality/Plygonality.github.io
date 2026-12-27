@@ -1,0 +1,43 @@
+<p>On 14 September 2015 LIGO recorded a gravitational wave for the first time. Two black holes had merged, more than a billion light years away. The recording is public, so I looked for the wave in it myself. FirstChirp cleans the signal, simulates the two black holes that made it, and plays both on the same clock. It's now on GitHub.</p>
+      <figure>
+        <video src="../art/blog/firstchirp/merger.mp4" poster="../art/blog/firstchirp/merger.webp" width="1280" height="720" style="display:block;width:100%;height:auto" controls muted playsinline preload="none" aria-label="Two black holes with glowing discs circle each other faster and faster and become one. Below them a red simulated wave draws itself over the grey recording."></video>
+        <figcaption>The last 0.2 seconds, slowed down 48 times at the start and 217 times at the end. Grey is the recording, red is my simulation. 21 seconds, no sound. Data: <a href="https://gwosc.org">Gravitational Wave Open Science Center</a>, CC BY 4.0.</figcaption>
+      </figure>
+      <h2 id="finding-the-wave">Finding the wave</h2>
+      <p>In the raw recording you can't see it. Slow vibrations from the ground are hundreds of times larger than the wave. So I measured how loud the detector's own noise is at every frequency, divided the signal by that, and kept only what lies between 35 and 350 hertz.</p>
+      <figure>
+        <img src="../art/blog/firstchirp/cleaning.webp" alt="Two graphs of the same 0.8 seconds. Before cleaning there is only a slow, large swing. After cleaning, a short wave stands out in the middle that gets faster and stronger and then stops." width="1350" height="810" loading="lazy">
+        <figcaption>The same 0.8 seconds from the Hanford detector, before and after cleaning.</figcaption>
+      </figure>
+      <p>LIGO published its own cleaned version. I only used that as a check: the correlation with mine is 0.959, where 1 would be identical.</p>
+      <h2 id="simulating-the-merger">Simulating the merger</h2>
+      <p>Two black holes that circle each other lose energy to gravitational waves. They get closer, and circle faster. In the first frame of the video they're 960 km apart, and 0.2 seconds later they merge into one black hole of 63 solar masses. The rest of the 66 they started with left as gravitational waves.</p>
+      <p>I calculated that spiral from the masses LIGO found, 35.6 and 30.6 times the Sun. The simulated wave then goes through exactly the same cleaning as the recording, and slides along it until it fits best. The match is 0.80. It can't get to 1, because there's still noise in the recording. LIGO's own, much more precise prediction gets 0.85 with my cleaning.</p>
+      <h2 id="many-masses-fit">Many masses fit</h2>
+      <p>I also tried other masses, expecting one best answer. There isn't one. A whole band of pairs fits about equally well.</p>
+      <figure>
+        <img src="../art/blog/firstchirp/masses.webp" alt="Map of the match for every pair of masses between 12 and 60 solar masses. The best matches form a long curved band that follows the dashed lines of constant chirp mass." width="1200" height="1013" loading="lazy">
+        <figcaption>Brighter is a better match. The dashed lines connect pairs with the same chirp mass.</figcaption>
+      </figure>
+      <p>What the wave mostly shows is one combination of the two masses, the chirp mass. That sets how fast the spiral speeds up. How the total is split over the two black holes is much harder to see.</p>
+      <p>The best match in my scan is 44 and 20 solar masses. That's not a better measurement than LIGO's. My simulation is simplest right where the signal is strongest, in the last turns.</p>
+      <h2 id="what-isnt-real">What isn't real</h2>
+      <p>The video is partly invented, so this is what not to trust:</p>
+      <ul>
+        <li><strong>The discs and stars.</strong> The real pair probably had no bright discs. You'd have seen two black patches that distort the sky behind them.</li>
+        <li><strong>The bent light.</strong> For one black hole without spin the bending is exact. For two I add both effects together, and real gravity doesn't simply add.</li>
+        <li><strong>The last moment.</strong> The final plunge is a fitted curve. The exact answer needs numerical relativity, which means solving Einstein's equations on a large computer.</li>
+      </ul>
+      <h2 id="try-it">Try it</h2>
+      <p>The window has sliders for both masses and the distance, and shows the match while you move them.</p>
+      <figure>
+        <img src="../art/blog/firstchirp/window.webp" alt="The FirstChirp window: the recording in grey with the simulated wave in red on top, three sliders at the bottom left, and a match of 0.802 at the bottom right" width="1100" height="760" loading="lazy">
+        <figcaption>The window with LIGO's masses.</figcaption>
+      </figure>
+      <p>You need Python 3.11 or newer. The recording is downloaded the first time you start it:</p>
+      <pre tabindex="0" style="margin-bottom:1.6rem"><code>git clone https://github.com/Plygonality/FirstChirp
+cd FirstChirp
+python -m pip install -r requirements.txt
+python window.py</code></pre>
+      <p>The window itself has only been opened on Linux so far. The video in 1920 by 1080 is with the release, and <code>python make_video.py</code> renders it again. That takes about 40 minutes and needs ffmpeg. The README lists the paper behind every formula.</p>
+      <p><a class="button" href="https://github.com/Plygonality/FirstChirp">FirstChirp on GitHub</a></p>
