@@ -7,7 +7,7 @@ import search
 from content import *
 
 SITE = "https://plygonality.github.io/"
-V = "60"
+V = "61"
 EMAIL = os.environ.get("CONTACT_EMAIL", "").strip()
 if not EMAIL: raise SystemExit("CONTACT_EMAIL is not set, so nothing was built. Set it to the contact address, or to none to leave the email links out.")
 EMAIL = "" if EMAIL == "none" else EMAIL
@@ -338,8 +338,8 @@ page("about.html", "About | Emil van Dam", "Emil Ramon van Dam: 3D environment a
 body = f'''<section class="g-black sec"><div class="wrap">{tag("<b>Plygon</b> <i>/</i> Contact")}<h1>{"Contact me by email" if EMAIL else "Contact"}</h1><p class="lede" style="margin-top:1.5rem">{"Email is the best way to reach me. " if EMAIL else ""}I'm open to internships, junior roles and freelance work, and to corrections on the astronomy.</p>{f'<div class="btns"><a class="btn" href="{{{{EMAIL_LINK}}}}">Send an email</a><a class="mono" href="{{{{EMAIL_LINK}}}}">{EMAIL}</a></div>' if EMAIL else ""}</div></section>
 <section class="g-black sec same" id="socials"><div class="wrap split"><h2>Socials</h2><div><ul class="big-links">{"".join(f'<li><a href="{u}"><b>{t}</b><span>{n}</span></a></li>' for t, u, n in PROFILES)}</ul></div></div></section>'''
 page("contact.html", "Contact | Emil van Dam", "Contact Emil van Dam by email. Also on ArtStation, LinkedIn, GitHub, YouTube and Instagram.", body, "black", og="pfp.jpg")
-body = '<section class="g-black sec"><div class="wrap"><h1>Page not found</h1><p class="lede" style="margin:1.5rem 0 2rem">The page may have moved, or the address may contain a typo.</p><div class="btns"><a class="btn" href="/index.html">Home</a><a class="btn" href="/work.html">Work</a><a class="btn" href="/blog.html">Blog</a></div></div></section>'
-page("404.html", "Page not found | Emil van Dam", "Page not found.", body, "black", index=False)
+body = '<section class="g-black lost"><div class="wrap"><h1>Page not found</h1><p class="lede" style="margin:1.5rem 0 2rem">The page may have moved, or the address may contain a typo.</p><div class="btns"><a class="btn" href="/index.html">Home</a><a class="btn" href="/work.html">Work</a><a class="btn" href="/blog.html">Blog</a></div></div></section>'
+page("404.html", "Page not found | Emil van Dam", "Page not found.", body, "black", ("ascii",), index=False)
 
 # ---------- old addresses ----------
 # A tool or post that got another name has "was", its earlier address. That page forwards to the new one.
