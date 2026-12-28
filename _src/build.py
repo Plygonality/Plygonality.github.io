@@ -7,7 +7,7 @@ import search
 from content import *
 
 SITE = "https://plygonality.github.io/"
-V = "62"
+V = "63"
 EMAIL = os.environ.get("CONTACT_EMAIL", "").strip()
 if not EMAIL: raise SystemExit("CONTACT_EMAIL is not set, so nothing was built. Set it to the contact address, or to none to leave the email links out.")
 EMAIL = "" if EMAIL == "none" else EMAIL
@@ -185,9 +185,12 @@ def load_post(p):
     words = len(re.sub(r"<svg.*?</svg>|<[^>]+>", " ", s, flags=re.S).split())
     toc = [(a, re.sub("<.*?>", "", b)) for a, b in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', s)]
     return s, max(1, round(words / 220)), toc
-for p in POSTS: p["body"], p["mins"], p["toc"] = load_post(p)
+for p in POSTS:
+    wrong = set(p["tags"].split()) - {a for a, _ in TAGS}
+    if wrong or not p["tags"].split(): raise SystemExit(f'{p["slug"]}: {"unknown tag " + ", ".join(sorted(wrong)) if wrong else "no tag"}. The tags are in TAGS in _src/content.py.')
+    p["body"], p["mins"], p["toc"] = load_post(p)
 def postrow(p):
-    text = " ".join(re.sub(r"<svg.*?</svg>|<[^>]+>|\{\{.*?\}\}", " ", p["body"], flags=re.S).split())
+    text = " ".join(re.sub(r"<svg.*?</svg>|<[^>]+>|\{\{.*?\}\}", " ", f'{p["title"]} {p["desc"]} {p["tags"]} {nice(p["date"])} {p["body"]}', flags=re.S).split())  # everything the search box looks through
     return f'<li data-tags="{p["tags"]}" data-text="{esc(text)}"><a class="row post" href="{{{{blog/{p["slug"]}.html}}}}"><span class="soft num"><time datetime="{p["date"]}">{nice(p["date"])}</time></span><h3>{p["title"]}</h3><p class="soft">{p["desc"]} {p["mins"]} min read.</p></a></li>'
 def tool(t, i): return f'<li class="item"><details{" open" if i == 1 else ""}><summary><span class="tag">{i:02d}</span><h3>{t["name"]}</h3><b aria-hidden="true"></b></summary><div><p>{t["line"]}</p>{mark(*t["mark"])}<a class="mono" href="{{{{tools/{t["slug"]}.html}}}}">Open the demo</a></div></details><a class="circle go" href="{t["repo"]}" aria-label="{t["name"]} on GitHub" title="GitHub"></a></li>'
 TOOLSETS = [("3D software", TOOLS[:3]), ("Astronomy", TOOLS[3:])]
@@ -310,7 +313,7 @@ page("astronomy.html", "Astronomy | Emil van Dam", "Results by Emil van Dam from
 
 # ---------- blog ----------
 body = f'''<section class="g-slate sec"><div class="wrap">{head("Release notes and write-ups", "What changed in my tools, and what I found in telescope data.", "h1", "<b>Plygon</b> <i>/</i> Blog")}
-<div data-filter="posts" data-noun="posts" hidden><div class="split even" style="align-items:end"><div class="chips" role="group" aria-label="Filter posts">{chips([("", "All"), ("astronomy", "Astronomy"), ("tools", "Tools")], POSTS)}</div><div><label for="q" class="visually-hidden">Search posts</label><input class="field" id="q" type="search" placeholder="Search the full text"></div></div><p class="soft" data-count aria-live="polite" style="margin:1rem 0"></p></div>
+<div data-filter="posts" data-noun="posts" hidden><div class="split even" style="align-items:end"><div class="chips" role="group" aria-label="Filter posts">{chips([("", "All")] + TAGS, POSTS)}</div><div><label for="q" class="visually-hidden">Search posts</label><input class="field" id="q" type="search" placeholder="Search the full text"></div></div><p class="soft" data-count aria-live="polite" style="margin:1rem 0"></p></div>
 <ul class="rows" id="posts">{"".join(postrow(p) for p in POSTS)}</ul></div></section>'''
 page("blog.html", "Blog | Emil van Dam", "Release notes and write-ups by Emil van Dam: Plygon-mcp versions, and astronomy with TESS, Gaia and Roman data.", body, "slate")
 for p in POSTS:
