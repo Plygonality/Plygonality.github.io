@@ -1,33 +1,38 @@
-<p>In one Hubble image of the spiral galaxy M51, ACHIRD 0.1.2 found 99 sources. The new version finds 152,324 in the same file. The old number was that low because of a mistake in how it measured a star.</p>
+<p>In one Hubble image of the spiral galaxy M51, ACHIRD 0.1.2 found 99 sources. The new version finds 152,324 in the same file. The old one had mistaken the glow of the galaxy for a star.</p>
+
+      <p><strong>Update, 28 December:</strong> I tested 0.1.3 on real data after the release and found a bug. Don't use 0.1.3 on images from Roman yet, <a href="#roman-bug">because it takes them for simulations</a>.</p>
 
       <h2>A star 44 pixels wide</h2>
-      <p>A star is a point, but a telescope smears it out into a small blob. ACHIRD has to know the width of that blob, because it searches for things of that size. It used to measure the width on whatever it had detected first. In an empty field those are stars. In M51 it was the glow of the galaxy itself.</p>
-      <p>So in a piece of this image it decided that a star is 44 pixels wide. The real width is about 2. Then it blurred the image to match, and nearly every star disappeared.</p>
+      <p>A star is a point, but a telescope smears it out into a small blob. ACHIRD has to know how wide that blob is, because it searches for things of that size. It used to measure the width on whatever it had detected first. In an empty field those are stars. In M51 it was the galaxy.</p>
+      <p>So in a piece of this image it decided that a star is 44 pixels wide. The real width is about 2. It then blurred the image to match, and nearly every star disappeared.</p>
 
       <figure>
         <img src="../art/blog/achird-0-1-3/m51.webp" alt="The same black-and-white piece of M51 twice, full of small stars. On the left three orange circles, none of them on a bright star. On the right more than a thousand circles, on nearly every star." width="1616" height="800" loading="lazy">
         <figcaption>The same 400 by 400 pixels of M51. Every circle is a source that ACHIRD found: 3 in 0.1.2 (left) and 1,645 in 0.1.3 (right). Hubble, ACS camera, F606W filter, programme 14704, from the MAST archive. Processed data, not raw.</figcaption>
       </figure>
 
-      <p>Now it picks bright stars that stand alone, measures those, and compares the result with what the instrument should give. If the two don't agree, it uses the known value and tells you why.</p>
-      <p>Not all of those 152,324 are real. In two pieces of the image I compared the list with a second exposure, taken nine days later. About three in four sources were there again. The faintest ones are the least certain.</p>
-      <p>The full image also takes about a minute now. It was 20 minutes, although other things were running on that computer at the time. It does need more memory, 2.6 GB where it was 1.9.</p>
+      <p>Now it picks bright stars that stand alone, measures those, and compares the result with what the instrument should give. The full image went from 21.6 minutes to 66 seconds, because it no longer tries to split a whole galaxy into parts.</p>
+      <p>Not all 152,324 are real. I compared one piece of the image with a second exposure, taken nine days later. 77 percent of the sources were there again, corrected for chance. For sources at more than 20 times the noise it's 91 percent. Below 5 times it's 36, so leave those out if you need a clean list.</p>
 
-      <h2>"No match" when nobody answered</h2>
-      <p>To find out if something is already known, ACHIRD asks online catalogues. Sometimes one of them is down. In 0.1.2, a source could be called uncatalogued while one of the catalogues had never been asked.</p>
-      <p>That can't happen any more. No match, not checked and query failed are now three different answers. Run the same command again, and it only repeats the checks that are still open.</p>
+      <h2 id="novae">Four out of four novae</h2>
+      <p>I also used those two dates to test how well it finds changes. In 2022, Mandel and colleagues published the novae that Hubble saw in M51, white dwarfs that flare up and fade again. Fourteen of them lie in this image, and four were at their brightest on one of the two dates.</p>
+      <p>ACHIRD 0.1.3 marks those four and leaves the other ten alone. In 0.1.2 none of the fourteen was even in the list.</p>
+      <p>It also marks 27 other sources as new or gone. Sixteen are probably cosmic rays, particles that hit the detector and leave a bright dot. Four might be faint stars that really changed, but nobody has confirmed that.</p>
+
+      <h2 id="roman-bug">Real Roman images are called simulations</h2>
+      <p>Open a real image from Roman, and ACHIRD stamps it "SIMULATED DATA – NOT AN OBSERVATION". It recognises a simulation by two values in the header of the file, and the real files turn out to have the same ones. 0.1.2 has this bug too. I missed it because I had only run this part on test files, never on a real Roman image.</p>
+      <p>The width of a star goes wrong there as well. In the F062 filter ACHIRD measures 1.39 pixels, which is plausible, and rejects it because its limit is 0.92. It continues with 0.54, and the top of the list fills up with single broken pixels.</p>
+      <p>Transient Hunter works from the catalogues, so its candidates aren't affected.</p>
 
       <h2>Transient Hunter</h2>
-      <p>The <a href="achird-0-1-2.html">post about 0.1.2</a> left two bugs open, the missing alert and the wrong eight exposures. Both are fixed.</p>
-      <p>It also chooses better what to look at. Every candidate has to be checked in the images, and those are about 200 MB each. For 57 candidates from the COSMOS field, that check was done one by one. 47 were false, mostly sources that hadn't changed at all. The new order is based on what those had in common. For the same data it now wants to look at 34, and 26 of those are false.</p>
-      <p><a href="at-2026anlz.html">AT 2026anlz</a> is still among them, and so is AT 2026ajoc, the only other known transient I had a position for. Two that passed the image check dropped below the limit. The new order was also made from the same 57 candidates it's counted on here, so on another field it could do worse.</p>
+      <p>Every candidate has to be checked in the images, at about 200 MB each. I checked 57 candidates in the COSMOS field that way, and 47 were false. The new version ranks candidates by what those 47 had in common, and wants to look at 34 of the same 57. That's still 26 false ones. It could also do worse on another field, since these 57 are the ones it learned from.</p>
+      <p><a href="at-2026anlz.html">AT 2026anlz</a> is still found. But of the 21 known transients that Roman discovered in this field, 10 are missing, the same 10 as in 0.1.2. Four of them aren't in Roman's catalogues at their position, so this kind of search can't find them. Two sit so close to the core of a galaxy that they get mixed up with it, and four just miss the limits. Looser limits would bring some back, but I don't know yet how many false ones come with them.</p>
+      <p>The two bugs from the <a href="achird-0-1-2.html">post about 0.1.2</a>, the missing alert and the wrong eight exposures, are fixed.</p>
 
-      <h2>Also in this version</h2>
-      <p>The radio finder split large sources into pieces and gave each piece its own brightness. Compared with the LOFAR survey, a typical bright source came out at 47 to 71 percent of what it should be, depending on the field. Now that's 96 to 100 percent, though a wide double source can still be far off.</p>
-      <p>TESS files download again, and spectral lines in the mid-infrared get a name, marked as tentative. The <a href="https://github.com/Plygonality/ACHIRD_Skywatch/blob/v0.1.3/CHANGELOG.md">changelog</a> has the rest.</p>
-
-      <h2>What it still misses</h2>
-      <p>Of 21 known transients that Roman discovered, 0.1.2 missed 10. I don't know why yet. Their positions are on the Transient Name Server, which only lets programs in with a registered ID. Until I have those positions, I can't say if 0.1.3 does any better.</p>
+      <h2>The rest</h2>
+      <p>To find out if something is already known, ACHIRD asks online catalogues. 0.1.2 could call a source uncatalogued while one of them had never been asked. Now "no match" means that the catalogue answered.</p>
+      <p>The radio finder gave each piece of a large source its own brightness, so bright sources came out at about half of what the LOFAR survey says. They're now at 92 to 100 percent, depending on the field. A wide double source can still be far off.</p>
+      <p>The <a href="https://github.com/Plygonality/ACHIRD_Skywatch/blob/v0.1.3/CHANGELOG.md">changelog</a> has everything else.</p>
 
       <h2>How to update</h2>
       <p>Your candidates and settings stay where they are, but the results change. Don't mix lists from 0.1.2 and 0.1.3 in one analysis.</p>
@@ -35,5 +40,5 @@
       <pre tabindex="0" style="margin-bottom:1.6rem"><code>achird-env\Scripts\python.exe -m pip install ".\achird-0.1.3-py3-none-any.whl[all]" ".\achird_radio-0.1.3-cp312-cp312-win_amd64.whl[all]"
 achird-env\Scripts\achird.exe doctor</code></pre>
       <p>If you use Transient Hunter, run <code>achird hunter compare-again</code> once. It applies the new rules to the catalogues you already have.</p>
-      <p class="muted">AI helped with the code and the tests.</p>
+      <p class="muted">AI helped with the code and did most of the testing.</p>
       <p><a class="button" href="https://github.com/Plygonality/ACHIRD_Skywatch/releases/tag/v0.1.3">0.1.3 on GitHub</a></p>
