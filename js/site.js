@@ -60,17 +60,32 @@
   addEventListener("pageshow", function (e) { if (e.persisted) $$(".work .pic").forEach(function (p) { p.style.viewTransitionName = ""; }); });
 
   /* Filter plus search. The chosen tag lives in the address (blog.html#tools), so a filtered list can be linked to. */
+  /* Lower case without accents, with straight apostrophes */
+  function plain(s) { return s.replace(/\u2019/g, "'").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+  /* A name like FirstChirp is added again as two words, so that "chirp" finds it too */
+  function wordsOf(s) {
+    var names = s.match(/[\p{L}\p{N}]*\p{Ll}\p{Lu}[\p{L}\p{N}]*/gu) || [];
+    return " " + plain(s + " " + names.join(" ").replace(/(\p{Ll})(?=\p{Lu})/gu, "$1 "));
+  }
+  /* Is there a word that starts with w? "art" finds "artist" and not "start" */
+  function has(text, w) {
+    var letter = /[\p{L}\p{N}]/u;
+    for (var i = text.indexOf(w); i > -1; i = text.indexOf(w, i + 1)) if (!letter.test(w[0]) || !letter.test(text[i - 1])) return true;
+    return false;
+  }
   $$("[data-filter]").forEach(function (box) {
     var items = $$("[data-tags]", $("#" + box.getAttribute("data-filter"))), buttons = $$("button[data-tag]", box), input = $("input", box), count = $("[data-count]", box);
     var tag = "", noun = box.getAttribute("data-noun");
+    var texts = input ? items.map(function (it) { return wordsOf(it.getAttribute("data-text") || it.textContent); }) : [];
+    function tagged(it, t) { return !t || it.getAttribute("data-tags").split(" ").indexOf(t) > -1; }
     function apply() {
-      var q = input ? input.value.trim().toLowerCase().split(/\s+/) : [], n = 0;
-      items.forEach(function (it) {
-        var text = (it.textContent + " " + (it.getAttribute("data-text") || "")).toLowerCase();
-        var ok = (!tag || (" " + it.getAttribute("data-tags") + " ").indexOf(" " + tag + " ") > -1) && q.every(function (w) { return text.indexOf(w) > -1; });
-        it.hidden = !ok; n += ok;
+      var q = input ? plain(input.value).split(/\s+/).map(function (w) { return w.replace(/^[.,;:!?"'()]+|[.,;:!?"'()]+$/g, ""); }).filter(Boolean) : [], n = 0;
+      var found = items.filter(function (it, i) { return q.every(function (w) { return has(texts[i], w); }); });
+      items.forEach(function (it) { var ok = found.indexOf(it) > -1 && tagged(it, tag); it.hidden = !ok; n += ok; });
+      buttons.forEach(function (b) {
+        var t = b.getAttribute("data-tag"), num = $("small", b), c = found.filter(function (it) { return tagged(it, t); }).length;
+        b.setAttribute("aria-pressed", String(t === tag)); if (num) num.textContent = (c < 10 ? "0" : "") + c;  // what this button would show now
       });
-      buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-tag") === tag)); });
       if (count) count.textContent = n ? n + " of " + items.length + " " + noun : "Nothing matches. Clear the search or choose All.";
     }
     function fromHash() { var h = location.hash.slice(1); if (buttons.some(function (b) { return b.getAttribute("data-tag") === h; })) { tag = h; apply(); } }
