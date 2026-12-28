@@ -1,0 +1,46 @@
+<p>Most drawings of an atom show electrons circling a nucleus, like planets around the Sun. That picture is from 1913, and it's wrong. PsiSquared shows what replaced it, for hydrogen, the simplest atom there is. It's a desktop program in C++ and OpenGL, and it's now on GitHub.</p>
+      <figure>
+        <video src="../art/blog/psisquared/hydrogen.mp4" poster="../art/blog/psisquared/hydrogen.webp" width="1280" height="720" style="display:block;width:100%;height:auto" controls muted playsinline preload="none" aria-label="A tour of the program: an electron jumping between circular orbits, a wave closing on a circle, grainy clouds of points, a cloud that swings up and down, and solid surfaces, one of them cut open."></video>
+        <figcaption>The four views: Bohr, Wave, Orbital and Volume. Rendered frame by frame, not recorded live. 51 seconds, no sound.</figcaption>
+      </figure>
+      <h2>The orbits were wrong</h2>
+      <p>Niels Bohr let the electron circle only at certain distances. It jumps between them by taking in or giving off light, and the colours of that light come out almost exactly right. The orbits themselves don't exist.</p>
+      <p>In 1924 Louis de Broglie treated the electron as a wave. On a circle, a wave only closes if a whole number of wavelengths fits. That gives a reason why only some energies are allowed, but it's still a circle.</p>
+      <h2>A cloud instead</h2>
+      <p>What's left in the modern answer is a chance. For every place around the nucleus, quantum mechanics tells you how likely you are to find the electron there. That chance is written as |ψ|², psi squared, which is where the name comes from.</p>
+      <figure>
+        <img src="../art/blog/psisquared/cloud-volume.webp" alt="The same state twice. Left, a grainy cloud of points with two large lobes, a ring around the middle and a smaller copy of that shape in the centre. Right, the same shape as smooth light." width="1600" height="797" loading="lazy">
+        <figcaption>The same state (4d, m = 0) drawn in two ways. Left: five million points. Right: the chance itself, added up along every line of sight.</figcaption>
+      </figure>
+      <p>Each point on the left is one place where the electron could be found. The grain isn't an effect. It's what you'd get if you measured five million identical atoms and drew every result in one picture. I like it better than the smooth version.</p>
+      <p>The dark gaps are real too. The electron is never found exactly there, although it does turn up on both sides.</p>
+      <h2>When it moves</h2>
+      <p>As long as an atom stays in one state, its cloud keeps the same shape. Mix two states, and it starts to swing.</p>
+      <figure>
+        <img src="../art/blog/psisquared/beat.webp" alt="Three images of a glowing cloud. In the first the brightest part is above the middle, in the second it's in the middle, in the third it's below." width="1500" height="638" loading="lazy">
+        <figcaption>Half 1s and half 2p, at 0, 101 and 203 attoseconds. After 405 it's back where it started.</figcaption>
+      </figure>
+      <p>An attosecond is a billionth of a billionth of a second. In the video, one full swing takes three seconds.</p>
+      <h2>Two ways to draw it, one bug</h2>
+      <p>The points and the smooth volume are calculated separately, so they can check each other. Across the states I tested, they differ by 1.3 percent at most.</p>
+      <p>That check also found a mistake. A wave has positive and negative parts, and for some states the two views disagreed about which was which. Each picture looked fine by itself.</p>
+      <figure>
+        <img src="../art/blog/psisquared/surfaces.webp" alt="Left, eight smooth lobes, alternating light and dark grey. Right, a rounded shape with a quarter cut away, showing smaller shells nested inside." width="1600" height="797" loading="lazy">
+        <figcaption>The surface around 90 percent of the chance. Left: 4f, with positive parts light and negative parts dark. Right: 5d with a quarter cut away.</figcaption>
+      </figure>
+      <h2>What isn't real</h2>
+      <ul>
+        <li><strong>The colours and the light.</strong> An atom has no surface and no lamp shining on it. Brightness shows the chance, and the orange version is only a different palette.</li>
+        <li><strong>The moving points.</strong> They show how the chance flows around the nucleus. No electron follows that path.</li>
+        <li><strong>The timing in the Bohr view.</strong> Which jump comes next follows measured odds from NIST, but the speeds are made up so you can see them.</li>
+      </ul>
+      <h2>Try it</h2>
+      <p>You can set the state with three sliders, mix in a second one, cut the shape open, and save an image at up to four times the window size.</p>
+      <figure>
+        <img src="../art/blog/psisquared/window.webp" alt="The PsiSquared window: a 4f surface on the left with its energy and size below it, and a panel with sliders for the state on the right" width="1100" height="760" loading="lazy">
+        <figcaption>The Volume view. It looks like this website.</figcaption>
+      </figure>
+      <p>There's no download yet, so you have to build it yourself. The README has the steps for Windows and Linux. I haven't tested it on a real Windows computer yet, or measured how fast it runs on a graphics card.</p>
+      <p>The idea and the order of the views come from <a href="https://youtu.be/OSAOh4L41Wg">Simulating Atoms in C++</a> by kavan. The code is new.</p>
+      <p class="muted">AI wrote the code, from my plan.</p>
+      <p><a class="button" href="https://github.com/Plygonality/PsiSquared">PsiSquared on GitHub</a></p>
