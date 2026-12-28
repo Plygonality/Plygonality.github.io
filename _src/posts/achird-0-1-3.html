@@ -1,6 +1,6 @@
 <p>In one Hubble image of the spiral galaxy M51, ACHIRD 0.1.2 found 99 sources. The new version finds 152,324 in the same file. The old one had mistaken the glow of the galaxy for a star.</p>
 
-      <p><strong>Update, 28 December:</strong> a test on real data after the release found a bug. Don't use 0.1.3 on images from Roman yet, <a href="#roman-bug">because it takes them for simulations</a>.</p>
+      <p><strong>Update, 28 December:</strong> I tested 0.1.3 on real data after the release and found a bug. Don't use 0.1.3 on images from Roman yet, <a href="#roman-bug">because it takes them for simulations</a>.</p>
 
       <h2>A star 44 pixels wide</h2>
       <p>A star is a point, but a telescope smears it out into a small blob. ACHIRD has to know how wide that blob is, because it searches for things of that size. It used to measure the width on whatever it had detected first. In an empty field those are stars. In M51 it was the galaxy.</p>
@@ -12,21 +12,21 @@
       </figure>
 
       <p>Now it picks bright stars that stand alone, measures those, and compares the result with what the instrument should give. The full image went from 21.6 minutes to 66 seconds, because it no longer tries to split a whole galaxy into parts.</p>
-      <p>Not all 152,324 are real. In a second exposure of the same piece, taken nine days later, 77 percent of the sources were there again, corrected for chance. For sources at more than 20 times the noise it's 91 percent. Below 5 times it's 36, so leave those out if you need a clean list.</p>
+      <p>Not all 152,324 are real. I compared one piece of the image with a second exposure, taken nine days later. 77 percent of the sources were there again, corrected for chance. For sources at more than 20 times the noise it's 91 percent. Below 5 times it's 36, so leave those out if you need a clean list.</p>
 
       <h2 id="novae">Four out of four novae</h2>
-      <p>Those two dates also make a good test for finding changes. In 2022, Mandel and colleagues published the novae that Hubble saw in M51, white dwarfs that flare up and fade again. Fourteen of them lie in this image, and four were at their brightest on one of the two dates.</p>
+      <p>I also used those two dates to test how well it finds changes. In 2022, Mandel and colleagues published the novae that Hubble saw in M51, white dwarfs that flare up and fade again. Fourteen of them lie in this image, and four were at their brightest on one of the two dates.</p>
       <p>ACHIRD 0.1.3 marks those four and leaves the other ten alone. In 0.1.2 none of the fourteen was even in the list.</p>
       <p>It also marks 27 other sources as new or gone. Sixteen are probably cosmic rays, particles that hit the detector and leave a bright dot. Four might be faint stars that really changed, but nobody has confirmed that.</p>
 
       <h2 id="roman-bug">Real Roman images are called simulations</h2>
-      <p>Open a real image from Roman, and ACHIRD stamps it "SIMULATED DATA – NOT AN OBSERVATION". It recognises a simulation by two values in the header of the file, and the real files turn out to have the same ones. 0.1.2 has this bug too. It went unnoticed because this part had only been run on test files, never on a real Roman image.</p>
+      <p>Open a real image from Roman, and ACHIRD stamps it "SIMULATED DATA – NOT AN OBSERVATION". It recognises a simulation by two values in the header of the file, and the real files turn out to have the same ones. 0.1.2 has this bug too. I missed it because I had only run this part on test files, never on a real Roman image.</p>
       <p>The width of a star goes wrong there as well. In the F062 filter ACHIRD measures 1.39 pixels, which is plausible, and rejects it because its limit is 0.92. It continues with 0.54, and the top of the list fills up with single broken pixels.</p>
       <p>Transient Hunter works from the catalogues, so its candidates aren't affected.</p>
 
       <h2>Transient Hunter</h2>
-      <p>Every candidate has to be checked in the images, at about 200 MB each. Of 57 candidates in the COSMOS field, 47 turned out to be false. The new version ranks candidates by what those 47 had in common, and wants to look at 34 of the same 57. That's still 26 false ones. It could also do worse on another field, since these 57 are the ones it learned from.</p>
-      <p><a href="at-2026anlz.html">AT 2026anlz</a> is still found. But of the 21 known transients that Roman discovered in this field, 10 are missing, the same 10 as in 0.1.2. Four of them aren't in Roman's catalogues at their position, so this kind of search can't find them. Two sit so close to the core of a galaxy that they get mixed up with it, and four just miss the limits. Looser limits would bring some back, together with an unknown number of false ones.</p>
+      <p>Every candidate has to be checked in the images, at about 200 MB each. I checked 57 candidates in the COSMOS field that way, and 47 were false. The new version ranks candidates by what those 47 had in common, and wants to look at 34 of the same 57. That's still 26 false ones. It could also do worse on another field, since these 57 are the ones it learned from.</p>
+      <p><a href="at-2026anlz.html">AT 2026anlz</a> is still found. But of the 21 known transients that Roman discovered in this field, 10 are missing, the same 10 as in 0.1.2. Four of them aren't in Roman's catalogues at their position, so this kind of search can't find them. Two sit so close to the core of a galaxy that they get mixed up with it, and four just miss the limits. Looser limits would bring some back, but I don't know yet how many false ones come with them.</p>
       <p>The two bugs from the <a href="achird-0-1-2.html">post about 0.1.2</a>, the missing alert and the wrong eight exposures, are fixed.</p>
 
       <h2>The rest</h2>
