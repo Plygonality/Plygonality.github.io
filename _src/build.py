@@ -17,7 +17,7 @@ esc = html.escape
 PAGES = []
 
 LABELS = {"Software and methods": "Skills", "Epektasis Cosmica": "Setting", "What I do": "Profile", "Skills by project": "Skills", "Experience": "2021 to 2025", "Education": "2021 to 2028", "Links between the projects": "Connections", "Certainty symbols": "Key", "Results in detail": "Records", "Gaia and TESS companions compared": "Comparison", "Software and data": "Sources", "Landscape and material nodes": "Scene file", "Real and fictional parts": "Accuracy", **{t["how_h"]: "Method" for t in TOOLS}, "Limits": "Known issues", "Installation": "Setup", "More posts": "Related", "Socials": "Profiles"}
-LABELS.update({p["sci_h"]: "Calculator" for p in PROJECTS}); LABELS.update({p["story"][0]: "Epektasis Cosmica" for p in PROJECTS if "story" in p}); LABELS.update({t["demo_h"]: "Demo" for t in TOOLS}); LABELS.update({k: "Output" for k in ("Example and releases", "In Blender", "The test field", "Output of the demo", "Stars and cubes in Blender")})
+LABELS.update({p["sci_h"]: "Calculator" for p in PROJECTS}); LABELS.update({p["story"][0]: "Epektasis Cosmica" for p in PROJECTS if "story" in p}); LABELS.update({t["demo_h"]: "Demo" for t in TOOLS}); LABELS.update({k: "Output" for k in ("Example and releases", "In Blender", "The test field", "Output of the demo", "Stars, gas and dust in Blender")})
 def number(body):
     """Numbers the sections of a page (01 / Label) and the images in it (1/12). Headings inside articles are left alone."""
     n = 0; parts = re.split(r'(<article class="post">.*?</article>)', body, flags=re.S)
