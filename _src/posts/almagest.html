@@ -27,7 +27,7 @@ Excluded, by reason (one reason per row)
       <p>At one point all tests passed, and the import window crashed as soon as you opened it. The tests ran Blender without a window, so that part was never drawn. Now there's also a test that opens the real interface.</p>
       <p>The other bug gave no error. OpenVDB, the library for the volumes, can put values in the wrong place if the array you give it isn't stored in the usual order. In a cube with one bright point, that point ended up somewhere else. In a cloud of gas you wouldn't see that.</p>
       <h2>What isn't tested yet</h2>
-      <p>The automatic tests only run on Linux. On Windows I've used a beta of 1.1 by hand, in Blender 5.3.1. I haven't measured how smoothly a large catalogue moves in the viewport on a graphics card. Importing a million made-up stars took 5 seconds on a cloud computer.</p>
+      <p>The automatic tests run on Linux, and since 1.1.0 also on a Mac. On Windows I've used a beta of 1.1 by hand, in Blender 5.3.1. I haven't measured how smoothly a large catalogue moves in the viewport on a graphics card. Importing a million made-up stars took 5 seconds on a cloud computer.</p>
       <h2>Other tools</h2>
       <p><a href="https://arxiv.org/abs/2501.02919">FRELLED</a> by Rhys Taylor has opened FITS cubes in Blender for years. It's made for finding and measuring sources, so if that's what you want, use it. <a href="https://github.com/bjoernbethge/astronomical">Astronomical</a> by bjoernbethge loads star catalogues too. I didn't use code from either.</p>
       <h2>How to try it</h2>
