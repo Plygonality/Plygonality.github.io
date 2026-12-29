@@ -71,7 +71,7 @@ wcs = [[a[0], float(a[1]), float(a[2]), float(a[3]), float(a[4])] for a in wcs]
 # Almagest: the Pleiades demo, with the distances the add-on calculates. [source_id, G, east, north, depth from the cluster (pc), distance, its uncertainty]
 def pleiades(near=115, far=157):
     ra0, dec0, d0, out = math.radians(56.75), math.radians(24.12), 135.7, []
-    for r in rows("almagest/demo/gaia_dr4_pleiades.csv"):
+    for r in rows("Almagest/demo/gaia_dr4_pleiades.csv"):
         if not r["parallax"]: continue
         plx, err = float(r["parallax"]) - float(r["tentative_parallax_bias"] or 0), float(r["parallax_error"])
         if plx <= 0 or plx / err < 10 or not near < 1000 / plx < far: continue
