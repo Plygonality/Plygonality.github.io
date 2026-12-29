@@ -7,7 +7,7 @@ import search
 from content import *
 
 SITE = "https://plygonality.github.io/"
-V = "63"
+V = "64"
 EMAIL = os.environ.get("CONTACT_EMAIL", "").strip()
 if not EMAIL: raise SystemExit("CONTACT_EMAIL is not set, so nothing was built. Set it to the contact address, or to none to leave the email links out.")
 EMAIL = "" if EMAIL == "none" else EMAIL
@@ -17,7 +17,7 @@ esc = html.escape
 PAGES = []
 
 LABELS = {"Software and methods": "Skills", "Epektasis Cosmica": "Setting", "What I do": "Profile", "Skills by project": "Skills", "Experience": "2021 to 2025", "Education": "2021 to 2028", "Links between the projects": "Connections", "Certainty symbols": "Key", "Results in detail": "Records", "Gaia and TESS companions compared": "Comparison", "Software and data": "Sources", "Landscape and material nodes": "Scene file", "Real and fictional parts": "Accuracy", **{t["how_h"]: "Method" for t in TOOLS}, "Limits": "Known issues", "Installation": "Setup", "More posts": "Related", "Socials": "Profiles"}
-LABELS.update({p["sci_h"]: "Calculator" for p in PROJECTS}); LABELS.update({p["story"][0]: "Epektasis Cosmica" for p in PROJECTS if "story" in p}); LABELS.update({t["demo_h"]: "Demo" for t in TOOLS}); LABELS.update({k: "Output" for k in ("Example and releases", "In Blender", "The test field", "Output of the demo")})
+LABELS.update({p["sci_h"]: "Calculator" for p in PROJECTS}); LABELS.update({p["story"][0]: "Epektasis Cosmica" for p in PROJECTS if "story" in p}); LABELS.update({t["demo_h"]: "Demo" for t in TOOLS}); LABELS.update({k: "Output" for k in ("Example and releases", "In Blender", "The test field", "Output of the demo", "Stars and cubes in Blender")})
 def number(body):
     """Numbers the sections of a page (01 / Label) and the images in it (1/12). Headings inside articles are left alone."""
     n = 0; parts = re.split(r'(<article class="post">.*?</article>)', body, flags=re.S)
@@ -193,8 +193,9 @@ def postrow(p):
     text = " ".join(re.sub(r"<svg.*?</svg>|<[^>]+>|\{\{.*?\}\}", " ", f'{p["title"]} {p["desc"]} {p["tags"]} {nice(p["date"])} {p["body"]}', flags=re.S).split())  # everything the search box looks through
     return f'<li data-tags="{p["tags"]}" data-text="{esc(text)}"><a class="row post" href="{{{{blog/{p["slug"]}.html}}}}"><span class="soft num"><time datetime="{p["date"]}">{nice(p["date"])}</time></span><h3>{p["title"]}</h3><p class="soft">{p["desc"]} {p["mins"]} min read.</p></a></li>'
 def tool(t, i): return f'<li class="item"><details{" open" if i == 1 else ""}><summary><span class="tag">{i:02d}</span><h3>{t["name"]}</h3><b aria-hidden="true"></b></summary><div><p>{t["line"]}</p>{mark(*t["mark"])}<a class="mono" href="{{{{tools/{t["slug"]}.html}}}}">Open the demo</a></div></details><a class="circle go" href="{t["repo"]}" aria-label="{t["name"]} on GitHub" title="GitHub"></a></li>'
-TOOLSETS = [("3D software", TOOLS[:3]), ("Astronomy", TOOLS[3:])]
-toolsets = '<div class="toolsets">' + "".join(f'<div><p class="tag">{n}</p><ul>{"".join(tool(t, j * 3 + i) for i, t in enumerate(ts, 1))}</ul></div>' for j, (n, ts) in enumerate(TOOLSETS)) + "</div>"
+SPLIT = [t["slug"] for t in TOOLS].index("achird")  # the first tool of the Astronomy column
+TOOLSETS = [("3D software", TOOLS[:SPLIT]), ("Astronomy", TOOLS[SPLIT:])]
+toolsets = '<div class="toolsets">' + "".join(f'<div><p class="tag">{n}</p><ul>{"".join(tool(t, j * SPLIT + i) for i, t in enumerate(ts, 1))}</ul></div>' for j, (n, ts) in enumerate(TOOLSETS)) + "</div>"
 def postline(p): return f'<li><a href="{{{{blog/{p["slug"]}.html}}}}"><time class="tag" datetime="{p["date"]}">{nice(p["date"])}</time><span>{p["title"]}</span></a></li>'
 PIECES = [("art/11.jpg", "Nancy Grace Roman Space Telescope", "Roman Space Telescope with a silver, crinkled sunshield and an open hexagonal baffle"), ("art/05.jpg", "Cratered asteroid", "A lumpy, cratered asteroid lit against black space"), ("art/09.jpg", "Sunlit mountain ridge", "A thin sunlit mountain ridge curving through darkness, with a distant star"), ("art/12.jpg", "Charybdis Interplanetary Transport Freighter", "Labelled side-view diagram of the Charybdis freighter, a 900-metre ship with a deuterium and helium-3 fusion drive, fuel tanks, cargo bays and spinning crew habitats")]
 def tile(src, cap, alt, label="", detail=None, wide=False):
@@ -278,14 +279,14 @@ page("tools.html", "Tools | Emil van Dam", "Open-source Python tools for 3D soft
 for i, t in enumerate(TOOLS):
     prev, nxt = TOOLS[i - 1], TOOLS[(i + 1) % len(TOOLS)]
     lim = "".join(f'<li><p style="padding:1rem 0;margin:0" class="measure">{x}</p></li>' for x in t["limits"])
-    body = f'''<section class="g-graphite sec"><div class="wrap split"><div>{tag("<b>Tools</b> <i>/</i> " + ("3D software" if i < 3 else "Astronomy"))}<h1 class="long">{t["name"]}</h1><p style="margin-top:1.5rem">{mark(*t["mark"])}</p></div><div><p class="lede">{t["intro"]}</p>{facts(t["facts"])}<div class="btns"><a class="btn" href="{t["repo"]}">Repository</a>{t.get("btn", "")}</div></div></div></section>
+    body = f'''<section class="g-graphite sec"><div class="wrap split"><div>{tag("<b>Tools</b> <i>/</i> " + ("3D software" if i < SPLIT else "Astronomy"))}<h1 class="long">{t["name"]}</h1><p style="margin-top:1.5rem">{mark(*t["mark"])}</p></div><div><p class="lede">{t["intro"]}</p>{facts(t["facts"])}<div class="btns"><a class="btn" href="{t["repo"]}">Repository</a>{t.get("btn", "")}</div></div></div></section>
 <section class="g-graphite sec same"><div class="wrap">{head(t["demo_h"], t["demo_p"])}{t["lab"]}</div></section>
 <section class="g-slate sec"><div class="wrap split"><h2>{t["how_h"]}</h2><div class="post">{t["how"]}</div></div></section>
 {t.get("media", "")}
 <section class="g-slate sec same"><div class="wrap split"><h2>Limits</h2><div><ul class="rows">{lim}</ul></div></div></section>
 <section class="g-slate sec same"><div class="wrap split"><h2>Installation</h2><div><pre tabindex="0"><code>{esc(t["install"])}</code></pre><p class="small soft" style="margin-top:1rem">{t["install_note"]}</p></div></div></section>
 <nav class="pager g-graphite" aria-label="Tools"><a href="{prev["slug"]}.html"><span>Previous tool</span>{prev["name"]}</a><a href="{nxt["slug"]}.html"><span>Next tool</span>{nxt["name"]}</a></nav>'''
-    ld = {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": t["name"], "description": t["line"], "codeRepository": t["repo"], "programmingLanguage": "Python", "license": "https://opensource.org/license/mit", "author": {"@type": "Person", "name": "Emil Ramon van Dam"}}
+    ld = {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": t["name"], "description": t["line"], "codeRepository": t["repo"], "programmingLanguage": "Python", "license": t.get("licence", "https://opensource.org/license/mit"), "author": {"@type": "Person", "name": "Emil Ramon van Dam"}}
     page(f"tools/{t['slug']}.html", f"{t['name']} | Emil van Dam", t["line"], body, "graphite", ("data/tools", "labs-tools"), "tools.html", kind="article", ld=ld)
 
 # ---------- astronomy ----------

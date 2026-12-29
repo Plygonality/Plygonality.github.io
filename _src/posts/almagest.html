@@ -1,0 +1,36 @@
+<p>The Pleiades are a cluster of stars you can see without a telescope. In the sky they look flat, but Gaia has measured how far away each star is. With those distances you can put the cluster in a 3D scene and look at it from the side. Almagest is a free Blender extension that does this for any table from the Gaia archive. It also loads FITS cubes, a format radio astronomers use.</p>
+      <figure>
+        <img src="../art/blog/almagest/pleiades.webp" alt="Two renders of the same stars. Left, stars spread over the whole image, with the bright Pleiades near the middle. Right, a tight group of stars in the centre, with other stars in a cone that widens to the right." width="1600" height="792">
+        <figcaption>The same stars twice. Left: seen from the Sun. Right: from the side, with the Sun far off to the left. The stars before and behind the cluster only happen to lie in the same direction. Data: ESA/Gaia/DPAC, <a href="https://www.cosmos.esa.int/web/gaia-users/license">CC BY-NC 3.0 IGO</a>.</figcaption>
+      </figure>
+      <p>The cluster comes out at 135.7 parsec, or 443 light-years. Published distances are between 134 and 137. You can turn it yourself on <a href="../tools/almagest.html">the tool page</a>.</p>
+      <h2>224 missing rows</h2>
+      <p>The table behind those renders has 2,853 rows, and Blender gets 2,629 stars. An importer could keep quiet about that. Almagest writes a report:</p>
+      <pre tabindex="0" style="margin-bottom:1.6rem"><code>Rows
+         2,853  read
+         2,629  imported
+           224  excluded
+Excluded, by reason (one reason per row)
+           206  no parallax: DR4 non-single star affected by the ESA known issue
+             3  corrected parallax zero or negative
+            15  parallax S/N below the limit</code></pre>
+      <p>Parallax is the measurement a distance comes from. In Gaia DR4 it's missing for about 3 million binary stars, and <a href="https://www.cosmos.esa.int/web/gaia/dr4-known-issues">ESA lists that as a known issue</a>. The catalogue has a second estimate of the distance, and you can turn that on to fill the gaps. It's off by default, because then you'd have two kinds of distances in one scene.</p>
+      <h2>A galaxy with speed as depth</h2>
+      <figure>
+        <img src="../art/blog/almagest/ngc2403.webp" alt="Two renders of blue gas. Left, a tilted spiral disc with clumpy arms. Right, the same data from the side, as a stretched S shape that is narrow in the middle." width="1600" height="792" loading="lazy">
+        <figcaption>Hydrogen gas in the galaxy NGC 2403. Left: as it looks on the sky. Right: from the side, with velocity as the depth. The blue is a choice. Data: <a href="https://doi.org/10.5281/zenodo.3715549">HALOGAS survey, DR1</a> (<a href="https://doi.org/10.1051/0004-6361/201015938">Heald et al. 2011</a>), CC BY 4.0.</figcaption>
+      </figure>
+      <p>This is a FITS cube: 60 images of the same galaxy, each at a slightly different radio frequency. The frequency tells you how fast the gas moves towards us or away from us. In the right image you see the galaxy turning, with one end of the S moving away faster than the other.</p>
+      <p>It isn't the shape of the galaxy. A velocity has no length, so Almagest asks you how deep the cube should be, and the report repeats that it's not a true 3D shape.</p>
+      <h2>Two bugs</h2>
+      <p>At one point all tests passed, and the import window crashed as soon as you opened it. The tests ran Blender without a window, so that part was never drawn. Now there's also a test that opens the real interface.</p>
+      <p>The other bug gave no error. OpenVDB, the library for the volumes, can put values in the wrong place if the array you give it isn't stored in the usual order. In a cube with one bright point, that point ended up somewhere else. In a cloud of gas you wouldn't see that.</p>
+      <h2>What isn't tested yet</h2>
+      <p>Everything so far ran on Linux. There is a Windows package, but it hasn't been opened in Blender on Windows yet. I also haven't measured how smoothly a large catalogue moves in the viewport on a graphics card. Importing a million made-up stars took 5 seconds on a cloud computer.</p>
+      <h2>Other tools</h2>
+      <p><a href="https://arxiv.org/abs/2501.02919">FRELLED</a> by Rhys Taylor has opened FITS cubes in Blender for years. It's made for finding and measuring sources, so if that's what you want, use it. <a href="https://github.com/bjoernbethge/astronomical">Astronomical</a> by bjoernbethge loads star catalogues too. I didn't use code from either.</p>
+      <h2>How to try it</h2>
+      <p>You need Blender 5.2. The code is on GitHub, and the README explains how to build and install it. For stars, Almagest writes the query, and you paste that into the <a href="https://gea.esac.esa.int/archive/">Gaia archive</a> and download the result. The extension itself never goes online.</p>
+      <p>Almagest is free, under the GPL. Gaia's data has its own licence, which is for non-commercial use with credit. ESA wants you to ask first if you earn money with it, and that goes for renders too.</p>
+      <p class="muted">AI wrote the code, from my plan. This work has made use of data from the European Space Agency (ESA) mission <a href="https://www.cosmos.esa.int/gaia">Gaia</a>, processed by the Gaia Data Processing and Analysis Consortium (<a href="https://www.cosmos.esa.int/web/gaia/dpac/consortium">DPAC</a>). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the Gaia Multilateral Agreement. It also made use of data from WSRT HALOGAS-DR1. The Westerbork Synthesis Radio Telescope is operated by ASTRON with support from the Netherlands Foundation for Scientific Research NWO. Neither ESA nor ASTRON is involved in Almagest.</p>
+      <p><a class="button" href="https://github.com/Plygonality/almagest">Almagest on GitHub</a></p>

@@ -109,4 +109,26 @@
     function draw() { var v = Math.min(2111, Math.exp(+f.value)), b = C.filter(function (q) { return v >= q.lo && v <= q.hi; })[0] || C[0], i = C.indexOf(b); line.setAttribute("x1", x(v)); line.setAttribute("x2", x(v)); bars.forEach(function (c, j) { c.setAttribute("r", j === i ? 10 : 6); }); put(r, "flux", Math.round(v) + " e\u207b"); put(r, "found", b.k + " of " + b.n); put(r, "ci", Math.round(100 * b.w[0]) + " to " + Math.round(100 * b.w[1]) + "%"); put(r, "snr", b.snr.toFixed(1)); }
     f.addEventListener("input", draw); draw();
   });
+
+  /* Almagest: the imported Pleiades, turned from the view from the Sun to the side */
+  lab("pleiades", function (r) {
+    var turn = $("[name=turn]", r), svg = $("svg", r), g = $("[data-g]", r), ring = $("[data-ring]", r), sun = $("[data-sun]", r), NS = "http://www.w3.org/2000/svg", at = [], pick = 0;
+    var dots = D.pleiades.map(function (s) { var c = document.createElementNS(NS, "circle"); c.setAttribute("r", Math.max(.09, .5 - .035 * s[1]).toFixed(3)); c.setAttribute("fill-opacity", Math.max(.45, 1.25 - .07 * s[1]).toFixed(2)); g.appendChild(c); return c; });
+    function show() {
+      var s = D.pleiades[pick]; ring.setAttribute("cx", at[pick][0]); ring.setAttribute("cy", at[pick][1]);
+      put(r, "dist", s[5].toFixed(1) + " pc"); put(r, "err", "\u00b1 " + s[6].toFixed(1) + " pc"); put(r, "mag", s[1].toFixed(2)); put(r, "id", "Gaia DR4 " + s[0]);
+    }
+    function draw() {
+      var a = turn.value * Math.PI / 180, c = Math.cos(a), n = Math.sin(a);
+      at = D.pleiades.map(function (s) { return [s[4] * n - s[2] * c, -s[3]]; });
+      at.forEach(function (p, i) { dots[i].setAttribute("cx", p[0].toFixed(2)); dots[i].setAttribute("cy", p[1].toFixed(2)); });
+      sun.style.opacity = Math.max(0, n * 2 - 1); put(r, "turn", turn.value + "\u00b0" + (+turn.value === 0 ? ", from the Sun" : +turn.value === 90 ? ", from the side" : "")); show();
+    }
+    svg.addEventListener("pointermove", function (e) {
+      var m = svg.getScreenCTM().inverse(), x = e.clientX * m.a + m.e, y = e.clientY * m.d + m.f, best = 1e9;
+      at.forEach(function (p, i) { var h = Math.hypot(p[0] - x, p[1] - y); if (h < best) { best = h; pick = i; } }); show();
+    });
+    svg.addEventListener("keydown", function (e) { var k = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key]; if (!k) return; e.preventDefault(); pick = (pick + k + at.length) % at.length; show(); });
+    turn.addEventListener("input", draw); draw();
+  });
 })();
