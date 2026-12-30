@@ -7,7 +7,7 @@ import search
 from content import *
 
 SITE = "https://plygonality.github.io/"
-V = "65"
+V = "66"
 EMAIL = os.environ.get("CONTACT_EMAIL", "").strip()
 if not EMAIL: raise SystemExit("CONTACT_EMAIL is not set, so nothing was built. Set it to the contact address, or to none to leave the email links out.")
 EMAIL = "" if EMAIL == "none" else EMAIL
@@ -56,7 +56,8 @@ def page(path, title, desc, body, ground="black", scripts=(), section=None, og="
 <meta name="author" content="Emil Ramon van Dam">
 {'' if index else '<meta name="robots" content="noindex">'}
 <link rel="canonical" href="{url}">
-<link rel="icon" href="{up}favicon.png" type="image/png">
+<link rel="icon" href="{up}favicon.ico" sizes="16x16 24x24 32x32 48x48">
+<link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
 <link rel="alternate" type="application/atom+xml" title="Emil van Dam, blog" href="{up}feed.xml">
 <meta property="og:type" content="{kind}">
 <meta property="og:title" content="{esc(title)}">
@@ -76,7 +77,7 @@ def page(path, title, desc, body, ground="black", scripts=(), section=None, og="
 <body id="top" class="g-{ground}{" home" if path == "index.html" else ""}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top g-{ground}"><div class="wrap top-in">
-<a class="brand" href="{up}index.html"{' aria-current="page"' if path == 'index.html' else ''}><img src="{up}pfp-144.webp" alt="" width="36" height="36"><span>Emil van Dam</span></a>
+<a class="brand" href="{up}index.html"{' aria-current="page"' if path == 'index.html' else ''}><img src="{up}logo.svg" alt="" width="48" height="48"><span>Emil van Dam</span></a>
 <button class="search-open" type="button" aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K Meta+K"><span>Search</span><kbd>/</kbd></button>
 <button class="burger" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav class="nav" id="nav" aria-label="Site">{nav}</nav></div><div class="progress" aria-hidden="true"></div></header>
