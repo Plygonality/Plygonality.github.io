@@ -555,3 +555,6 @@ a.row::after, .pager a::after, .big-links a::after { --orb: inset(0 round 4px); 
 @media (min-width: 700px) { .lost { --lost-img: url("../art/hero-europa.jpg"); } }
 .lost > .ascii { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
 .lost > .wrap { position: relative; z-index: 1; width: 100%; }
+/* A video in two shapes: wide, and upright for phones */
+.vid-wide, .vid-tall { width: 100%; height: auto; } .vid-wide { display: block; } .vid-tall { display: none; }
+@media (max-width: 40rem) { .vid-wide { display: none; } .vid-tall { display: block; } }

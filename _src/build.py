@@ -7,7 +7,7 @@ import search
 from content import *
 
 SITE = "https://plygonality.github.io/"
-V = "64"
+V = "65"
 EMAIL = os.environ.get("CONTACT_EMAIL", "").strip()
 if not EMAIL: raise SystemExit("CONTACT_EMAIL is not set, so nothing was built. Set it to the contact address, or to none to leave the email links out.")
 EMAIL = "" if EMAIL == "none" else EMAIL
@@ -17,7 +17,7 @@ esc = html.escape
 PAGES = []
 
 LABELS = {"Software and methods": "Skills", "Epektasis Cosmica": "Setting", "What I do": "Profile", "Skills by project": "Skills", "Experience": "2021 to 2025", "Education": "2021 to 2028", "Links between the projects": "Connections", "Certainty symbols": "Key", "Results in detail": "Records", "Gaia and TESS companions compared": "Comparison", "Software and data": "Sources", "Landscape and material nodes": "Scene file", "Real and fictional parts": "Accuracy", **{t["how_h"]: "Method" for t in TOOLS}, "Limits": "Known issues", "Installation": "Setup", "More posts": "Related", "Socials": "Profiles"}
-LABELS.update({p["sci_h"]: "Calculator" for p in PROJECTS}); LABELS.update({p["story"][0]: "Epektasis Cosmica" for p in PROJECTS if "story" in p}); LABELS.update({t["demo_h"]: "Demo" for t in TOOLS}); LABELS.update({k: "Output" for k in ("Example and releases", "In Blender", "The test field", "Output of the demo", "Stars, gas and dust in Blender")})
+LABELS.update({p["sci_h"]: "Calculator" for p in PROJECTS}); LABELS.update({p["story"][0]: "Epektasis Cosmica" for p in PROJECTS if "story" in p}); LABELS.update({t["demo_h"]: "Demo" for t in TOOLS}); LABELS.update({t["video"][0]: "Video" for t in TOOLS if "video" in t}); LABELS.update({k: "Output" for k in ("Example and releases", "In Blender", "The test field", "Output of the demo", "Stars, gas and dust in Blender")})
 def number(body):
     """Numbers the sections of a page (01 / Label) and the images in it (1/12). Headings inside articles are left alone."""
     n = 0; parts = re.split(r'(<article class="post">.*?</article>)', body, flags=re.S)
@@ -280,6 +280,7 @@ for i, t in enumerate(TOOLS):
     prev, nxt = TOOLS[i - 1], TOOLS[(i + 1) % len(TOOLS)]
     lim = "".join(f'<li><p style="padding:1rem 0;margin:0" class="measure">{x}</p></li>' for x in t["limits"])
     body = f'''<section class="g-graphite sec"><div class="wrap split"><div>{tag("<b>Tools</b> <i>/</i> " + ("3D software" if i < SPLIT else "Astronomy"))}<h1 class="long">{t["name"]}</h1><p style="margin-top:1.5rem">{mark(*t["mark"])}</p></div><div><p class="lede">{t["intro"]}</p>{facts(t["facts"])}<div class="btns"><a class="btn" href="{t["repo"]}">Repository</a>{t.get("btn", "")}</div></div></div></section>
+{f'<section class="g-graphite sec same"><div class="wrap">{head(*t["video"][:2])}{t["video"][2]}</div></section>' if "video" in t else ""}
 <section class="g-graphite sec same"><div class="wrap">{head(t["demo_h"], t["demo_p"])}{t["lab"]}</div></section>
 <section class="g-slate sec"><div class="wrap split"><h2>{t["how_h"]}</h2><div class="post">{t["how"]}</div></div></section>
 {t.get("media", "")}
