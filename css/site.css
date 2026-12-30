@@ -75,8 +75,8 @@ a.row:active::after, .pager a:active::after { clip-path: var(--orb); transition-
 .top-in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: var(--nav-h); }
 .brand { display: flex; align-items: center; gap: .75rem; min-height: 2.75rem; font: 400 .78rem/1 var(--code); letter-spacing: .09em; text-transform: uppercase; text-decoration: none; }
 .brand:hover { color: inherit; }
-.brand img { width: 2rem; height: 2rem; transition: scale .5s var(--ease); }
-.brand:hover img { scale: 1.08; }
+/* The logo is a 48 by 48 pixel grid: show it at 48px or a whole multiple, and don't scale it on hover */
+.brand img { width: 48px; height: 48px; flex: none; }
 .nav { position: relative; isolation: isolate; display: flex; border: 1px solid var(--line); }
 .nav a { border-radius: 0; text-decoration: none; color: var(--fg2); transition: color .3s; }
 .nav a:hover, .nav a[aria-current] { color: var(--fg); }
@@ -512,7 +512,7 @@ h2 { font-size: clamp(2.4rem, 6.2vw, 6rem); line-height: .95; letter-spacing: -.
 .stats strong { letter-spacing: -.045em; }
 /* Portraits are round. Buttons and fields get a barely visible corner, everything else stays square */
 :root { --soft: 4px; }
-.brand img, .hero .pfp { border-radius: 50%; } .portrait { clip-path: circle(50%); }
+.hero .pfp { border-radius: 50%; } .portrait { clip-path: circle(50%); }
 .btn, .mono, .post .button, .btns a:not(.btn):not(.mono), .burger, .circle, .item summary b, .nav, .chips[role="group"], .lab-buttons button, .calls button, .web button, .field, .lab select, .sky-row button, .sky-row a, .sky-hint, .lightbox-bar button, .zoom-spots button, .zooms, .spots button, .stamps button, .switch input { border-radius: var(--soft); }
 .nav a:first-of-type, .chips[role="group"] button:first-of-type { border-radius: calc(var(--soft) - 1px) 0 0 calc(var(--soft) - 1px); } .nav a:last-of-type { border-radius: 0 calc(var(--soft) - 1px) calc(var(--soft) - 1px) 0; } .nav { overflow: hidden; }
 a.row::after, .pager a::after, .big-links a::after { --orb: inset(0 round 4px); } .lab input { --orb: inset(0 round 3px); }
