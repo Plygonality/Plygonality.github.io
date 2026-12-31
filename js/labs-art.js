@@ -67,15 +67,4 @@
       put(el, "T", T < 7200 ? Math.round(T / 60) + " min" : (T / 3600).toFixed(1) + " h"); put(el, "see", Math.round(100 * h / (2 * r)) + "%"); put(el, "g", (100 * RE * RE / r / r).toFixed(0) + "%");
     });
   });
-
-  /* Gravity in a spinning drum */
-  lab("drum", function (el) {
-    var dot = $("[data-dot]", el), arrow = $("[data-arrow]", el), G = 9.80665;
-    on(el, function () {
-      var R = +$("[name=r]", el).value, g = +$("[name=g]", el).value, up = +$("[name=h]", el).value / 100, w = Math.sqrt(g * G / (R * 1000)), here = g * (1 - up), y = 440 - 200 * up, T = 2 * PI / w;
-      dot.setAttribute("cy", y); arrow.setAttribute("y1", y); arrow.setAttribute("y2", y + 90 * (1 - up)); arrow.style.display = up < 1 ? "" : "none";
-      put(el, "g", g.toFixed(2) + " g"); put(el, "h", (R * up).toFixed(1) + " km"); put(el, "turn", T >= 60 ? (T / 60).toFixed(1) + " minutes" : Math.round(T) + " s");
-      put(el, "speed", Math.round(w * R * 1000) + " m/s"); put(el, "there", here.toFixed(2) + " g"); put(el, "feels", (70 * here).toFixed(0) + " kg on Earth");
-    });
-  });
 })();

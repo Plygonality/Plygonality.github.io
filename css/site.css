@@ -486,7 +486,6 @@ h2 { font-size: clamp(2.4rem, 6.2vw, 6rem); line-height: .95; letter-spacing: -.
 @media (min-width: 48rem) {
   .works { grid-template-columns: repeat(12, minmax(0, 1fr)); } .work { grid-column: span 6; } .work.big { grid-column: 1 / -1; } .work.big h3 { font-size: clamp(2.2rem, 4.4vw, 4.4rem); }
   .works:not(:has(> [hidden])) .work:nth-child(4n + 2), .works:not(:has(> [hidden])) .work:nth-child(4n + 5) { grid-column: span 7; } .works:not(:has(> [hidden])) .work:nth-child(4n + 3), .works:not(:has(> [hidden])) .work:nth-child(4n + 4) { grid-column: span 5; }
-  .works:not(:has(> [hidden])) .work:nth-child(even):last-child { grid-column: 1 / -1; }  /* a last card without a neighbour */
   .work:not(.big) img { aspect-ratio: auto; height: clamp(16rem, 27vw, 28rem); }
 }
 
