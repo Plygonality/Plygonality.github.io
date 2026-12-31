@@ -1,0 +1,37 @@
+<p>Hektor is a real asteroid that shares Jupiter's orbit. It has two lobes and a small moon. I wanted a world inside each lobe: two drums that spin for gravity, with seas, mountains and cities on the inner wall.</p>
+      <p>I used Claude Opus 5.6 as a tool for this scene, and it did a large part of the work. It wrote the Python scripts that build and light everything in Blender, and ran them on a cloud computer. I came up with the idea, wrote the brief, collected the references, and looked at the previews to decide what had to change. I didn't model these buildings by hand.</p>
+      <figure>
+        <video src="../art/blog/hektor-twin-worlds/timelapse.mp4" poster="../art/blog/hektor-twin-worlds/timelapse.webp" width="1920" height="1080" style="display:block;width:100%;height:auto" controls muted playsinline preload="none" aria-label="Timelapse of the scene, from two smooth shapes to the finished asteroid, with the name of each part on screen. It ends with an orbit around the asteroid in Blender."></video>
+        <figcaption>The build in 74 seconds, no sound. The bright colours only show which parts are separate. For most chapters the scene was rebuilt step by step for the camera.</figcaption>
+      </figure>
+      <h2>Buildings that looked like blockouts</h2>
+      <figure>
+        <img src="../art/blog/hektor-twin-worlds/first-city.webp" alt="A flat city of small red-roofed blocks by a green sea, with a few pyramids, low domes and a viaduct" width="1100" height="461" loading="lazy">
+        <figcaption>The first city with any detail. It's flat, and it has too many domes.</figcaption>
+      </figure>
+      <figure>
+        <img src="../art/projects/hektor-twin-worlds/garden-disc-1600.webp" alt="A round raised park with a cluster of white towers in the middle, in front of a city and mountains" width="1600" height="670" loading="lazy">
+        <figcaption>The same drum in the final render. The disc in front is 1.5 km wide.</figcaption>
+      </figure>
+      <p>The first modules had between 200 and 1,600 triangles. That's fine from far away, but I wanted to be able to zoom in, and up close they looked like blockouts. I asked for more detail, and they went to between 15,000 and 265,000.</p>
+      <p>Then I noticed that some flat walls were shaded as if they were round. Smooth shading had been left on for hard surfaces. Now every edge sharper than 28 degrees stays sharp.</p>
+      <p>There are 73 modules, from trusses to whole city blocks, and one Geometry Nodes group places nearly all of them. Counted with every copy, the scene has 3.98 billion faces. My PC almost crashed when I opened it, so in the final file the heaviest 53 groups of copies are hidden in the viewport. That leaves 9.9 million, and the hidden ones still render.</p>
+      <h2>Night in the middle of the day</h2>
+      <p>Mirrors above each window send sunlight into the drum. In Blender those are spot lights. For a while about 70 percent of the day side came out as night, and the cities were judged and adjusted in that darkness.</p>
+      <p>The cause was the light tree, a setting in Cycles that decides which lights get the most samples. With the Sun in the scene, it gave the spot lights almost none. It's switched off now.</p>
+      <p>Something similar came back at the end. I wanted neon and LED walls on the tallest towers at night. By day those panels are off, but Cycles kept sampling them as lights, and the garden disc came out about a quarter darker. This only showed up when the final file was compared with the finished renders. The image above was rendered before the neon was added, so it has the right light.</p>
+      <h2>The evening</h2>
+      <figure>
+        <img src="../art/projects/hektor-twin-worlds/evening-1600.webp" alt="A low sun in an orange sky over dark water, with land curving up on both sides and a long bridge on the left" width="1600" height="670" loading="lazy">
+        <figcaption>Sea level in Ilion, the larger drum. The camera is 13 metres above the water.</figcaption>
+      </figure>
+      <p>I wanted one view from just above the water, with light coming in through the mouth of the drum. The first versions missed the warm glow. What worked was putting the Sun right at the edge of the mouth, so that part of it is hidden.</p>
+      <p>It isn't realistic, though. From Hektor the Sun looks about five times smaller than from Earth, and here it's far larger than that.</p>
+      <p>The colour grading, lens flares and film grain come from my own compositor nodes, adjusted for each render.</p>
+      <h2>What isn't right yet</h2>
+      <p>Up close, the cliffs of the quarry terraces are too flat. The plants on the shore in the evening render are low-poly, and one edge of the spaceport disappears into the rock.</p>
+      <h2>What's real</h2>
+      <p>The size, the two lobes, the rotation of 6.92 hours and the moon come from <a href="https://arxiv.org/abs/1402.7336">Marchis et al. 2014</a>. No spacecraft has been there, so the craters are made up, and so is everything that's built on it.</p>
+      <p>The spin is calculated. For 0.3 g at sea level, Ilion has to turn once every 13 minutes, and the ground moves at 364 metres per second. On the <a href="../projects/hektor-twin-worlds.html">project page</a> you can change the gravity and see what happens, and all the renders are there too.</p>
+      <p class="muted">Claude Opus 5.6 also helped write this post. Visual references: rednote ID 5034892273, ruihuang_art on TikTok, erik.wernquist on Instagram, and four city stills whose maker isn't named in the files.</p>
+      <p><a class="button" href="../projects/hektor-twin-worlds.html">See all renders</a></p>

@@ -7,7 +7,7 @@ import search
 from content import *
 
 SITE = "https://plygonality.github.io/"
-V = "66"
+V = "67"
 EMAIL = os.environ.get("CONTACT_EMAIL", "").strip()
 if not EMAIL: raise SystemExit("CONTACT_EMAIL is not set, so nothing was built. Set it to the contact address, or to none to leave the email links out.")
 EMAIL = "" if EMAIL == "none" else EMAIL
@@ -252,10 +252,10 @@ GALLERY = [(*x, "", None, i == 3) for i, x in enumerate(PIECES)]
 for p in reversed(PROJECTS):
     GALLERY[:0] = [(p["cover"], p["cover_cap"], p["cover_alt"], p["title"], p.get("cover_detail"))] + [(x[0], x[1], x[2], p["title"], x[4] if len(x) > 4 else None) for x in p["images"] if not x[1].startswith("Detail") and "/img-" not in x[0]]
 one = 'style="grid-template-columns:minmax(0,1fr)"'
-body = f'''<section class="g-black sec"><div class="wrap">{head("Space scenes and spacecraft", "Rendered in Blender. Penrose Array, the Kepler-62 swarm and Earth 2250 belong to Epektasis Cosmica, my own hard science fiction setting.", "h1", "<b>Plygon</b> <i>/</i> Work")}
+body = f'''<section class="g-black sec"><div class="wrap">{head("Space scenes and spacecraft", "Rendered in Blender. Hektor, the Penrose Array, the Kepler-62 swarm and Earth 2250 belong to Epektasis Cosmica, my own hard science fiction setting.", "h1", "<b>Plygon</b> <i>/</i> Work")}
 <div data-filter="projects" data-noun="projects" hidden><div class="chips" role="group" aria-label="Filter projects">{chips(FILTERS, PROJECTS)}</div><p class="soft" data-count aria-live="polite" style="margin-top:1rem"></p></div>
 <div class="works" id="projects" style="margin-top:2.5rem">{"".join(workcard(p, i == 0) for i, p in enumerate(PROJECTS))}</div></div></section>
-<section class="g-black sec same" id="epektasis-cosmica"><div class="wrap split"><h2>Epektasis Cosmica</h2><div><p class="lede">A setting about how a civilisation spreads from Earth to other stars, and what it turns into along the way.</p><p class="measure">It starts between 2085 and 2095, when about one billion small probes are launched from the Solar System. The name comes from epektasis, a term linked to Gregory of Nyssa for progress that never reaches an end point.</p><p class="measure">The structures are invented. The places they are built around are real or physically possible. Each project page says which parts are real, and has a calculator for the physics.</p><ul class="rows" style="margin-top:2rem">{"".join(f'<li><a class="row" {one} href="{{{{projects/{s}.html}}}}"><h3>{P[s]["title"]}</h3><p class="soft">{P[s]["idea"]}</p></a></li>' for s in ("penrose-array", "kepler-62-swarm", "earth-2250"))}</ul></div></div></section>
+<section class="g-black sec same" id="epektasis-cosmica"><div class="wrap split"><h2>Epektasis Cosmica</h2><div><p class="lede">A setting about how a civilisation spreads from Earth to other stars, and what it turns into along the way.</p><p class="measure">It starts between 2085 and 2095, when about one billion small probes are launched from the Solar System. The name comes from epektasis, a term linked to Gregory of Nyssa for progress that never reaches an end point.</p><p class="measure">The structures are invented. The places they are built around are real or physically possible. Each project page says which parts are real, and has a calculator for the physics.</p><ul class="rows" style="margin-top:2rem">{"".join(f'<li><a class="row" {one} href="{{{{projects/{s}.html}}}}"><h3>{P[s]["title"]}</h3><p class="soft">{P[s]["idea"]}</p></a></li>' for s in ("hektor-twin-worlds", "penrose-array", "kepler-62-swarm", "earth-2250"))}</ul></div></div></section>
 <section class="g-black sec same" id="gallery"><div class="wrap">{head("All renders", "Open one, then use the arrow keys for the next.", label="Gallery")}<div class="gal all">{"".join(tile(*x) for x in GALLERY)}</div></div></section>{LIGHTBOX}'''
 page("work.html", "Work | Emil van Dam", "Space environments and spacecraft by Emil van Dam, built and rendered in Blender.", body, "black")
 
@@ -315,10 +315,10 @@ body = f'''<section class="g-slate sec"><div class="wrap">{head("Searching publi
 page("astronomy.html", "Astronomy | Emil van Dam", "Results by Emil van Dam from public telescope data: the eclipses of TIC 259784884, a brown dwarf search with Gaia and TESS, and the transient AT 2026anlz.", body, "slate", ("sky",), og="phase_plot_mono.png")
 
 # ---------- blog ----------
-body = f'''<section class="g-slate sec"><div class="wrap">{head("Release notes and write-ups", "What changed in my tools, and what I found in telescope data.", "h1", "<b>Plygon</b> <i>/</i> Blog")}
+body = f'''<section class="g-slate sec"><div class="wrap">{head("Release notes and write-ups", "What changed in my tools, what I found in telescope data, and how I made a scene.", "h1", "<b>Plygon</b> <i>/</i> Blog")}
 <div data-filter="posts" data-noun="posts" hidden><div class="split even" style="align-items:end"><div class="chips" role="group" aria-label="Filter posts">{chips([("", "All")] + TAGS, POSTS)}</div><div><label for="q" class="visually-hidden">Search posts</label><input class="field" id="q" type="search" placeholder="Search the full text"></div></div><p class="soft" data-count aria-live="polite" style="margin:1rem 0"></p></div>
 <ul class="rows" id="posts">{"".join(postrow(p) for p in POSTS)}</ul></div></section>'''
-page("blog.html", "Blog | Emil van Dam", "Release notes and write-ups by Emil van Dam: Plygon-mcp versions, and astronomy with TESS, Gaia and Roman data.", body, "slate")
+page("blog.html", "Blog | Emil van Dam", "Release notes and write-ups by Emil van Dam: Plygon-mcp versions, astronomy with TESS, Gaia and Roman data, and 3D scenes.", body, "slate")
 for p in POSTS:
     tools = "tools" in p["tags"].split()
     toc = ("<p>On this page</p><ol>" + "".join(f'<li><a href="#{a}">{b}</a></li>' for a, b in p["toc"]) + "</ol>") if p["toc"] else ""
