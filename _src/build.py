@@ -127,7 +127,7 @@ def chips(F, items=()):
 FILTERS = [("", "All"), ("epektasis", "Epektasis"), ("procedural", "Procedural"), ("nasa", "NASA"), ("landscape", "Landscapes"), ("spacecraft", "Spacecraft")]
 def workcard(p, big=False):
     s = "100vw" if big else "(min-width: 48rem) 50vw, 100vw"
-    return f'<a class="work{" big" if big else ""}" href="{{{{projects/{p["slug"]}.html}}}}" data-tags="{p["tags"]}" data-text="{esc(p["method"])}"><div class="pic">{pic(p["cover"], p["cover_alt"], s)}<span class="count" aria-hidden="true">1/{1 + len(p["images"])}</span></div>{series(p)}<h3>{p["title"]}</h3><p>{p["line"]}</p>{mark(*p["mark"])}</a>'
+    return f'<a class="work{" big" if big or p.get("wide") else ""}"{' style="grid-column:1 / -1"' if p.get("wide") else ""} href="{{{{projects/{p["slug"]}.html}}}}" data-tags="{p["tags"]}" data-text="{esc(p["method"])}"><div class="pic">{pic(p["cover"], p["cover_alt"], s)}<span class="count" aria-hidden="true">1/{1 + len(p["images"])}</span></div>{series(p)}<h3>{p["title"]}</h3><p>{p["line"]}</p>{mark(*p["mark"])}</a>'
 
 STAMPS = {"at-2026anlz": ("at", [("4", "4°", "DSS2"), ("0_11", "6.6′", "Webb"), ("0_004", "14″", "Webb"), ("hst", "14″", "Hubble")]), "tic-259784884": ("tic", None), "tic-127799366": ("t1", None), "tic-227364383": ("t2", None), "tic-33593420": ("t3", None)}
 def stamps(key, up="{{"):
@@ -271,7 +271,7 @@ for i, p in enumerate(PROJECTS):
 <section class="g-slate sec"><div class="wrap">{head(p["sci_h"], p["sci_p"])}{p["lab"]}</div></section>
 <section class="g-slate sec same"><div class="wrap split"><h2>Real and fictional parts</h2><div>{claims(p["claims"], "Element")}<div style="margin-top:2.5rem">{sources(p["sources"])}</div></div></div></section>
 <nav class="pager g-black" aria-label="Projects"><a href="{prev["slug"]}.html"><span>Previous project</span>{prev["title"]}</a><a href="{nxt["slug"]}.html"><span>Next project</span>{nxt["title"]}</a></nav>{LIGHTBOX}'''
-    page(f"projects/{p['slug']}.html", f"{p['title']} | Emil van Dam", p["line"] + " By Emil van Dam.", body, "black", ("labs-art",), "work.html", og=p["cover"].replace(".jpg", "-1600.jpg"), kind="article")
+    page(f"projects/{p['slug']}.html", f"{p['title']} | Emil van Dam", p["line"] + " By Emil van Dam.", body, "black", (p.get("script", "labs-art"),), "work.html", og=p["cover"].replace(".jpg", "-1600.jpg"), kind="article")
 
 # ---------- tools ----------
 body = f'''<section class="g-graphite sec"><div class="wrap">{head("Open-source tools", "Python tools for 3D software and telescope data. The demos run in your browser, and each page lists what the tool can't do.", "h1", "<b>Plygon</b> <i>/</i> Tools")}{toolsets}<ul class="marks" aria-label="Status symbols"><li>{mark(3, "Released")}</li><li>{mark(2, "Usable, partly untested")}</li><li>{mark(1, "Experimental")}</li></ul></div></section>
