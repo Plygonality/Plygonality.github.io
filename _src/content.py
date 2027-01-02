@@ -1,6 +1,6 @@
 """All page text. Facts come from the first version of the site, the public repositories and the linked sources."""
 G = "https://github.com/Plygonality/"
-PROFILES = [("ArtStation", "https://www.artstation.com/emil_van_dam", "Portfolio"), ("LinkedIn", "https://www.linkedin.com/in/emil-van-dam-220731198", "Emil van Dam"), ("GitHub", "https://github.com/Plygonality", "Plygonality"), ("YouTube", "https://youtube.com/@emiiiill20", "@emiiiill20"), ("Instagram", "https://www.instagram.com/er_vandam", "@er_vandam")]
+PROFILES = [("ArtStation", "https://www.artstation.com/emil_van_dam", "Portfolio"), ("LinkedIn", "https://www.linkedin.com/in/emil-van-dam-220731198", "Emil van Dam"), ("GitHub", "https://github.com/Plygonality", "Plygonality"), ("YouTube", "https://youtube.com/@plygonality", "@plygonality"), ("Instagram", "https://www.instagram.com/er_vandam", "@er_vandam")]
 
 REAL, HALF, FICT = (3, "Exists"), (2, "Allowed by physics"), (0, "Invented")
 

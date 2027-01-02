@@ -223,7 +223,7 @@ HERO = '''<div class="hero">
       <a href="https://www.artstation.com/emil_van_dam" target="_blank" rel="noreferrer">ArtStation <span class="arrow" aria-hidden="true">↗</span></a>
       <a href="https://github.com/Plygonality" target="_blank" rel="noreferrer">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
       <a href="https://www.linkedin.com/in/emil-van-dam-220731198" target="_blank" rel="noreferrer">LinkedIn <span class="arrow" aria-hidden="true">↗</span></a>
-      <a href="https://youtube.com/@emiiiill20" target="_blank" rel="noreferrer">YouTube <span class="arrow" aria-hidden="true">↗</span></a>
+      <a href="https://youtube.com/@plygonality" target="_blank" rel="noreferrer">YouTube <span class="arrow" aria-hidden="true">↗</span></a>
       <a href="https://www.instagram.com/er_vandam" target="_blank" rel="noreferrer">Instagram <span class="arrow" aria-hidden="true">↗</span></a>
       <a href="{{EMAIL_LINK}}">Email<span class="arrow" aria-hidden="true">↗</span></a>
     </nav>
